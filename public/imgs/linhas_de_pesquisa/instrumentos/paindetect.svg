@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 270">
+  <rect width="400" height="270" rx="20" fill="#edf4fa"/>
+  <g stroke="#284e70" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M125 65h150v135H125zM165 55h70v20h-70z"/>
+    <path d="M150 105h15m20 0h75M150 135h15m20 0h75M150 165h15m20 0h50"/>
+    <circle cx="157" cy="105" r="7"/>
+    <circle cx="157" cy="135" r="7"/>
+    <circle cx="157" cy="165" r="7"/>
+    <path d="m252 112 8 8 15-17"/>
+  </g>
+  <text x="200" y="248" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" fill="#284e70">Rastreamento da dor</text>
+</svg>

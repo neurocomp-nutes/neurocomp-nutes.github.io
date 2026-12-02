@@ -254,6 +254,7 @@ export const linhasPesquisa: LinhaPesquisa[] = [
       { nome: 'Polar H10 · HRV', categoria: 'Equipamento', descricao: 'Sensor cardíaco utilizado na coleta de dados para a análise da variabilidade da frequência cardíaca (VFC, ou HRV).', imagem: 'polar_h10.webp', modelo: 'Polar H10', credito: 'Imagem: Polar', fonte: 'https://www.polar.com/us-en/sensors/h10' },
     ],
   },
+  //pessoal da Dor agora 
   {
     slug: 'dor',
     nome: 'Dor',
@@ -324,7 +325,17 @@ export const linhasPesquisa: LinhaPesquisa[] = [
       {
         id: 'sabrina-de-figueiredo-souto',
         vinculo: 'Profa. Dra. · Coordenação',
-        funcao: 'Coordenadora do Projeto Vinculado 10.',
+        funcao: 'Coordenadora do Projeto Vinculado.',
+      },
+      {
+        id: 'lauriston-medeiros-paixao',
+        vinculo: 'Gerente · Mestre fisioterapeuta',
+        funcao: 'Supervisão da coleta de dados e dos materiais educativos, auxílio na análise e elaboração de relatórios informativos.',
+      },
+      {
+        id: 'edna-de-queiroz-maciel',
+        vinculo: 'Gerente · Medicina',
+        funcao: 'Supervisão da coleta de dados e dos materiais educativos, além de auxílio na análise de dados.',
       },
       {
         id: 'lais-borba',
@@ -354,17 +365,6 @@ export const linhasPesquisa: LinhaPesquisa[] = [
         vinculo: 'Coordenação geral',
         funcao: 'Coordenadora geral do Programa Institucional de Extensão Clínica da Dor.',
       },
-      {
-        nome: 'Lauriston Paixão',
-        vinculo: 'Voluntário · Mestre fisioterapeuta',
-        funcao: 'Supervisão da coleta de dados e dos materiais educativos, auxílio na análise e elaboração de relatórios informativos.',
-      },
-      {
-        nome: 'Edna Maciel',
-        vinculo: 'Voluntária · Medicina',
-        funcao: 'Supervisão da coleta de dados e dos materiais educativos, além de auxílio na análise de dados.',
-      },
-      // Estes colaboradores serão migrados para membros.ts quando houver fotos e links para seus perfis.
     ],
     instrumentos: [
       { nome: 'PainDetect', categoria: 'Avaliação', descricao: 'Questionário para avaliação de aspectos relacionados à dor neuropática.', imagem: 'paindetect.svg', versao: 'Versão validada brasileira' },
@@ -384,7 +384,7 @@ export const linhasPesquisa: LinhaPesquisa[] = [
         nome: 'EEG · iCelera',
         categoria: 'Equipamento',
         descricao: 'Equipamento de eletroencefalografia utilizado para registrar a atividade elétrica cerebral.',
-        imagem: 'eeg.svg',
+        imagem: 'icelera.png',
         modelo: 'Nano EEG',
         fonte: 'https://icelera.com.br/',
       },
