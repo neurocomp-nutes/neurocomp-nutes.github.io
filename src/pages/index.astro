@@ -441,12 +441,12 @@ const noticias = [
     background: var(--verde);
     border-radius: 2px;
   }
-  /* auto-fill reserva colunas para novos membros sem esticar um único cartão. */
+  /* auto-fill reserva colunas; cartões da mesma linha acompanham a maior altura. */
   .grade-membros {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
     gap: 24px;
-    align-items: start;
+    align-items: stretch;
   }
 
   /* <-------------------APRESENTAÇÃO-------------------> */

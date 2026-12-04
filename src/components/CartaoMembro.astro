@@ -110,6 +110,8 @@ const tituloId = `membro-${membro.id}`;
 <style>
   /* <-------------------ESTRUTURA DO CARTÃO-------------------> */
   .cartao-membro {
+    display: flex;
+    flex-direction: column;
     min-width: 0;
     border: 1px solid var(--borda);
     border-radius: 12px;
@@ -127,7 +129,7 @@ const tituloId = `membro-${membro.id}`;
     border-radius: 11px 11px 0 0;
   }
 
-  .informacoes { padding: 24px; }
+  .informacoes { display: flex; flex: 1; flex-direction: column; padding: 24px; }
 
   /* <-------------------TEXTOS E INTERESSES-------------------> */
   .nome-membro { margin: 0 0 24px; color: var(--texto-titulo); font-size: 1.5rem; }
@@ -138,7 +140,7 @@ const tituloId = `membro-${membro.id}`;
   .interesses li + li { margin-top: 4px; }
 
   /* <-------------------CONTATOS-------------------> */
-  .contatos { display: flex; flex-wrap: wrap; gap: 8px; }
+  .contatos { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
   .contato {
     display: inline-flex;
     width: 44px;
