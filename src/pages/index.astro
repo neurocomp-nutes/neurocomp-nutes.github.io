@@ -6,8 +6,24 @@ import Secao from '../components/Secao.astro';
 import CartaoLinhaPesquisa from '../components/CartaoLinhaPesquisa.astro';
 import { linhasPesquisa } from '../data/linhasPesquisa';
 import CartaoMembro from '../components/CartaoMembro.astro';
+import CartaoProducao from '../components/CartaoProducao.astro';
+import DestaqueProducao from '../components/DestaqueProducao.astro';
+import CartaoAlumni from '../components/CartaoAlumni.astro';
 import { membros, gruposEquipe } from '../data/membros';
 import { membrosNaoHumanos } from '../data/membrosNaoHumanos';
+import { alumni, ordenarAlumni } from '../data/alumni';
+import { contagens, producoesOrdenadas, producoes, validarProducoes } from '../data/producaoCientifica';
+import { validarIdsPessoas } from '../data/pessoas';
+
+validarIdsPessoas();
+validarProducoes();
+
+const contagemProducao = contagens();
+const destaqueProducao = producoes.find((producao) => Boolean(producao.destaque));
+const producoesRecentes = producoesOrdenadas
+  .filter((producao) => producao.id !== destaqueProducao?.id)
+  .slice(0, 3);
+const alumniOrdenados = ordenarAlumni();
 
 // <-------------------AGRUPAMENTO DA EQUIPE------------------->
 // O agrupamento acontece no build, sem JavaScript adicional no navegador.
@@ -43,6 +59,7 @@ const destaquesNoticias = [
 ];
 
 const noticias = [
+  // O card da apresentação da Laís entra aqui quando a ficha e os arquivos forem enviados
   {
     imagem: '/imgs/linhas_de_pesquisa/memoria/extensao_cidade_madura/01_montagem_headset.jpeg',
     alt: 'Dois integrantes da equipe, de jaleco, ajustam um headset de EEG em uma participante sentada em poltrona.',
@@ -52,21 +69,21 @@ const noticias = [
     href: '/linha-pesquisa/memoria/#extensao',
   },
   {
+    imagem: destaqueProducao?.imagem?.src ?? '/imgs/noticias/pesquisa.svg',
+    alt: destaqueProducao?.imagem?.alt ?? 'Resumo gráfico da revisão de escopo publicada na Cognitive Computation',
+    categoria: 'Publicação internacional',
+    titulo: 'Revisão de escopo publicada na Cognitive Computation',
+    descricao: 'Nossa primeira publicação internacional mapeia dez anos de avanços da Neurociência Cognitiva Computacional. Publicada em 10 de novembro de 2026, em acesso aberto.',
+    href: '/producao-cientifica/#cogcomp2026-revisao-escopo-ccn',
+  },
+  {
     imagem: '/imgs/noticias/premiacao_ccnec2026/premiacao.jpeg',
     alt: 'Ilustração de neurônios conectados para a notícia sobre a premiação no CCNeC',
     categoria: 'Premiação · CCNeC',
-    titulo: 'Premiação tripla no XVII CCNeC',
+    titulo: 'Premiação tripla no 17º CCNeC',
     descricao: '1º e 2º lugares e menção honrosa entre 85 trabalhos.',
     hashtags: '#NeuroComp #NUTES #UEPB',
     href: '/noticias/premiacao-tripla-ccnec/',
-  },
-  {
-    imagem: '/imgs/noticias/pesquisa.svg',
-    alt: 'Ilustração abstrata de dados e sinais científicos',
-    categoria: 'Pesquisa',
-    titulo: 'Pesquisas em destaque',
-    descricao: 'Em breve, compartilharemos notícias sobre pesquisas e produção científica do grupo.',
-    emBreve: true,
   },
   {
     imagem: '/imgs/noticias/conexoes.svg',
@@ -213,7 +230,17 @@ const noticias = [
   <!-- PUBLICAÇÕES -->
   <Secao id="publicacoes" titulo="Produção científica" etiqueta="Artigos e trabalhos">
     <!-- Cada trabalho terá autores, ano, link e situação editorial explícita. -->
-    <div class="pendente"><p>A lista de trabalhos será disponibilizada com identificação de artigos submetidos, preprints, aceitos e publicados.</p></div>
+    <dl class="contagens-publicacoes" aria-label="Contagem da produção científica">
+      <div><dt>Artigos</dt><dd>{contagemProducao.porTipo.artigo}</dd></div>
+      <div><dt>Resumos em eventos</dt><dd>{contagemProducao.porTipo.resumo}</dd></div>
+      <div><dt>Apresentações</dt><dd>{contagemProducao.porTipo.apresentacao}</dd></div>
+      <div><dt>Prêmios cadastrados</dt><dd>{contagemProducao.premios}</dd></div>
+    </dl>
+    {destaqueProducao && <DestaqueProducao producao={destaqueProducao} compacto />}
+    <div class="grade-producoes-home">
+      {producoesRecentes.map((producao) => <CartaoProducao producao={producao} />)}
+    </div>
+    <a class="botao-ver-producao" href="/producao-cientifica/">Ver toda a produção científica</a>
   </Secao>
 
   <!-- EQUIPE ATUAL -->
@@ -230,10 +257,16 @@ const noticias = [
   </Secao>
 
   <!-- ALUMNI E MEMBROS NÃO HUMANOS -->
-  <div class="grade">
+  <div class:list={['grade', { 'grade-alumni-expandido': alumniOrdenados.length > 0 }]}>
     <Secao id="alumni" titulo="Alumni" etiqueta="Nossa trajetória">
       <p>Espaço dedicado a quem já fez parte do NeuroComp.</p>
-      <div class="pendente"><p>Lista de antigos membros em preparação.</p></div>
+      {alumniOrdenados.length > 0 ? (
+        <div class="grade-alumni">
+          {alumniOrdenados.map((pessoa) => <CartaoAlumni pessoa={pessoa} producoes={producoes} />)}
+        </div>
+      ) : (
+        <div class="pendente"><p>Lista de antigos membros em preparação.</p></div>
+      )}
     </Secao>
     <Secao id="nao-humanos" titulo="Membros não humanos" etiqueta="Além da pesquisa">
       <!-- Reutiliza o cartão com os dados próprios dos membros não humanos. -->
@@ -248,6 +281,35 @@ const noticias = [
 
 <script>
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  document.addEventListener('click', (evento) => {
+    const alvo = evento.target;
+    if (!(alvo instanceof Element)) return;
+    const botao = alvo.closest<HTMLButtonElement>('[data-copiar-citacao]');
+    if (!botao) return;
+
+    const id = botao.dataset.copiarCitacao;
+    const componente = botao.closest<HTMLElement>('.destaque-producao');
+    const texto = id && componente
+      ? componente.querySelector<HTMLElement>(`[data-citacao-texto="${CSS.escape(id)}"]`)?.textContent?.trim()
+      : '';
+    const status = id && componente
+      ? componente.querySelector<HTMLElement>(`[data-status-copia="${CSS.escape(id)}"]`)
+      : null;
+    if (!texto || !status) return;
+    if (!navigator.clipboard?.writeText) {
+      status.textContent = 'Não foi possível copiar a citação';
+      console.error('A Clipboard API não está disponível neste contexto.');
+      return;
+    }
+
+    navigator.clipboard.writeText(texto).then(() => {
+      status.textContent = 'Citação copiada';
+    }).catch((erro: unknown) => {
+      status.textContent = 'Não foi possível copiar a citação';
+      console.error('Falha ao copiar a citação.', erro);
+    });
+  });
 
   document.querySelectorAll<HTMLElement>('[data-carousel-viewport]').forEach((viewport) => {
     const name = viewport.dataset.carouselViewport;
@@ -427,6 +489,17 @@ const noticias = [
 </script>
 
 <style>
+  /* <-------------------PRODUÇÃO CIENTÍFICA-------------------> */
+  .contagens-publicacoes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 0 0 24px; }
+  .contagens-publicacoes div { padding: 12px; border-radius: 10px; background: var(--superficie-suave); }
+  .contagens-publicacoes dt { color: var(--texto-secundario); font-size: .76rem; }
+  .contagens-publicacoes dd { margin: 0; color: var(--texto-titulo); font-size: 1.35rem; font-weight: 800; }
+  .grade-producoes-home { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
+  .botao-ver-producao { display: table; margin: 24px auto 0; padding: 10px 18px; border-radius: 10px; background: var(--faixa-navegacao); color: var(--texto-rodape); text-align: center; text-decoration: none; }
+  .botao-ver-producao:hover { background: var(--botao-hover); color: var(--texto-rodape); }
+  .grade-alumni-expandido { grid-template-columns: 1fr; }
+  .grade-alumni { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 20px; }
+
   /* <-------------------GRADE DA EQUIPE-------------------> */
   /* Neutraliza o estilo global de section nas subseções internas da equipe. */
   .grupo-membros { padding: 0; border: 0; border-radius: 0; background: transparent; }
@@ -627,6 +700,7 @@ const noticias = [
   /* <-------------------TELAS PEQUENAS-------------------> */
   @media (max-width: 900px) {
     .cartao-noticia { flex-basis: calc((100% - 20px) / 2); }
+    .grade-producoes-home { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 700px) {
     /* Reduz os espaços da capa em telas pequenas. */
@@ -637,11 +711,13 @@ const noticias = [
     .slide-destaque > img { min-height: 0; aspect-ratio: 3 / 2; }
     .texto-destaque { padding: 22px; }
     .cartao-noticia { flex-basis: 86%; }
+    .contagens-publicacoes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 420px) {
     .cabecalho-carrossel { align-items: center; }
     .cartao-noticia { flex-basis: 100%; }
     .dica-carrossel { text-align: left; }
+    .grade-producoes-home { grid-template-columns: 1fr; }
   }
   @media (prefers-reduced-motion: reduce) {
     .botao-github { transition: none; }

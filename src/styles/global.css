@@ -110,6 +110,10 @@
   --menu-hover: #d9e3ed;
   --menu-indicador: #a9c3da;
   --sombra-cartao: rgb(40 78 112 / 12%);
+  --capa-memoria-inicio: #dce8f4;
+  --capa-memoria-fim: #9fb9d2;
+  --capa-dor-inicio: #e1ece7;
+  --capa-dor-fim: #9dc8b9;
 }
 /* Tema cinza pausado:
 :root[data-theme='gray'] {
@@ -162,6 +166,10 @@
   --menu-hover: #e2e4df;
   --menu-indicador: #a8d5c8;
   --sombra-cartao: rgb(0 0 0 / 20%);
+  --capa-memoria-inicio: #263d52;
+  --capa-memoria-fim: #3d5d78;
+  --capa-dor-inicio: #27443e;
+  --capa-dor-fim: #3d6c5e;
 }
 html { scroll-behavior: smooth; }
 img { max-width: 100%; height: auto; }
@@ -330,4 +338,5 @@ section p { max-width: 68ch; }
 .grade { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 .grade > * { min-width: 0; }
 .grade section { height: 100%; }
+.grade.grade-alumni-expandido { grid-template-columns: 1fr; }
 @media (max-width: 700px) { .grade { grid-template-columns: 1fr; } }

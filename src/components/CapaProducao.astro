@@ -1,0 +1,45 @@
+---
+import type { Producao } from '../data/producaoCientifica';
+
+interface Props {
+  producao: Producao;
+}
+
+const { producao } = Astro.props;
+const linha = producao.linhas[0];
+const logo = linha === 'memoria'
+  ? '/imgs/logos/MEMORIA.png'
+  : linha === 'dor'
+    ? '/imgs/logos/DOR.png'
+    : '/imgs/logos/oficial_brain_no_background.png';
+const sigla = producao.veiculo.sigla ?? producao.veiculo.nome;
+---
+
+<div class:list={['capa-producao', linha ? `linha-${linha}` : 'linha-transversal']} aria-hidden="true">
+  <img src={logo} alt="" />
+  <div>
+    <span>{sigla}</span>
+    <strong>{producao.ano}</strong>
+  </div>
+</div>
+
+<style>
+  .capa-producao {
+    display: flex;
+    min-width: 0;
+    aspect-ratio: 4 / 3;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    overflow: hidden;
+    padding: 18px;
+    background: linear-gradient(135deg, var(--superficie-suave), var(--borda));
+    color: var(--texto-titulo);
+  }
+  .linha-memoria { background: linear-gradient(135deg, var(--capa-memoria-inicio), var(--capa-memoria-fim)); }
+  .linha-dor { background: linear-gradient(135deg, var(--capa-dor-inicio), var(--capa-dor-fim)); }
+  .capa-producao img { width: 35%; max-height: 84px; object-fit: contain; opacity: .68; }
+  .capa-producao div { display: grid; gap: 4px; }
+  .capa-producao span { font-size: .82rem; font-weight: 700; }
+  .capa-producao strong { font-size: clamp(1.7rem, 5vw, 2.8rem); line-height: 1; }
+</style>

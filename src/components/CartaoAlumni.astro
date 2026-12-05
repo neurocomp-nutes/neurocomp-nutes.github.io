@@ -1,0 +1,74 @@
+---
+import type { ExIntegrante } from '../data/alumni';
+import type { Producao } from '../data/producaoCientifica';
+
+interface Props {
+  pessoa: ExIntegrante;
+  producoes: Producao[];
+}
+
+const { pessoa, producoes } = Astro.props;
+const trabalhos = producoes.filter((producao) => producao.autores.some((autor) => autor.pessoaId === pessoa.id)).length;
+const iniciais = pessoa.nome
+  .split(/\s+/)
+  .filter((parte) => !['da', 'de', 'do', 'das', 'dos'].includes(parte.toLocaleLowerCase('pt-BR')))
+  .slice(0, 2)
+  .map((parte) => parte[0]?.toLocaleUpperCase('pt-BR'))
+  .join('');
+const meses = ['jan.', 'fev.', 'mar.', 'abr.', 'maio', 'jun.', 'jul.', 'ago.', 'set.', 'out.', 'nov.', 'dez.'];
+const periodo = (valor: string) => {
+  const [ano, mes] = valor.split('-');
+  const mesNumero = Number(mes);
+  if (!/^\d{4}-\d{2}$/.test(valor) || mesNumero < 1 || mesNumero > 12) {
+    throw new Error(`Período inválido para alumni "${pessoa.id}": ${valor}`);
+  }
+  return `${meses[mesNumero - 1]} ${ano}`;
+};
+const linhas = pessoa.linhas.map((linha) => linha === 'memoria' ? 'Memória' : 'Dor');
+const temContatos = pessoa.lattes || pessoa.github || pessoa.site || pessoa.email;
+---
+
+<article class="cartao-alumni" aria-labelledby={`alumni-${pessoa.id}`}>
+  {pessoa.foto ? (
+    <img class="foto" src={pessoa.foto} style={{ objectPosition: pessoa.posicaoFoto }} alt={`Foto de ${pessoa.nome}`} loading="lazy" decoding="async" />
+  ) : (
+    <div class="iniciais" aria-hidden="true">{iniciais}</div>
+  )}
+  <div class="informacoes">
+    <h3 id={`alumni-${pessoa.id}`}>{pessoa.nome}</h3>
+    <p class="periodo">{periodo(pessoa.periodo.inicio)} a {periodo(pessoa.periodo.fim)}</p>
+    <p class="formacao">{pessoa.formacaoNaEpoca}</p>
+    {linhas.length > 0 && <ul class="linhas">{linhas.map((linha) => <li>{linha}</li>)}</ul>}
+    {pessoa.atuacao && <p class="atuacao">{pessoa.atuacao}</p>}
+    {pessoa.situacaoAtual && <p class="situacao-atual">Atualmente: {pessoa.situacaoAtual}</p>}
+    <a class="trabalhos" href={`/producao-cientifica/?autor=${encodeURIComponent(pessoa.id)}`}>
+      {trabalhos} {trabalhos === 1 ? 'trabalho no grupo' : 'trabalhos no grupo'}
+    </a>
+    {temContatos && (
+      <div class="contatos">
+        {pessoa.lattes && <a href={pessoa.lattes} target="_blank" rel="noopener noreferrer">Lattes ↗<span class="somente-leitor"> (abre em nova aba)</span></a>}
+        {pessoa.github && <a href={pessoa.github} target="_blank" rel="noopener noreferrer">GitHub ↗<span class="somente-leitor"> (abre em nova aba)</span></a>}
+        {pessoa.site && <a href={pessoa.site} target="_blank" rel="noopener noreferrer">Site ↗<span class="somente-leitor"> (abre em nova aba)</span></a>}
+        {pessoa.email && <a href={`mailto:${pessoa.email}`}>E-mail</a>}
+      </div>
+    )}
+  </div>
+</article>
+
+<style>
+  .cartao-alumni { display: flex; min-width: 0; flex-direction: column; overflow: hidden; border: 1px solid var(--borda); border-radius: 12px; background: var(--superficie-suave); }
+  .foto, .iniciais { display: grid; width: 100%; aspect-ratio: 1; place-items: center; object-fit: cover; object-position: center 30%; }
+  .iniciais { background: linear-gradient(135deg, var(--superficie-suave), var(--borda)); color: var(--texto-titulo); font-size: clamp(3rem, 8vw, 5rem); font-weight: 800; letter-spacing: .05em; }
+  .informacoes { display: flex; flex: 1; flex-direction: column; padding: 22px; }
+  h3 { margin: 0 0 8px; color: var(--texto-titulo); font-size: 1.3rem; line-height: 1.25; }
+  .periodo, .formacao { margin: 0 0 5px; color: var(--texto-secundario); font-size: .9rem; }
+  .periodo { color: var(--verde); font-weight: 700; }
+  .linhas { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; padding: 0; list-style: none; }
+  .linhas li { padding: 3px 9px; border-radius: 999px; background: var(--borda); color: var(--texto); font-size: .76rem; }
+  .atuacao { margin: 8px 0 12px; }
+  .situacao-atual { margin: 0 0 12px; font-size: .9rem; }
+  .trabalhos { margin-top: auto; font-size: .88rem; }
+  .contatos { display: flex; flex-wrap: wrap; gap: 8px 14px; margin-top: 14px; }
+  .contatos a { font-size: .84rem; }
+  .somente-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>

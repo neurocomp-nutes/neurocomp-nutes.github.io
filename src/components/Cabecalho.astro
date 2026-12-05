@@ -8,7 +8,7 @@ const links = [
   { href: '#sobre', texto: 'Sobre' },
   { href: '#noticias', texto: 'Notícias' },
   { href: '#pesquisa', texto: 'Pesquisa' },
-  { href: '#publicacoes', texto: 'Publicações' },
+  { href: '#publicacoes', texto: 'Produção científica' },
   { href: '#equipe', texto: 'Equipe' },
   { href: '#contato', texto: 'Contato' },
 ];
@@ -252,6 +252,11 @@ const links = [
     transform: scaleX(1);
   }
   .menu a:focus-visible, .menu > summary:focus-visible { outline-color: #fff; }
+  @media (min-width: 901px) and (max-width: 1100px) {
+    .menu ul { gap: 0; }
+    .menu a { padding-inline: 10px; }
+    .menu a::after { right: 10px; left: 10px; }
+  }
   .seletor-tema {
     position: absolute;
     top: 50%;

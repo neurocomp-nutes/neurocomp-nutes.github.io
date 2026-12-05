@@ -1,0 +1,133 @@
+---
+import type { Producao } from '../data/producaoCientifica';
+import CapaProducao from './CapaProducao.astro';
+import { gerarCitacaoABNT, rotuloSituacao } from '../data/producaoCientifica';
+import { encontrarPessoa } from '../data/pessoas';
+
+interface Props {
+  producao: Producao;
+  compacto?: boolean;
+}
+
+const { producao, compacto = false } = Astro.props;
+const citation = gerarCitacaoABNT(producao);
+const autores = producao.autores.map((autor) => {
+  const pessoa = autor.pessoaId ? encontrarPessoa(autor.pessoaId) : undefined;
+  return { ...autor, href: pessoa?.ancora };
+});
+---
+
+<article
+  class:list={['destaque-producao', { compacto }]}
+  data-item-producao
+  data-ano={producao.ano}
+  data-linhas={producao.linhas[0] ?? 'transversal'}
+  data-tipo={producao.tipo}
+  data-autores={producao.autores.flatMap((autor) => autor.pessoaId ? [autor.pessoaId] : []).join(' ')}
+>
+  <div class="imagem-destaque">
+    {producao.imagem ? (
+      <img src={producao.imagem.src} alt={producao.imagem.alt} loading="lazy" decoding="async" />
+    ) : (
+      <CapaProducao producao={producao} />
+    )}
+    {!compacto && producao.imagem?.legenda && (
+      <p class="legenda">
+        {producao.imagem.legenda}
+        {producao.imagem.credito && <> Fonte: {producao.imagem.credito}.</>}
+        {producao.imagem.licenca && (
+          <> Licença: <a href={producao.imagem.licenca.url} target="_blank" rel="noopener noreferrer">{producao.imagem.licenca.nome} ↗<span class="somente-leitor"> (abre em nova aba)</span></a>.</>
+        )}
+      </p>
+    )}
+  </div>
+  <div class="texto-destaque">
+    <div class="selos">
+      {producao.destaque && <span class="selo destaque">{producao.destaque}</span>}
+      {producao.acessoAberto && <span class="selo">Acesso aberto</span>}
+      <span class="selo">{rotuloSituacao(producao.situacao)}</span>
+    </div>
+    <h3>{producao.titulo}</h3>
+    {!compacto && producao.tituloTraduzido && <p class="traducao">{producao.tituloTraduzido}</p>}
+    <p class="metadados">{producao.veiculo.nome} · {producao.ano}</p>
+    {!compacto && (
+      <p class="autores">
+        {autores.map((autor, indice) => (
+          <>
+            {indice > 0 && ', '}
+            {autor.href ? <a href={autor.href}>{autor.nome}</a> : autor.nome}
+          </>
+        ))}
+      </p>
+    )}
+    {!compacto && (
+      <div class="resumo-destaque">
+        <section>
+          <h4>O que motivou o trabalho</h4>
+          <p>{producao.resumoAcessivel.motivacao}</p>
+        </section>
+        <section>
+          <h4>O que encontramos</h4>
+          <p>{producao.resumoAcessivel.resultados}</p>
+        </section>
+        <section>
+          <h4>Para que serve</h4>
+          <p>{producao.resumoAcessivel.utilidade}</p>
+        </section>
+      </div>
+    )}
+    <div class="acoes-destaque">
+      <a class="botao-detalhes" href={`/producao-cientifica/#${producao.id}`} data-modal-open={producao.id}>
+        Ver detalhes
+      </a>
+      {!compacto && producao.links?.pagina && (
+        <a href={producao.links.pagina} target="_blank" rel="noopener noreferrer">
+          Ler na {producao.veiculo.nome} ↗<span class="somente-leitor"> (abre em nova aba)</span>
+        </a>
+      )}
+      {!compacto && producao.links?.pdf && (
+        <a href={producao.links.pdf} target="_blank" rel="noopener noreferrer">
+          PDF ↗<span class="somente-leitor"> (abre em nova aba)</span>
+        </a>
+      )}
+      {!compacto && <button type="button" data-copiar-citacao={producao.id}>Copiar citação</button>}
+    </div>
+    {!compacto && <span class="texto-citacao" data-citacao-texto={producao.id}>{citation}</span>}
+    {!compacto && <span class="status-copia" data-status-copia={producao.id} aria-live="polite"></span>}
+  </div>
+</article>
+
+<style>
+  .destaque-producao { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); overflow: hidden; border: 1px solid var(--borda); border-radius: 16px; background: var(--superficie); box-shadow: 0 8px 24px var(--sombra-cartao); }
+  .imagem-destaque { display: flex; min-width: 0; flex-direction: column; justify-content: center; background: var(--superficie-suave); }
+  .imagem-destaque > img { display: block; width: 100%; max-height: 480px; aspect-ratio: 16 / 9; object-fit: contain; }
+  .legenda { margin: 0; padding: 12px 16px; color: var(--texto-secundario); font-size: .78rem; }
+  .texto-destaque { padding: clamp(22px, 4vw, 36px); }
+  .selos { display: flex; flex-wrap: wrap; gap: 7px; }
+  .selo { padding: 4px 10px; border-radius: 999px; background: var(--superficie-suave); color: var(--verde); font-size: .75rem; font-weight: 700; }
+  .selo.destaque { background: var(--verde); color: #fff; }
+  h3 { margin: 16px 0 8px; color: var(--texto-titulo); font-size: clamp(1.25rem, 2.6vw, 1.7rem); line-height: 1.3; }
+  .traducao { margin: 0 0 12px; color: var(--texto-secundario); font-size: .95rem; }
+  .metadados, .autores { margin: 0 0 8px; color: var(--texto-secundario); font-size: .88rem; }
+  .resumo-destaque { display: grid; gap: 12px; margin-top: 20px; }
+  .resumo-destaque section { padding: 0; border: 0; background: transparent; }
+  h4 { margin: 0 0 4px; color: var(--texto-titulo); font-size: .9rem; }
+  .resumo-destaque p { margin: 0; font-size: .88rem; }
+  .acoes-destaque { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 20px; }
+  .acoes-destaque a { font-size: .86rem; }
+  .acoes-destaque button { padding: 0; border: 0; background: transparent; color: var(--link); font: inherit; font-size: .86rem; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+  .acoes-destaque button:focus-visible { outline: 3px solid var(--foco); outline-offset: 4px; }
+  .botao-detalhes { padding: 8px 14px; border-radius: 999px; background: var(--faixa-navegacao); color: var(--texto-rodape); text-decoration: none; }
+  .status-copia:empty { display: none; }
+  .texto-citacao { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .somente-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .compacto { grid-template-columns: minmax(220px, .75fr) minmax(0, 1.25fr); }
+  .compacto .imagem-destaque > img { max-height: 250px; }
+  .compacto .texto-destaque { padding: 24px; }
+  .compacto h3 { margin-top: 10px; }
+  .compacto .acoes-destaque { margin-top: 14px; }
+  @media (max-width: 700px) {
+    .destaque-producao, .compacto { grid-template-columns: 1fr; }
+    .imagem-destaque > img { max-height: 300px; }
+  }
+</style>
