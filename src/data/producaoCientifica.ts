@@ -265,6 +265,11 @@ export const producoes: Producao[] = [
       pdf: '/docs/producao_cientifica/2026/resumos-banners/ccnec/banner_ccnec_2026_danilo_primeiro_lugar.pdf',
       apresentadoPor: ['danilo-valerio'],
     },
+    imagem: {
+      src: '/imgs/producao_cientifica/2026/resumos-banners/ccnec/banner_ccnec_2026_danilo_primeiro_lugar.webp',
+      alt: 'Banner do trabalho Individualização da janela pré-ictal para predição de crises epilépticas baseada em aprendizado de máquina',
+      tipo: 'banner',
+    },
     resumoAcessivel: {
       motivacao: 'A imprevisibilidade das crises epilépticas exige métodos de predição mais precisos e personalizados, considerando a variabilidade dos sinais eletroencefalográficos entre indivíduos. A pesquisa busca aplicar aprendizado de máquina para identificar padrões que antecedem crises e contribuir para sistemas de alerta antecipado.',
       resultados: 'O estudo utilizou três bases clínicas e uma base vestível de EEG, com 26 pacientes e 127 crises. Um classificador Random Forest foi comparado com janelas pré-ictais estimadas individualmente e fixas. O desempenho variou entre pacientes e permaneceu estável em montagens clínicas de dezessete a onze eletrodos, atingindo 0,67 na base vestível.',
@@ -305,6 +310,11 @@ export const producoes: Producao[] = [
       pdf: '/docs/producao_cientifica/2026/resumos-banners/ccnec/banner_ccnec_2026_tiago_segundo_lugar.pdf',
       apresentadoPor: ['tiago-souto-rocha'],
     },
+    imagem: {
+      src: '/imgs/producao_cientifica/2026/resumos-banners/ccnec/banner_ccnec_2026_tiago_segundo_lugar.webp',
+      alt: 'Banner do trabalho sobre inteligência artificial explicável com biomarcadores espectrais de EEG no rastreio da doença de Alzheimer',
+      tipo: 'banner',
+    },
     resumoAcessivel: {
       motivacao: 'Os achados de 2025 apontaram a memória como tema central da neurociência cognitiva computacional, mas também evidenciaram lacunas de aplicação prática e plausibilidade neurobiológica. A pesquisa passou a investigar a detecção aplicada da doença de Alzheimer por modelos transparentes de inteligência artificial.',
       resultados: 'Pacientes com Alzheimer e controles saudáveis foram comparados por sinais de EEG de repouso, marcadores espectrais e classificação com validação por sujeito. O modelo otimizado alcançou capacidade discriminativa de 70 por cento e identificou lentificação cortical, aumento da potência teta e razões entre bandas como principais preditores.',
@@ -344,6 +354,11 @@ export const producoes: Producao[] = [
       pdf: '/docs/producao_cientifica/2026/resumos-banners/ccnec/banner_ccnec_2026_georis.pdf',
       apresentadoPor: ['georis-samuel'],
     },
+    imagem: {
+      src: '/imgs/producao_cientifica/2026/resumos-banners/ccnec/banner_ccnec_2026_georis.webp',
+      alt: 'Banner do trabalho O hipocampo como modulador central na teoria da mente preditiva',
+      tipo: 'banner',
+    },
     resumoAcessivel: {
       motivacao: 'A revisão anterior sobre mente preditiva foi ampliada para a linha de memória episódica, buscando compreender como o hipocampo integra sinais ascendentes e gera predições descendentes.',
       resultados: 'A revisão integrativa descreveu o papel das regiões CA3 e CA1 na evocação de predições e no processamento de erros de predição. O contexto e a atividade colinérgica modulam o peso do erro e a decisão entre preservar ou atualizar uma representação passada.',
@@ -381,6 +396,11 @@ export const producoes: Producao[] = [
       formato: 'banner',
       pdf: '/docs/producao_cientifica/2026/resumos-banners/ccnec/banner_ccnec_2026_rennan.pdf',
       apresentadoPor: ['rennan-fernandes'],
+    },
+    imagem: {
+      src: '/imgs/producao_cientifica/2026/resumos-banners/ccnec/banner_ccnec_2026_rennan.webp',
+      alt: 'Banner do trabalho sobre biomarcadores de EEG para predizer a severidade da dor neuropática',
+      tipo: 'banner',
     },
     resumoAcessivel: {
       motivacao: 'A dor neuropática é avaliada principalmente pelo relato subjetivo do paciente. Estudos usam biomarcadores distintos com preprocessamentos e equipamentos diferentes, dificultando comparações diretas. A pesquisa reuniu essas medidas em um mesmo pipeline para identificar quais são mais significativas.',
@@ -421,6 +441,11 @@ export const producoes: Producao[] = [
       pdf: '/docs/producao_cientifica/2026/resumos-banners/ccnec/banner_ccnec_2026_thaynara.pdf',
       apresentadoPor: ['thaynara-paiva'],
     },
+    imagem: {
+      src: '/imgs/producao_cientifica/2026/resumos-banners/ccnec/banner_ccnec_2026_thaynara.webp',
+      alt: 'Banner do trabalho sobre biomarcadores eletrofisiológicos do processamento emocional e cognitivo na dor crônica',
+      tipo: 'banner',
+    },
     resumoAcessivel: {
       motivacao: 'A dor crônica integra componentes sensoriais, emocionais e cognitivos, mas sua avaliação ainda depende majoritariamente de relatos subjetivos. O trabalho buscou identificar marcadores de EEG associados a essas dimensões.',
       resultados: 'A revisão integrativa incluiu dezesseis estudos. Oscilações teta, alfa, beta e gama, potenciais relacionados a eventos, conectividade funcional e microestados estiveram associados a alterações cognitivas e emocionais. Sexo biológico, ansiedade e duração dos sintomas atuaram como fatores modificadores.',
@@ -459,6 +484,11 @@ export const producoes: Producao[] = [
       formato: 'banner',
       pdf: '/docs/producao_cientifica/2026/resumos-banners/ccnec/banner_ccnec_2026_shara.pdf',
       apresentadoPor: ['shara-isabell'],
+    },
+    imagem: {
+      src: '/imgs/producao_cientifica/2026/resumos-banners/ccnec/banner_ccnec_2026_shara.webp',
+      alt: 'Banner do trabalho comparativo de biomarcadores de EEG no rastreio da doença de Alzheimer',
+      tipo: 'banner',
     },
     resumoAcessivel: {
       motivacao: 'A maioria dos estudos compara classificadores com metodologias divergentes e poucos esclarece quais biomarcadores fisiológicos oferecem maior capacidade discriminativa sob condições experimentais equivalentes.',
@@ -499,6 +529,11 @@ export const producoes: Producao[] = [
       pdf: '/docs/producao_cientifica/2026/resumos-banners/ccnec/banner_ccnec_2026_lais.pdf',
       apresentadoPor: ['lais-borba'],
     },
+    imagem: {
+      src: '/imgs/producao_cientifica/2026/resumos-banners/ccnec/banner_ccnec_2026_lais.webp',
+      alt: 'Banner do trabalho sobre protocolos de estimulação transcutânea auricular do nervo vago para dor crônica',
+      tipo: 'banner',
+    },
     resumoAcessivel: {
       motivacao: 'Foi necessário compreender como a estimulação transcutânea auricular do nervo vago tem sido aplicada no tratamento da dor crônica, considerando a diversidade dos parâmetros de estimulação.',
       resultados: 'A revisão integrou 24 estudos com adultos submetidos à taVNS. Foram observados protocolos variados de frequência, largura de pulso, ciclo ligado/desligado, duração e frequência das sessões. O alvo mais comum foi a concha auricular e os eventos adversos foram predominantemente leves.',
@@ -537,6 +572,11 @@ export const producoes: Producao[] = [
       formato: 'banner',
       pdf: '/docs/producao_cientifica/2026/resumos-banners/ccnec/banner_ccnec_2026_ana-mercia.pdf',
       apresentadoPorNome: ['Ana Mércia Alves de Lima'],
+    },
+    imagem: {
+      src: '/imgs/producao_cientifica/2026/resumos-banners/ccnec/banner_ccnec_2026_ana-mercia.webp',
+      alt: 'Banner do trabalho sobre hipervigilância e funções cognitivas em adultos com dor crônica',
+      tipo: 'banner',
     },
     resumoAcessivel: {
       motivacao: 'A experiência com pessoas que convivem com disfunção temporomandibular e dor orofacial despertou o interesse pela avaliação psicológica e pela relação entre hipervigilância, dor crônica e funções cognitivas.',
@@ -578,6 +618,11 @@ export const producoes: Producao[] = [
       pdf: '/docs/producao_cientifica/2026/resumos-banners/ccnec/banner_ccnec_2026_aline_mencao_honrosa.pdf',
       apresentadoPor: ['aline-macedo-brito'],
     },
+    imagem: {
+      src: '/imgs/producao_cientifica/2026/resumos-banners/ccnec/banner_ccnec_2026_aline_mencao_honrosa.webp',
+      alt: 'Banner do trabalho sobre sono, sintomas depressivos e desempenho cognitivo em idosos',
+      tipo: 'banner',
+    },
     resumoAcessivel: {
       motivacao: 'O trabalho investigou se sintomas depressivos influenciam a cognição e podem indicar declínio cognitivo em idosos.',
       resultados: 'Os dados do banner indicam a avaliação da eficiência do sono, dos sintomas depressivos e do desempenho cognitivo em idosos, mas os resultados detalhados e a confirmação da via de mediação não foram fornecidos separadamente.',
@@ -616,6 +661,11 @@ export const producoes: Producao[] = [
       pdf: '/docs/producao_cientifica/2026/resumos-banners/ccnec/banner_ccnec_2026_joao.pdf',
       apresentadoPor: ['joao-pedro-pinheiro-alves'],
     },
+    imagem: {
+      src: '/imgs/producao_cientifica/2026/resumos-banners/ccnec/banner_ccnec_2026_joao.webp',
+      alt: 'Banner do trabalho sobre o eletroencefalograma na detecção da doença de Alzheimer e do comprometimento cognitivo leve',
+      tipo: 'banner',
+    },
     resumoAcessivel: {
       motivacao: 'A doença de Alzheimer e o comprometimento cognitivo leve demandam estratégias de detecção precoces e acessíveis. O EEG foi investigado como ferramenta potencial, mas a heterogeneidade metodológica limita comparações entre estudos.',
       resultados: 'A revisão mapeou aquisição, pré-processamento, parâmetros espectrais e conectividade. EEG em repouso, análise espectral e triagem cognitiva discriminaram controles, comprometimento cognitivo leve e Alzheimer, com lentificação em teta entre os marcadores mais precoces.',
@@ -652,6 +702,11 @@ export const producoes: Producao[] = [
       formato: 'banner',
       pdf: '/docs/producao_cientifica/2026/resumos-banners/banner_simposio_fisioterapia_reumatologia_lais.pdf',
       apresentadoPor: ['lais-borba'],
+    },
+    imagem: {
+      src: '/imgs/producao_cientifica/2026/resumos-banners/banner_simposio_fisioterapia_reumatologia_lais.webp',
+      alt: 'Banner do trabalho sobre protocolos de taVNS na fibromialgia',
+      tipo: 'banner',
     },
     resumoAcessivel: {
       motivacao: 'A fibromialgia é uma condição de sensibilização central com resposta limitada às terapias convencionais. A taVNS foi investigada como alternativa complementar diante da falta de padronização dos protocolos.',
