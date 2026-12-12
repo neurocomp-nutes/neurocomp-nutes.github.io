@@ -8,11 +8,6 @@ const linhas = [
   { valor: 'epilepsia', texto: 'Epilepsia' },
   { valor: 'transversal', texto: 'Transversal' },
 ];
-const tipos = [
-  { valor: 'artigo', texto: 'Artigos' },
-  { valor: 'resumo', texto: 'Resumos' },
-  { valor: 'apresentacao', texto: 'Apresentações' },
-];
 ---
 
 <div class="filtros-producao" data-filtros hidden>
@@ -25,11 +20,6 @@ const tipos = [
     <span>Linha</span>
     <button type="button" data-filtro-grupo="linha" data-filtro-valor="todas" aria-pressed="true">Todas</button>
     {linhas.map((linha) => <button type="button" data-filtro-grupo="linha" data-filtro-valor={linha.valor} aria-pressed="false">{linha.texto}</button>)}
-  </div>
-  <div class="grupo-filtro" role="group" aria-label="Filtrar por tipo">
-    <span>Tipo</span>
-    <button type="button" data-filtro-grupo="tipo" data-filtro-valor="todos" aria-pressed="true">Todos</button>
-    {tipos.map((tipo) => <button type="button" data-filtro-grupo="tipo" data-filtro-valor={tipo.valor} aria-pressed="false">{tipo.texto}</button>)}
   </div>
   <button class="limpar-filtros" type="button" data-limpar-filtros>Limpar filtros</button>
 </div>

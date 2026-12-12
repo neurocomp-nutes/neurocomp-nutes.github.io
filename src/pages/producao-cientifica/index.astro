@@ -58,17 +58,19 @@ const opcoesContagem = [
     </dl>
   </div>
 
-  <nav class="navegacao-local" aria-label="Nesta página">
-    <a href="#destaque">Destaque</a>
-    <a href="#ccnec">Resumos no CCNeC</a>
-    <a href="#outros-eventos">Outros eventos</a>
-  </nav>
+  <div class="navegacao-local-container">
+    <nav class="navegacao-local" aria-label="Nesta página">
+      <a href="#destaque">Destaque</a>
+      <a href="#ccnec">Resumos no CCNeC</a>
+      <a href="#outros-eventos">Outros eventos</a>
+    </nav>
+  </div>
 
   {destaque && (
     <section id="destaque" class="secao-producao destaque-secao" aria-labelledby="titulo-destaque">
       <p class="etiqueta">Destaque</p>
       <h2 id="titulo-destaque">Nossa primeira publicação internacional</h2>
-      <DestaqueProducao producao={destaque} />
+      <DestaqueProducao producao={destaque} essencial />
     </section>
   )}
 
@@ -145,7 +147,6 @@ const opcoesContagem = [
   const valores = {
     ano: parametrosUrl.get('ano') ?? 'todos',
     linha: parametrosUrl.get('linha') ?? 'todas',
-    tipo: parametrosUrl.get('tipo') ?? 'todos',
     autor: parametrosUrl.get('autor') ?? '',
   };
   let ultimoAbridor: HTMLElement | null = null;
@@ -155,7 +156,6 @@ const opcoesContagem = [
     const parametros = new URLSearchParams();
     if (valores.ano !== 'todos') parametros.set('ano', valores.ano);
     if (valores.linha !== 'todas') parametros.set('linha', valores.linha);
-    if (valores.tipo !== 'todos') parametros.set('tipo', valores.tipo);
     if (valores.autor) parametros.set('autor', valores.autor);
     const query = parametros.toString();
     window.history.replaceState(window.history.state, '', `${pagina}${query ? `?${query}` : ''}${window.location.hash}`);
@@ -168,8 +168,7 @@ const opcoesContagem = [
       const estaNoCCNeC = Boolean(item.closest('#ccnec'));
       const corresponde = (!valores.autor || autores.includes(valores.autor))
         && (!estaNoCCNeC || valores.ano === 'todos' || item.dataset.ano === valores.ano)
-        && (!estaNoCCNeC || valores.linha === 'todas' || item.dataset.linhas?.split(',').includes(valores.linha))
-        && (!estaNoCCNeC || valores.tipo === 'todos' || item.dataset.tipo === valores.tipo);
+        && (!estaNoCCNeC || valores.linha === 'todas' || item.dataset.linhas?.split(',').includes(valores.linha));
       item.hidden = !corresponde;
       if (estaNoCCNeC && corresponde) visiveis += 1;
     });
@@ -187,7 +186,7 @@ const opcoesContagem = [
 
   const atualizarBotoes = () => {
     document.querySelectorAll<HTMLButtonElement>('[data-filtro-grupo]').forEach((botao) => {
-      const grupo = botao.dataset.filtroGrupo as 'ano' | 'linha' | 'tipo';
+      const grupo = botao.dataset.filtroGrupo as 'ano' | 'linha';
       botao.setAttribute('aria-pressed', String(botao.dataset.filtroValor === valores[grupo]));
     });
   };
@@ -230,7 +229,7 @@ const opcoesContagem = [
   filtros?.removeAttribute('hidden');
   document.querySelectorAll<HTMLButtonElement>('[data-filtro-grupo]').forEach((botao) => {
     botao.addEventListener('click', () => {
-      const grupo = botao.dataset.filtroGrupo as 'ano' | 'linha' | 'tipo';
+      const grupo = botao.dataset.filtroGrupo as 'ano' | 'linha';
       valores[grupo] = botao.dataset.filtroValor ?? (grupo === 'linha' ? 'todas' : 'todos');
       atualizarBotoes();
       aplicarFiltros();
@@ -239,7 +238,6 @@ const opcoesContagem = [
   document.querySelector('[data-limpar-filtros]')?.addEventListener('click', () => {
     valores.ano = 'todos';
     valores.linha = 'todas';
-    valores.tipo = 'todos';
     valores.autor = '';
     atualizarBotoes();
     aplicarFiltros();
@@ -308,7 +306,8 @@ const opcoesContagem = [
   .faixa-contagens div { padding: 14px; border-radius: 10px; background: var(--superficie-suave); }
   .faixa-contagens dt { color: var(--texto-secundario); font-size: .78rem; }
   .faixa-contagens dd { margin: 0; color: var(--texto-titulo); font-size: 1.5rem; font-weight: 800; }
-  .navegacao-local { display: flex; width: calc(100% - 48px); max-width: 1112px; box-sizing: border-box; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin: 28px 24px; padding: 14px 18px; border: 1px solid var(--borda); border-radius: 12px; background: var(--superficie); }
+  .navegacao-local-container { margin-block: 28px; }
+  .navegacao-local { display: flex; width: 100%; box-sizing: border-box; flex-wrap: wrap; align-items: center; gap: 12px 22px; padding: 14px 18px; border: 1px solid var(--borda); border-radius: 12px; background: var(--superficie); }
   .navegacao-local a { font-size: .9rem; }
   .secao-producao { margin-top: 24px; padding: clamp(22px, 4vw, 36px); border: 1px solid var(--borda); border-radius: 16px; background: var(--superficie); }
   .secao-producao > .etiqueta { margin: 0 0 5px; color: var(--verde); font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }

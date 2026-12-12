@@ -81,6 +81,12 @@ export interface Producao {
     tipo: 'banner' | 'capa-slides' | 'resumo-grafico' | 'foto';
     posicao?: string;
   };
+  imagemDestaque?: {
+    src: string;
+    alt: string;
+    tipo: 'banner' | 'capa-slides' | 'resumo-grafico' | 'foto';
+    posicao?: string;
+  };
   apresentacao?: Apresentacao;
   resumoAcessivel: ResumoAcessivel;
   resumoOriginal?: string;
@@ -136,6 +142,11 @@ export const producoes: Producao[] = [
       credito: 'Rocha et al. (2026), Cognitive Computation',
       licenca: { nome: 'CC BY 4.0', url: 'https://creativecommons.org/licenses/by/4.0/' },
       tipo: 'resumo-grafico',
+    },
+    imagemDestaque: {
+      src: '/docs/producao_cientifica/2026/cogcomp2026-revisao-escopo-ccn/cover_sŕingerLink.png',
+      alt: 'Cabeçalho da página do artigo na Springer Nature Link, com o título, a revista Cognitive Computation e a informação de acesso aberto.',
+      tipo: 'foto',
     },
     resumoAcessivel: {
       motivacao: 'Partimos do campo da Neurociência Cognitiva Computacional, que combina modelos computacionais e estudos do cérebro para explicar funções como memória, linguagem e tomada de decisão. Como a área cresceu muito na última década sem um mapeamento sistemático de seus avanços, buscamos reunir esse panorama.',
@@ -934,6 +945,7 @@ export function validarProducoes(): void {
     }
 
     if (producao.imagem) validarArquivoPublico(producao.imagem.src, `imagem da produção "${producao.id}"`);
+    if (producao.imagemDestaque) validarArquivoPublico(producao.imagemDestaque.src, `imagem de destaque da produção "${producao.id}"`);
     if (producao.apresentacao?.pdf) validarArquivoPublico(producao.apresentacao.pdf, `PDF da produção "${producao.id}"`);
     if (producao.apresentacao?.foto) {
       validarArquivoPublico(producao.apresentacao.foto.src, `foto da produção "${producao.id}"`);
