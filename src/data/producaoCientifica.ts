@@ -44,6 +44,7 @@ export interface Apresentacao {
   formato: 'banner' | 'slides' | 'oral';
   pdf?: string;
   apresentadoPor?: string[];
+  apresentadoPorNome?: string[];
   foto?: {
     src: string;
     alt: string;
@@ -535,6 +536,7 @@ export const producoes: Producao[] = [
     apresentacao: {
       formato: 'banner',
       pdf: '/docs/producao_cientifica/2026/resumos-banners/ccnec/banner_ccnec_2026_ana-mercia.pdf',
+      apresentadoPorNome: ['Ana Mércia Alves de Lima'],
     },
     resumoAcessivel: {
       motivacao: 'A experiência com pessoas que convivem com disfunção temporomandibular e dor orofacial despertou o interesse pela avaliação psicológica e pela relação entre hipervigilância, dor crônica e funções cognitivas.',
@@ -555,6 +557,7 @@ export const producoes: Producao[] = [
       { nome: 'Alanny Santana' },
     ],
     ano: 2026,
+    data: '2026-09-16',
     veiculo: {
       tipo: 'evento',
       nome: '17º Cursos e Conferências em Neurociência e Comportamento',

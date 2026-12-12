@@ -12,7 +12,10 @@ const citation = gerarCitacaoABNT(producao);
 const autores = producao.autores.map((autor) => ({
   ...autor,
   pessoa: autor.pessoaId ? encontrarPessoa(autor.pessoaId) : undefined,
-  apresentou: Boolean(autor.pessoaId && producao.apresentacao?.apresentadoPor?.includes(autor.pessoaId)),
+  apresentou: Boolean(
+    (autor.pessoaId && producao.apresentacao?.apresentadoPor?.includes(autor.pessoaId))
+    || producao.apresentacao?.apresentadoPorNome?.includes(autor.nome),
+  ),
 }));
 const dataApresentacao = producao.data
   ? new Date(`${producao.data}T12:00:00`).toLocaleDateString('pt-BR', { dateStyle: 'long' })
