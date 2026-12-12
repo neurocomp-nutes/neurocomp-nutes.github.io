@@ -105,6 +105,22 @@ const relacionados = (producao.relacionados ?? [])
       </section>
     )}
 
+    {producao.apresentacao?.formato === 'banner' && !producao.imagem && producao.apresentacao.pdf && (
+      <section class="bloco-modal material">
+        <h3>Banner apresentado</h3>
+        <object
+          type="application/pdf"
+          aria-label={`Banner de ${producao.titulo}`}
+          data-pdf-src={producao.apresentacao.pdf}
+        >
+          <p>O visualizador de PDF não está disponível. <a href={producao.apresentacao.pdf} target="_blank" rel="noopener noreferrer">Baixar banner (PDF) ↗<span class="somente-leitor"> (abre em nova aba)</span></a></p>
+        </object>
+        <a href={producao.apresentacao.pdf} target="_blank" rel="noopener noreferrer">
+          Baixar banner (PDF) ↗<span class="somente-leitor"> (abre em nova aba)</span>
+        </a>
+      </section>
+    )}
+
     {producao.apresentacao?.formato === 'slides' && producao.apresentacao.pdf && (
       <section class="bloco-modal material">
         <h3>Apresentação em slides</h3>
