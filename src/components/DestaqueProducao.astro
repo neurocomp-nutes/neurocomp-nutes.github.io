@@ -101,9 +101,33 @@ const autores = producao.autores.map((autor) => {
 
 <style>
   .destaque-producao { display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(0, .82fr); overflow: hidden; border: 1px solid var(--borda); border-radius: 16px; background: var(--superficie); box-shadow: 0 8px 24px var(--sombra-cartao); }
-  .imagem-destaque { display: flex; min-width: 0; min-height: 0; flex-direction: column; justify-content: center; align-self: start; background: var(--superficie); }
-  .imagem-destaque > img { display: block; width: 100%; height: auto; max-height: 620px; object-fit: contain; }
-  .legenda { margin: 0; padding: 12px 16px; color: var(--texto-secundario); font-size: .78rem; }
+  .imagem-destaque {
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Centraliza verticalmente no card */
+    align-items: center;     /* Centraliza horizontalmente */
+    min-width: 0;
+    min-height: 0;
+    height: 100%;            /* Garante que ocupe toda a altura da coluna do grid */
+    background: var(--superficie);
+  }
+
+  .imagem-destaque > img {
+    display: block;
+    width: auto;             /* Evita esticar desnecessariamente se for pequena */
+    max-width: 100%;         /* Não deixa vazar da coluna */
+    height: auto;
+    max-height: 620px;
+    object-fit: contain;
+  }
+
+  .legenda {
+    margin: 0;
+    padding: 12px 16px;
+    color: var(--texto-secundario);
+    font-size: .78rem;
+    text-align: center;      /* Opcional: centraliza o texto da legenda também */
+  }
   .texto-destaque { padding: clamp(22px, 4vw, 36px); }
   .selos { display: flex; flex-wrap: wrap; gap: 7px; }
   .selo { padding: 4px 10px; border-radius: 999px; background: var(--superficie-suave); color: var(--verde); font-size: .75rem; font-weight: 700; }

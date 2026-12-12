@@ -12,7 +12,7 @@ import CartaoAlumni from '../components/CartaoAlumni.astro';
 import { membros, gruposEquipe } from '../data/membros';
 import { membrosNaoHumanos } from '../data/membrosNaoHumanos';
 import { alumni, ordenarAlumni } from '../data/alumni';
-import { contagens, producoesOrdenadas, producoes, validarProducoes } from '../data/producaoCientifica';
+import { contagens, producoes, validarProducoes } from '../data/producaoCientifica';
 import { validarIdsPessoas } from '../data/pessoas';
 
 validarIdsPessoas();
@@ -20,9 +20,16 @@ validarProducoes();
 
 const contagemProducao = contagens();
 const destaqueProducao = producoes.find((producao) => Boolean(producao.destaque));
-const producoesRecentes = producoesOrdenadas
-  .filter((producao) => producao.id !== destaqueProducao?.id)
-  .slice(0, 3);
+const ordemPremiosCCNeC17 = ['1º lugar', '2º lugar', 'Menção honrosa'];
+const producoesPremiadasCCNeC17 = producoes
+  .filter((producao) =>
+    producao.ano === 2026
+    && producao.tipo === 'resumo'
+    && producao.veiculo.sigla === 'CCNeC'
+    && producao.veiculo.edicao === '17ª edição'
+    && ordemPremiosCCNeC17.includes(producao.premio ?? '')
+  )
+  .sort((a, b) => ordemPremiosCCNeC17.indexOf(a.premio ?? '') - ordemPremiosCCNeC17.indexOf(b.premio ?? ''));
 const alumniOrdenados = ordenarAlumni();
 
 // <-------------------AGRUPAMENTO DA EQUIPE------------------->
@@ -238,7 +245,7 @@ const noticias = [
     </dl>
     {destaqueProducao && <DestaqueProducao producao={destaqueProducao} compacto />}
     <div class="grade-producoes-home">
-      {producoesRecentes.map((producao) => <CartaoProducao producao={producao} />)}
+      {producoesPremiadasCCNeC17.map((producao) => <CartaoProducao producao={producao} />)}
     </div>
     <a class="botao-ver-producao" href="/producao-cientifica/">Ver toda a produção científica</a>
   </Secao>
