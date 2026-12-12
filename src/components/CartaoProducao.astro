@@ -106,8 +106,11 @@ const destino = `/producao-cientifica/#${producao.id}`;
   .imagem-capa-slides, .imagem-resumo-grafico { object-fit: contain; background: var(--superficie-suave); }
   .selo-premio {
     position: absolute;
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
     top: 12px;
-    left: 12px;
+    right: 12px;
     padding: 6px 10px;
     border: 1px solid rgb(255 255 255 / 55%);
     border-radius: 999px;
@@ -115,8 +118,9 @@ const destino = `/producao-cientifica/#${producao.id}`;
     color: #382508;
     font-size: .78rem;
     font-weight: 800;
+    text-align: left;
   }
-  .selo-premio svg { width: 18px; height: 18px; fill: #f3c66b; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  .selo-premio svg { display: block; flex: 0 0 18px; width: 18px; height: 18px; fill: #f3c66b; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
   .conteudo-cartao { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: 20px; }
   .selos { display: flex; flex-wrap: wrap; gap: 6px; }
   .selo { padding: 3px 9px; border-radius: 999px; background: var(--superficie-suave); color: var(--verde); font-size: .72rem; font-weight: 700; }
