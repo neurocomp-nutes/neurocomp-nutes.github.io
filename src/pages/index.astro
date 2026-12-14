@@ -269,7 +269,7 @@ const noticias = [
       <p>Espaço dedicado a quem já fez parte do NeuroComp.</p>
       {alumniOrdenados.length > 0 ? (
         <div class="grade-alumni">
-          {alumniOrdenados.map((pessoa) => <CartaoAlumni pessoa={pessoa} producoes={producoes} />)}
+          {alumniOrdenados.map((pessoa) => <CartaoAlumni pessoa={pessoa} />)}
         </div>
       ) : (
         <div class="pendente"><p>Lista de antigos membros em preparação.</p></div>

@@ -109,8 +109,7 @@ export const producoes: Producao[] = [
       { nome: 'Aline Macedo Brito', pessoaId: 'aline-macedo-brito' },
       { nome: 'Thaynara Paiva Barbosa', pessoaId: 'thaynara-paiva' },
       { nome: 'João Pedro Pinheiro Alves', pessoaId: 'joao-pedro-pinheiro-alves' },
-      // Marcella Viana da Silva Lins recebe pessoaId quando os dados dela forem cadastrados em alumni.ts
-      { nome: 'Marcella Viana da Silva Lins' },
+      { nome: 'Marcella Viana da Silva Lins', pessoaId: 'marcella-lins' },
       { nome: 'Edna de Queiroz Maciel', pessoaId: 'edna-de-queiroz-maciel' },
       { nome: 'Lauriston Medeiros Paixão', pessoaId: 'lauriston-medeiros-paixao' },
     ],
@@ -206,7 +205,7 @@ export const producoes: Producao[] = [
     titulo: 'Compreendendo os avanços na Neurociência Cognitiva Computacional nos últimos 10 anos: uma revisão de escopo',
     autores: [
       { nome: 'Tiago Souto Rocha', pessoaId: 'tiago-souto-rocha' },
-      { nome: 'Marcella Viana da Silva Lins' },
+      { nome: 'Marcella Viana da Silva Lins', pessoaId: 'marcella-lins' },
       { nome: 'Aline Macedo Brito', pessoaId: 'aline-macedo-brito' },
       { nome: 'Thaynara Paiva Barbosa', pessoaId: 'thaynara-paiva' },
       { nome: 'Edna de Queiroz Maciel', pessoaId: 'edna-de-queiroz-maciel' },
