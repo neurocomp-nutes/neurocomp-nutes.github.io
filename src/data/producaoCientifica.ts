@@ -14,7 +14,7 @@ export type SituacaoEditorial =
   | 'submetido'
   | 'preprint';
 
-export type LinhaSlug = 'memoria' | 'dor' | 'epilepsia';
+export type LinhaSlug = 'memoria' | 'dor';
 
 export interface Autor {
   nome: string;
@@ -143,7 +143,7 @@ export const producoes: Producao[] = [
       tipo: 'resumo-grafico',
     },
     imagemDestaque: {
-      src: '/docs/producao_cientifica/2026/cogcomp2026-revisao-escopo-ccn/cover_sŕingerLink.png',
+      src: '/docs/producao_cientifica/2026/cogcomp2026-revisao-escopo-ccn/cover_springer_link.png',
       alt: 'Cabeçalho da página do artigo na Springer Nature Link, com o título, a revista Cognitive Computation e a informação de acesso aberto.',
       tipo: 'foto',
     },
@@ -188,7 +188,6 @@ export const producoes: Producao[] = [
     },
     apresentacao: {
       formato: 'slides',
-      pdf: '/docs/producao_cientifica/2025/ccnec/resumo_final_ccnec_2025_computacao.pdf',
       apresentadoPor: ['sabrina-de-figueiredo-souto'],
     },
     resumoAcessivel: {
@@ -229,10 +228,10 @@ export const producoes: Producao[] = [
     identificadores: { isbn: '978-65-272-1811-1' },
     links: {
       pagina: 'https://www.even3.com.br/anais/ccnec2025/1268033-compreendendo-os-avancos-na-neurociencia-cognitiva-computacional-nos-ultimos-10-anos--uma-revisao-de-escopo',
+      pdf: '/docs/producao_cientifica/2025/ccnec/resumo_final_ccnec_2025_psicologia.pdf',
     },
     apresentacao: {
       formato: 'slides',
-      pdf: '/docs/producao_cientifica/2025/ccnec/resumo_final_ccnec_2025_psicologia.pdf',
       apresentadoPor: ['tiago-souto-rocha'],
     },
     resumoAcessivel: {
@@ -247,10 +246,10 @@ export const producoes: Producao[] = [
     tipo: 'resumo',
     titulo: 'Avanços da Neurociência Computacional na Fisioterapia Neurológica: um protocolo de revisão de escopo',
     autores: [
+      { nome: 'Laís Borba do Nascimento', pessoaId: 'lais-borba' },
       { nome: 'Lauriston Medeiros Paixão', pessoaId: 'lauriston-medeiros-paixao' },
       { nome: 'Ingryd Cavalcanti de Lima' },
       { nome: 'João Serpa Dias dos Santos' },
-      { nome: 'Laís Borba do Nascimento', pessoaId: 'lais-borba' },
       { nome: 'Luana Grismino Silva' },
     ],
     ano: 2025,
@@ -275,8 +274,7 @@ export const producoes: Producao[] = [
       pdf: '/docs/producao_cientifica/2025/ccnec/resumo_final_ccnec_2025_fisioterapia.pdf',
     },
     apresentacao: {
-      formato: 'oral',
-      pdf: '/docs/producao_cientifica/2025/ccnec/resumo_final_ccnec_2025_fisioterapia.pdf',
+      formato: 'slides',
       apresentadoPor: ['lais-borba'],
     },
     resumoAcessivel: {
@@ -318,8 +316,7 @@ export const producoes: Producao[] = [
       pdf: '/docs/producao_cientifica/2025/ccnec/resumo_final_ccnec_2025_joao.pdf',
     },
     apresentacao: {
-      formato: 'oral',
-      pdf: '/docs/producao_cientifica/2025/ccnec/resumo_final_ccnec_2025_joao.pdf',
+      formato: 'slides',
       apresentadoPor: ['joao-pedro-pinheiro-alves'],
     },
     resumoAcessivel: {
@@ -350,12 +347,12 @@ export const producoes: Producao[] = [
       local: 'João Pessoa (PB)',
       instituicao: 'UFPB',
     },
-    situacao: 'apresentado',
+    situacao: 'aprovado-evento',
     idioma: 'pt-BR',
     modalidade: 'Resumo simples',
     areaTematica: 'Neurociência e novas tecnologias',
     palavrasChave: ['Epilepsia', 'Eletroencefalografia', 'Aprendizado de Máquina', 'Predição de crises', 'Dispositivos vestíveis'],
-    linhas: ['epilepsia'],
+    linhas: [],
     premio: '1º lugar',
     apresentacao: {
       formato: 'banner',
@@ -368,16 +365,16 @@ export const producoes: Producao[] = [
       tipo: 'banner',
     },
     resumoAcessivel: {
-      motivacao: 'A imprevisibilidade das crises epilépticas exige métodos de predição mais precisos e personalizados, considerando a variabilidade dos sinais eletroencefalográficos entre indivíduos. A pesquisa busca aplicar aprendizado de máquina para identificar padrões que antecedem crises e contribuir para sistemas de alerta antecipado.',
-      resultados: 'O estudo utilizou três bases clínicas e uma base vestível de EEG, com 26 pacientes e 127 crises. Um classificador Random Forest foi comparado com janelas pré-ictais estimadas individualmente e fixas. O desempenho variou entre pacientes e permaneceu estável em montagens clínicas de dezessete a onze eletrodos, atingindo 0,67 na base vestível.',
-      utilidade: 'Os resultados reforçam que uma única janela pré-ictal fixa é insuficiente e que a individualização pode melhorar o monitoramento preditivo. Eles também indicam o potencial de dispositivos vestíveis para apoiar sistemas de alerta de crises.',
+      motivacao: 'A duração do período que antecede uma crise epiléptica (pré-ictal) pode variar entre pacientes, o que dificulta adotar uma única janela de tempo. Investigamos retrospectivamente o quanto é possível distinguir, no eletroencefalograma (EEG), esse estado do período entre crises (interictal).',
+      resultados: 'Analisamos quatro bases públicas de EEG, com 26 pacientes e 127 crises, usando um classificador Random Forest. Conseguimos estimar a janela individual em 22 dos 26 pacientes, entre 6 e 29 minutos, mas ela não trouxe vantagem consistente em toda a amostra em comparação com janelas fixas. No EEG vestível, a área sob a curva (AUC) média foi de 0,67. Também vimos que protocolos de validação menos rigorosos elevam artificialmente a AUC para perto de 1,00.',
+      utilidade: 'O estudo mostra que a separação entre os dois estados depende muito de cada paciente e que a forma de validar o modelo muda bastante o resultado. Isso ajuda a evitar conclusões otimistas demais e indica potencial para investigar configurações com menos eletrodos.',
     },
     revisadoPelosAutores: false,
   },
   {
     id: 'ccnec2026-tiago-alzheimer',
     tipo: 'resumo',
-    titulo: 'Uso de inteligência artificial explicável com biomarcadores espectrais de EEG no rastreio da doença de Alzheimer',
+    titulo: 'Aprendizado de máquina explicável para detecção da doença de Alzheimer via eletroencefalografia em repouso',
     autores: [
       { nome: 'Tiago Souto Rocha', pessoaId: 'tiago-souto-rocha' },
       { nome: 'Georis Samuel Martins Gouveia', pessoaId: 'georis-samuel' },
@@ -395,7 +392,7 @@ export const producoes: Producao[] = [
       local: 'João Pessoa (PB)',
       instituicao: 'UFPB',
     },
-    situacao: 'apresentado',
+    situacao: 'aprovado-evento',
     idioma: 'pt-BR',
     modalidade: 'Resumo simples',
     areaTematica: 'Neurociência e novas tecnologias',
@@ -409,7 +406,7 @@ export const producoes: Producao[] = [
     },
     imagem: {
       src: '/imgs/producao_cientifica/2026/resumos-banners/ccnec/banner_ccnec_2026_tiago_segundo_lugar.webp',
-      alt: 'Banner do trabalho sobre inteligência artificial explicável com biomarcadores espectrais de EEG no rastreio da doença de Alzheimer',
+      alt: 'Banner do trabalho Aprendizado de máquina explicável para detecção da doença de Alzheimer via eletroencefalografia em repouso',
       tipo: 'banner',
     },
     resumoAcessivel: {
@@ -440,7 +437,7 @@ export const producoes: Producao[] = [
       local: 'João Pessoa (PB)',
       instituicao: 'UFPB',
     },
-    situacao: 'apresentado',
+    situacao: 'aprovado-evento',
     idioma: 'pt-BR',
     modalidade: 'Resumo simples',
     areaTematica: 'Neurociência cognitiva e neuropsicologia',
@@ -483,7 +480,7 @@ export const producoes: Producao[] = [
       local: 'João Pessoa (PB)',
       instituicao: 'UFPB',
     },
-    situacao: 'apresentado',
+    situacao: 'aprovado-evento',
     idioma: 'pt-BR',
     modalidade: 'Resumo simples',
     areaTematica: 'Neurociência e novas tecnologias',
@@ -501,8 +498,8 @@ export const producoes: Producao[] = [
     },
     resumoAcessivel: {
       motivacao: 'A dor neuropática é avaliada principalmente pelo relato subjetivo do paciente. Estudos usam biomarcadores distintos com preprocessamentos e equipamentos diferentes, dificultando comparações diretas. A pesquisa reuniu essas medidas em um mesmo pipeline para identificar quais são mais significativas.',
-      resultados: 'Seis conjuntos de biomarcadores foram comparados em condições equivalentes: potência espectral, acoplamento fase-amplitude, assimetria hemisférica, parâmetros de Hjorth, entropia e combinação das medidas. O acoplamento fase-amplitude apresentou o melhor desempenho individual, seguido pela entropia.',
-      utilidade: 'Os achados apontam o acoplamento fase-amplitude como biomarcador promissor para avaliação objetiva da dor neuropática e mostram que a seleção das características essenciais reduz o efeito de métricas ruidosas.',
+      resultados: 'Comparamos, em condições equivalentes, cinco categorias de biomarcadores e a combinação delas: potência espectral, acoplamento fase-amplitude, assimetria hemisférica, parâmetros de Hjorth e entropia. O acoplamento fase-amplitude teve o melhor desempenho individual (63% de acurácia), seguido pela entropia (51%), enquanto a combinação das medidas ficou em 40%.',
+      utilidade: 'O acoplamento fase-amplitude é um biomarcador promissor para a avaliação objetiva da dor neuropática, mas o desempenho ainda é insuficiente para uso clínico. Também mostramos que reunir mais características não garante uma predição melhor.',
     },
     revisadoPelosAutores: false,
   },
@@ -527,7 +524,7 @@ export const producoes: Producao[] = [
       local: 'João Pessoa (PB)',
       instituicao: 'UFPB',
     },
-    situacao: 'apresentado',
+    situacao: 'aprovado-evento',
     idioma: 'pt-BR',
     modalidade: 'Resumo simples',
     areaTematica: 'Neurociência e saúde',
@@ -555,11 +552,11 @@ export const producoes: Producao[] = [
     tipo: 'resumo',
     titulo: 'Além da potência espectral: um estudo comparativo de categorias de biomarcadores de eletroencefalograma usando aprendizado de máquina para rastreio da doença de Alzheimer',
     autores: [
-      { nome: 'Lauriston Medeiros Paixão', pessoaId: 'lauriston-medeiros-paixao' },
       { nome: 'Shara Isabell Alves de Oliveira', pessoaId: 'shara-isabell' },
-      { nome: 'Georis Samuel Martins Gouveia', pessoaId: 'georis-samuel' },
-      { nome: 'Tiago Souto Rocha', pessoaId: 'tiago-souto-rocha' },
       { nome: 'Sabrina de Figueiredo Souto', pessoaId: 'sabrina-de-figueiredo-souto' },
+      { nome: 'Tiago Souto Rocha', pessoaId: 'tiago-souto-rocha' },
+      { nome: 'Georis Samuel Martins Gouveia', pessoaId: 'georis-samuel' },
+      { nome: 'Lauriston Medeiros Paixão', pessoaId: 'lauriston-medeiros-paixao' },
     ],
     ano: 2026,
     data: '2026-09-17',
@@ -571,7 +568,7 @@ export const producoes: Producao[] = [
       local: 'João Pessoa (PB)',
       instituicao: 'UFPB',
     },
-    situacao: 'apresentado',
+    situacao: 'aprovado-evento',
     idioma: 'pt-BR',
     modalidade: 'Resumo simples',
     areaTematica: 'Neurociência e novas tecnologias',
@@ -588,8 +585,8 @@ export const producoes: Producao[] = [
       tipo: 'banner',
     },
     resumoAcessivel: {
-      motivacao: 'A maioria dos estudos compara classificadores com metodologias divergentes e poucos esclarece quais biomarcadores fisiológicos oferecem maior capacidade discriminativa sob condições experimentais equivalentes.',
-      resultados: 'Atributos de potência espectral, lentificação, complexidade, conectividade, sincronização e informação mútua foram avaliados em 65 participantes. Conectividade e complexidade atingiram os melhores desempenhos individuais, ambas com 75 por cento de precisão. A assinatura multivariada alcançou 81 por cento.',
+      motivacao: 'A maioria dos estudos compara classificadores com metodologias divergentes e poucos esclarecem quais biomarcadores fisiológicos oferecem maior capacidade discriminativa sob condições experimentais equivalentes.',
+      resultados: 'Atributos de potência espectral, lentificação, complexidade, conectividade, sincronização e informação mútua foram avaliados em 65 participantes. Conectividade e complexidade atingiram os melhores desempenhos individuais, ambas com 75 por cento de acurácia. A assinatura multivariada alcançou 81 por cento.',
       utilidade: 'Os resultados mostram que biomarcadores de conectividade e dinâmica não linear podem ser mais informativos que medidas tradicionais de lentificação e que uma análise integrada do cérebro oferece maior capacidade discriminativa.',
     },
     revisadoPelosAutores: false,
@@ -615,9 +612,9 @@ export const producoes: Producao[] = [
       local: 'João Pessoa (PB)',
       instituicao: 'UFPB',
     },
-    situacao: 'apresentado',
+    situacao: 'aprovado-evento',
     idioma: 'pt-BR',
-    modalidade: 'Banner',
+    modalidade: 'Resumo simples',
     areaTematica: 'Intervenções em neurociência clínica',
     palavrasChave: ['Neuromodulação', 'ENV', 'Dor', 'taVNS'],
     linhas: ['dor'],
@@ -659,7 +656,7 @@ export const producoes: Producao[] = [
       local: 'João Pessoa (PB)',
       instituicao: 'UFPB',
     },
-    situacao: 'apresentado',
+    situacao: 'aprovado-evento',
     idioma: 'pt-BR',
     modalidade: 'Resumo simples',
     areaTematica: 'Neurociência cognitiva e neuropsicologia',
@@ -703,7 +700,7 @@ export const producoes: Producao[] = [
       local: 'João Pessoa (PB)',
       instituicao: 'UFPB',
     },
-    situacao: 'apresentado',
+    situacao: 'aprovado-evento',
     idioma: 'pt-BR',
     modalidade: 'Resumo simples',
     areaTematica: 'Neurociência cognitiva e neuropsicologia',
@@ -721,9 +718,9 @@ export const producoes: Producao[] = [
       tipo: 'banner',
     },
     resumoAcessivel: {
-      motivacao: 'O trabalho investigou se sintomas depressivos influenciam a cognição e podem indicar declínio cognitivo em idosos.',
-      resultados: 'Os dados do banner indicam a avaliação da eficiência do sono, dos sintomas depressivos e do desempenho cognitivo em idosos, mas os resultados detalhados e a confirmação da via de mediação não foram fornecidos separadamente.',
-      utilidade: 'A análise pode contribuir para compreender se o sono e os sintomas depressivos participam de vias associadas ao declínio cognitivo em idosos.',
+      motivacao: 'O sono e a saúde mental mudam com o envelhecimento e podem se relacionar com o declínio cognitivo. Investigamos se a eficiência do sono e os sintomas depressivos estão associados ao desempenho cognitivo em idosos.',
+      resultados: 'Fizemos uma análise secundária do banco público RESILIENT, com amostras de 54 a 69 pessoas com 60 anos ou mais. Sono e cognição não se associaram diretamente (ρ = 0,12; p = 0,19), mas os sintomas depressivos se associaram tanto ao sono (ρ = -0,28; p = 0,01) quanto à cognição (ρ = -0,33; p = 0,007): sono menos eficiente acompanhou mais sintomas, e mais sintomas acompanharam pior desempenho. Isso sugere uma possível associação indireta, que ainda precisa ser confirmada.',
+      utilidade: 'Os sintomas depressivos podem ser um alvo relevante para a prevenção precoce do declínio cognitivo. Como o estudo é transversal, ele não demonstra relação de causa, e serão necessários estudos longitudinais e com amostras maiores.',
     },
     revisadoPelosAutores: false,
   },
@@ -748,7 +745,7 @@ export const producoes: Producao[] = [
       local: 'João Pessoa (PB)',
       instituicao: 'UFPB',
     },
-    situacao: 'apresentado',
+    situacao: 'aprovado-evento',
     idioma: 'pt-BR',
     modalidade: 'Resumo simples',
     areaTematica: 'Neurociência cognitiva e neuropsicologia',
@@ -786,7 +783,7 @@ export const producoes: Producao[] = [
     data: '2026-11-27',
     veiculo: {
       tipo: 'evento',
-      nome: 'Simpósio de Reumatologia da Paraíba',
+      nome: 'I Simpósio de Fisioterapia em Reumatologia da Paraíba',
       local: 'Campina Grande (PB)',
       instituicao: 'UEPB',
     },
@@ -808,7 +805,7 @@ export const producoes: Producao[] = [
     },
     resumoAcessivel: {
       motivacao: 'A fibromialgia é uma condição de sensibilização central com resposta limitada às terapias convencionais. A taVNS foi investigada como alternativa complementar diante da falta de padronização dos protocolos.',
-      resultados: 'A busca exploratória encontrou principalmente ensaios pilotos e randomizados de pequeno porte. Sessões de 30 minutos, cinco vezes por semana, durante quatro semanas foram recorrentes, assim como frequências de 1 a 30 Hz e larguras de pulso de 50 a 250 microsegundos.',
+      resultados: 'Incluímos 8 estudos, em sua maioria ensaios piloto ou randomizados de pequeno porte, com protocolos heterogêneos. As frequências relatadas foram de 10 a 25 Hz, as larguras de pulso de menos de 250 a 500 microssegundos e as sessões de 15 a 30 minutos, com 5 a 20 sessões ao longo de 1 a 4 semanas. Observamos redução da dor e melhora do impacto da fibromialgia, do sono e da catastrofização (esta última associada à educação em dor), enquanto os resultados sobre o sistema nervoso autônomo foram inconsistentes.',
       utilidade: 'Os resultados indicam sinais promissores da taVNS na fibromialgia, mas a heterogeneidade dos protocolos e a limitação das amostras reforçam a necessidade de padronização e ensaios controlados.',
     },
     revisadoPelosAutores: false,
@@ -896,6 +893,9 @@ export function gerarCitacaoABNT(producao: Producao, dataAcesso = new Date()): s
 
   const localEditora = [producao.veiculo.local, producao.veiculo.instituicao].filter(Boolean).join(': ');
   const publicacao = localEditora ? `${localEditora}, ${producao.ano}` : `${producao.ano}`;
+  if (!producao.links?.pagina) {
+    return `${autores}. ${producao.titulo}. Trabalho apresentado no ${producao.veiculo.nome}, ${publicacao}.`;
+  }
   const link = producao.links?.pagina
     ? `. Disponível em: ${producao.links.pagina}. Acesso em: ${dataAcesso.toLocaleDateString('pt-BR')}`
     : '';
@@ -946,6 +946,7 @@ export function validarProducoes(): void {
     if (producao.imagem) validarArquivoPublico(producao.imagem.src, `imagem da produção "${producao.id}"`);
     if (producao.imagemDestaque) validarArquivoPublico(producao.imagemDestaque.src, `imagem de destaque da produção "${producao.id}"`);
     if (producao.apresentacao?.pdf) validarArquivoPublico(producao.apresentacao.pdf, `PDF da produção "${producao.id}"`);
+    if (producao.links?.pdf?.startsWith('/')) validarArquivoPublico(producao.links.pdf, `PDF do link oficial da produção "${producao.id}"`);
     if (producao.apresentacao?.foto) {
       validarArquivoPublico(producao.apresentacao.foto.src, `foto da produção "${producao.id}"`);
     }

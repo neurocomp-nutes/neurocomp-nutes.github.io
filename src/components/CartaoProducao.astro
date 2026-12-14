@@ -14,9 +14,7 @@ const nomeLinha = linha === 'memoria'
   ? 'Memória'
   : linha === 'dor'
     ? 'Dor'
-    : linha === 'epilepsia'
-      ? 'Epilepsia'
-      : 'Transversal';
+    : 'Transversal';
 const formato = producao.apresentacao?.formato;
 const rotuloFormato = formato === 'banner' ? 'Banner' : formato === 'slides' ? 'Slides' : formato === 'oral' ? 'Oral' : '';
 const primeiroAutor = producao.autores[0]?.nome;
