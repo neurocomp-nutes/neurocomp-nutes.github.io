@@ -37,7 +37,8 @@ export const alumni: ExIntegrante[] = [
     id: 'marcella-lins',
     nome: 'Marcella Lins',
     foto: '/imgs/people/marcella.jpeg',
-    formacaoNaEpoca: 'Graduanda',
+    periodo: { inicio: '2025-06', fim: '2026-06' },
+    formacaoNaEpoca: 'Graduanda em Computação (UEPB)',
     linhas: [],
     contribuicoes: [
       {
