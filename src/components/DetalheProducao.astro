@@ -174,7 +174,7 @@ const relacionados = (producao.relacionados ?? [])
       </details>
     )}
 
-    {(producao.links?.pagina || producao.links?.pdf || producao.identificadores?.doi) && (
+    {(producao.links?.pagina || producao.links?.pdf || producao.identificadores?.doi || producao.situacao === 'aprovado-evento') && (
       <section class="bloco-modal links-oficiais">
         <h3>Links oficiais</h3>
         <div>
@@ -182,7 +182,7 @@ const relacionados = (producao.relacionados ?? [])
             <a href={producao.links.pagina} target="_blank" rel="noopener noreferrer">Página do trabalho ↗<span class="somente-leitor"> (abre em nova aba)</span></a>
           )}
           {producao.links?.pdf && (
-            <a href={producao.links.pdf} target="_blank" rel="noopener noreferrer">PDF ↗<span class="somente-leitor"> (abre em nova aba)</span></a>
+            <a href={producao.links.pdf} target="_blank" rel="noopener noreferrer">{producao.tipo === 'resumo' ? 'Resumo (PDF)' : 'PDF'} ↗<span class="somente-leitor"> (abre em nova aba)</span></a>
           )}
           {producao.identificadores?.doi && (
             <a href={`https://doi.org/${producao.identificadores.doi}`} target="_blank" rel="noopener noreferrer">
@@ -190,6 +190,7 @@ const relacionados = (producao.relacionados ?? [])
             </a>
           )}
         </div>
+        {producao.situacao === 'aprovado-evento' && <p>Link disponível quando os anais forem publicados</p>}
       </section>
     )}
 
@@ -257,7 +258,8 @@ const relacionados = (producao.relacionados ?? [])
   .somente-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   @media (max-width: 600px) {
     .detalhe-producao { width: 100vw; max-width: none; max-height: 100dvh; height: 100dvh; border: 0; border-radius: 0; }
-    .cabecalho-modal { padding: 20px 18px 16px; }
+    .cabecalho-modal { position: static; padding: 20px 18px 16px; }
+    .fechar-modal { position: fixed; z-index: 3; top: 12px; right: 12px; float: none; }
     .conteudo-modal { padding: 18px; }
     .bloco-modal { padding: 16px; }
     .material object { height: 55vh; }
