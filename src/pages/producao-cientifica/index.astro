@@ -323,6 +323,7 @@ const opcoesContagem = [
   .vazio-edicao, .nenhum-resultado { padding: 18px; border-radius: 10px; background: var(--superficie-suave); color: var(--texto-secundario); }
   .somente-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   [hidden] { display: none !important; }
+  :global(.grade-producoes [hidden]) { display: none !important; }
   @media (max-width: 900px) { .grade-producoes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 760px) { .faixa-contagens { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 649px) {
