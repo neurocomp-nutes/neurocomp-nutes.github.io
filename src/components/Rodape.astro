@@ -1,3 +1,7 @@
+---
+const destinoInicio = Astro.url.pathname === '/' ? '#inicio' : '/#inicio';
+---
+
 <footer id="contato" aria-labelledby="titulo-contato">
   <div class="rodape-interno">
     <div class="apresentacao-rodape">
@@ -33,7 +37,7 @@
 
     <div class="rodape-final">
       <p>NeuroComp · NUTES/UEPB</p>
-      <a class="voltar-inicio" href="#inicio">
+      <a class="voltar-inicio" href={destinoInicio}>
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
           <path d="M12 19V5m-7 7 7-7 7 7"></path>
         </svg>

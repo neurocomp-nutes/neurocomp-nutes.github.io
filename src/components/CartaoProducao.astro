@@ -1,0 +1,145 @@
+---
+import type { Producao } from '../data/producaoCientifica';
+import CapaProducao from './CapaProducao.astro';
+import { rotuloSituacao } from '../data/producaoCientifica';
+import { encontrarPessoa } from '../data/pessoas';
+
+interface Props {
+  producao: Producao;
+}
+
+const { producao } = Astro.props;
+const linha = producao.linhas[0] ?? 'transversal';
+const nomeLinha = linha === 'memoria'
+  ? 'Memória'
+  : linha === 'dor'
+    ? 'Dor'
+    : 'Transversal';
+const formato = producao.apresentacao?.formato;
+const rotuloFormato = formato === 'banner' ? 'Banner' : formato === 'slides' ? 'Slides' : formato === 'oral' ? 'Oral' : '';
+const primeiroAutor = producao.autores[0]?.nome;
+const pessoaPrimeiroAutor = producao.autores[0]?.pessoaId
+  ? encontrarPessoa(producao.autores[0].pessoaId)
+  : undefined;
+const demaisAutores = producao.autores.length - 1;
+const primeiraFrase = producao.resumoAcessivel.utilidade.match(/^.+?[.!?](?=\s|$)/)?.[0]
+  ?? producao.resumoAcessivel.utilidade;
+const destino = `/producao-cientifica/#${producao.id}`;
+---
+
+<article
+  class="cartao-producao"
+  data-producao-card
+  data-item-producao
+  data-ano={producao.ano}
+  data-linhas={linha}
+  data-tipo={producao.tipo}
+  data-autores={producao.autores.flatMap((autor) => autor.pessoaId ? [autor.pessoaId] : []).join(' ')}
+>
+  <div class="imagem-cartao">
+    {producao.imagem ? (
+      <img
+        src={producao.imagem.src}
+        alt={producao.imagem.alt}
+        class:list={[
+          'imagem-producao',
+          `imagem-${producao.imagem.tipo}`,
+        ]}
+        style={{ objectPosition: producao.imagem.posicao ?? (producao.imagem.tipo === 'foto' ? 'center 35%' : 'center top') }}
+        loading="lazy"
+        decoding="async"
+      />
+    ) : (
+      <CapaProducao producao={producao} />
+    )}
+    {producao.premio && (
+      <span class="selo-premio">
+        <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+          <path d="M13 7h22v12a11 11 0 0 1-22 0V7Z" />
+          <path d="M13 12H6v5a9 9 0 0 0 9 9m20-14h7v5a9 9 0 0 1-9 9M24 30v7m-8 4h16m-14-4h12" />
+        </svg>
+        {producao.premio}
+      </span>
+    )}
+  </div>
+  <div class="conteudo-cartao">
+    <div class="selos">
+      <span class="selo">{nomeLinha}</span>
+      <span class="selo situacao">{rotuloSituacao(producao.situacao)}</span>
+      {rotuloFormato && <span class="selo formato">{rotuloFormato}</span>}
+    </div>
+    <p class="metadados">{producao.ano} · {producao.veiculo.sigla ?? producao.veiculo.nome}</p>
+    <h3>{producao.titulo}</h3>
+    {primeiroAutor && (
+      <p class="autores">
+        {pessoaPrimeiroAutor
+          ? <a href={pessoaPrimeiroAutor.ancora}>{primeiroAutor}</a>
+          : primeiroAutor}
+        {demaisAutores > 0 && <> e mais {demaisAutores}</>}
+      </p>
+    )}
+    <p class="utilidade">{primeiraFrase}</p>
+    <a class="link-detalhes" href={destino} data-modal-open={producao.id}>
+      Ver detalhes
+      <svg class="icone-detalhes" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <circle cx="10.8" cy="10.8" r="6.8" />
+        <path d="m16 16 5 5" />
+      </svg>
+      <span class="somente-leitor"> de {producao.titulo}</span>
+    </a>
+  </div>
+</article>
+
+<style>
+  .cartao-producao {
+    position: relative;
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+    background: var(--superficie);
+    box-shadow: 0 4px 14px var(--sombra-cartao);
+    transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+  }
+  .imagem-cartao { position: relative; overflow: hidden; aspect-ratio: 4 / 3; background: var(--superficie-suave); }
+  .imagem-producao { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .imagem-capa-slides, .imagem-resumo-grafico { object-fit: contain; background: var(--superficie-suave); }
+  .selo-premio {
+    position: absolute;
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+    top: 12px;
+    right: 12px;
+    padding: 6px 10px;
+    border: 1px solid rgb(255 255 255 / 55%);
+    border-radius: 999px;
+    background: #f3c66b;
+    color: #382508;
+    font-size: .78rem;
+    font-weight: 800;
+    text-align: left;
+  }
+  .selo-premio svg { display: block; flex: 0 0 18px; width: 18px; height: 18px; fill: #f3c66b; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  .conteudo-cartao { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: 20px; }
+  .selos { display: flex; flex-wrap: wrap; gap: 6px; }
+  .selo { padding: 3px 9px; border-radius: 999px; background: var(--superficie-suave); color: var(--verde); font-size: .72rem; font-weight: 700; }
+  .selo.situacao { background: var(--borda); color: var(--texto); }
+  .selo.formato { background: transparent; border: 1px solid var(--borda); }
+  .metadados { margin: 14px 0 4px; color: var(--texto-secundario); font-size: .8rem; }
+  h3 { display: -webkit-box; overflow: hidden; margin: 0 0 8px; color: var(--texto-titulo); font-size: 1.05rem; line-height: 1.4; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+  .autores { margin: 0 0 10px; color: var(--texto-secundario); font-size: .84rem; }
+  .autores a { position: relative; z-index: 2; }
+  .utilidade { margin: 0 0 18px; color: var(--texto); font-size: .9rem; }
+  .link-detalhes { position: static; z-index: 1; display: inline-flex; gap: 7px; align-items: center; margin-top: auto; color: var(--verde); font-size: .88rem; }
+  .icone-detalhes { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2; }
+  .link-detalhes::after { position: absolute; inset: 0; content: ''; cursor: pointer; }
+  .link-detalhes:focus-visible { outline-offset: -4px; }
+  .somente-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; clip-path: inset(50%); }
+  @media (hover: hover) and (pointer: fine) {
+    .cartao-producao:hover { transform: translateY(-2px); border-color: var(--azul); box-shadow: 0 10px 24px var(--sombra-cartao); }
+  }
+  @media (prefers-reduced-motion: reduce) { .cartao-producao { transition: none; } }
+</style>

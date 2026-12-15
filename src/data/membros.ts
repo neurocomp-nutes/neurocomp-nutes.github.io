@@ -200,7 +200,7 @@ export const membros: Membro[] = [
   {
     id: 'danilo-valerio',
     nome: 'Danilo Valério',
-    grupo: 'graduados',
+    grupo: 'mestrandos',
     interesses: [
       'Processamento de Sinais Neurofisiológicos',
       'Ciência de Dados',
@@ -231,7 +231,7 @@ export const membros: Membro[] = [
   {
     id: 'thaynara-paiva',
     nome: 'Thaynara Paiva',
-    grupo: 'graduados',
+    grupo: 'mestrandos',
     interesses: [
       'Eletroencefalografia (EEG)',
       'Neuromodulação',

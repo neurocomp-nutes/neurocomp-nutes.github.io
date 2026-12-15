@@ -1,12 +1,25 @@
 ---
 import LayoutPrincipal from '../../layouts/LayoutPrincipal.astro';
+import { producoes } from '../../data/producaoCientifica';
 
 const instagramUrl = '';
+const normalizar = (valor: string) => valor.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLocaleLowerCase('pt-BR');
+const localizarTrabalhoPremiado = (trechoTitulo: string, primeiroAutor: string, premio: string) =>
+  producoes.find((producao) =>
+    producao.premio === premio
+    && producao.autores[0]?.nome === primeiroAutor
+    && normalizar(producao.titulo).includes(normalizar(trechoTitulo)),
+  );
+const trabalhosPremiados = [
+  localizarTrabalhoPremiado('Individualização da janela pré-ictal', 'Danilo Pedro da Silva Valério', '1º lugar'),
+  localizarTrabalhoPremiado('Aprendizado de máquina explicável', 'Tiago Souto Rocha', '2º lugar'),
+  localizarTrabalhoPremiado('Sono, sintomas depressivos', 'Aline Macedo Brito', 'Menção honrosa'),
+];
 ---
 
 <LayoutPrincipal
-  titulo="Premiação tripla no XVII CCNeC | NeuroComp"
-  descricao="O grupo NeuroComp, vinculado ao NUTES da UEPB, conquista o 1º e o 2º lugares e uma menção honrosa no XVII Congresso de Neurociência Cognitiva e Comportamento."
+  titulo="Premiação tripla no 17º CCNeC | NeuroComp"
+  descricao="O grupo NeuroComp, vinculado ao NUTES da UEPB, conquista o 1º e o 2º lugares e uma menção honrosa no 17º Cursos e Conferências em Neurociência e Comportamento (CCNeC)."
 >
   <section class="capa-noticia" aria-labelledby="titulo-noticia">
     <a class="voltar" href="/#noticias">← Todas as notícias</a>
@@ -18,9 +31,9 @@ const instagramUrl = '';
             <path d="M13 7h22v12a11 11 0 0 1-22 0V7Z" />
             <path d="M13 12H6v5a9 9 0 0 0 9 9m20-14h7v5a9 9 0 0 1-9 9M24 30v7m-8 4h16m-14-4h12" />
           </svg>
-          <h1 id="titulo-noticia">Premiação tripla para o NeuroComp, do NUTES da UEPB</h1>
+          <h1 id="titulo-noticia">Premiação tripla no 17º CCNeC</h1>
         </div>
-        <p class="subtitulo">Reconhecimento no XVII Congresso de Neurociência Cognitiva e Comportamento (CCNeC) da UFPB, em João Pessoa.</p>
+        <p class="subtitulo">Reconhecimento no 17º Cursos e Conferências em Neurociência e Comportamento (CCNeC), da UFPB, em João Pessoa.</p>
         <p>Entre 85 trabalhos científicos submetidos ao evento, conquistamos o 1º e o 2º lugares, além de uma menção honrosa.</p>
       </div>
       <div class="imagem-noticia">
@@ -42,16 +55,19 @@ const instagramUrl = '';
         <span class="classificacao">1º lugar</span>
         <h3>Predição de crises epilépticas com inteligência artificial</h3>
         <p>Pesquisa de Danilo Pedro da Silva Valério e colaboradores.</p>
+        {trabalhosPremiados[0] && <a class="link-trabalho" href={`/producao-cientifica/#${trabalhosPremiados[0].id}`}>Ver o trabalho</a>}
       </article>
       <article class="premiacao">
         <span class="classificacao">2º lugar</span>
         <h3>Detecção da doença de Alzheimer com aprendizado de máquina</h3>
         <p>Estudo de Tiago Souto Rocha e colaboradores.</p>
+        {trabalhosPremiados[1] && <a class="link-trabalho" href={`/producao-cientifica/#${trabalhosPremiados[1].id}`}>Ver o trabalho</a>}
       </article>
       <article class="premiacao">
         <span class="classificacao">Menção honrosa</span>
         <h3>Sono, sintomas depressivos e desempenho cognitivo em idosos</h3>
         <p>Pesquisa de Aline Macedo Brito e colaboradores.</p>
+        {trabalhosPremiados[2] && <a class="link-trabalho" href={`/producao-cientifica/#${trabalhosPremiados[2].id}`}>Ver o trabalho</a>}
       </article>
     </div>
   </section>
@@ -193,6 +209,12 @@ const instagramUrl = '';
   .premiacao p {
     margin-bottom: 0;
     font-size: 0.95rem;
+  }
+
+  .link-trabalho {
+    display: inline-block;
+    margin-top: 12px;
+    font-size: .9rem;
   }
 
   .fechamento-noticia,
