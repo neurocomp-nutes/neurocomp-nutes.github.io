@@ -1,0 +1,13 @@
+---
+// <-------------------PÁGINA DE CADA LINHA DE PESQUISA (INGLÊS)------------------->
+// Mesmo componente da versão em português: só os textos mudam.
+import PaginaLinha from '../../../components/paginas/PaginaLinha.astro';
+import { linhasPesquisa } from '../../../data/linhasPesquisa';
+
+export function getStaticPaths() {
+  return linhasPesquisa.map((linha) => ({ params: { linha: linha.slug }, props: { linha } }));
+}
+
+const { linha } = Astro.props;
+---
+<PaginaLinha linha={linha} />

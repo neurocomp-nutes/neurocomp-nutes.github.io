@@ -4,19 +4,37 @@
 import '../styles/global.css';
 import Cabecalho from '../components/Cabecalho.astro';
 import Rodape from '../components/Rodape.astro';
+import { caminhoSemIdioma, idiomaAtual, temTraducao } from '../i18n/idiomas';
+import { textos } from '../i18n/textos';
+
+// <-------------------IDIOMA DA PÁGINA------------------->
+// O idioma vem da URL: páginas em src/pages/en/ são em inglês.
+const idioma = idiomaAtual(Astro.currentLocale);
+const t = textos[idioma].layout;
 
 // <-------------------IDENTIFICAÇÃO DE CADA PÁGINA------------------->
 interface Props { titulo?: string; descricao?: string }
-const { titulo = 'NeuroComp | NUTES/UEPB', descricao = 'Conheça o NeuroComp, grupo de pesquisa em Neurociência Computacional afiliado ao NUTES/UEPB.' } = Astro.props;
+const { titulo = t.tituloPadrao, descricao = t.descricaoPadrao } = Astro.props;
+
+// Indica aos buscadores as versões da mesma página em cada idioma.
+const caminhoBase = caminhoSemIdioma(Astro.url.pathname);
+const alternativas = temTraducao(caminhoBase)
+  ? [
+      { hreflang: 'pt-BR', href: new URL(caminhoBase, Astro.site).href },
+      { hreflang: 'en', href: new URL(`/en${caminhoBase}`, Astro.site).href },
+      { hreflang: 'x-default', href: new URL(caminhoBase, Astro.site).href },
+    ]
+  : [];
 ---
 <!doctype html>
-<html lang="pt-BR" data-theme="light">
+<html lang={idioma} data-theme="light">
   <head>
     <!-- CONFIGURAÇÕES DA PÁGINA -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={descricao} />
     <title>{titulo}</title>
+    {alternativas.map((alternativa) => <link rel="alternate" hreflang={alternativa.hreflang} href={alternativa.href} />)}
     <script is:inline>
       try {
         const savedTheme = localStorage.getItem('neurocomp-theme');
@@ -52,7 +70,7 @@ const { titulo = 'NeuroComp | NUTES/UEPB', descricao = 'Conheça o NeuroComp, gr
     <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=neurocomp-logo-1" />
   </head>
   <body>
-    <div class="preloader" role="status" aria-live="polite" aria-label="Carregando o site NeuroComp">
+    <div class="preloader" role="status" aria-live="polite" aria-label={t.carregandoSite}>
       <img
         class="preloader-logo"
         src="/imgs/logos/oficial_brain_no_background.png"
@@ -62,10 +80,10 @@ const { titulo = 'NeuroComp | NUTES/UEPB', descricao = 'Conheça o NeuroComp, gr
         fetchpriority="high"
       />
       <span class="preloader-nome">NeuroComp</span>
-      <span class="preloader-mensagem">Carregando...</span>
+      <span class="preloader-mensagem">{t.carregando}</span>
       <span class="preloader-progresso" aria-hidden="true"><span></span></span>
     </div>
-    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <a class="pular-conteudo" href="#conteudo">{t.pularConteudo}</a>
     <Cabecalho />
     <!-- CONTEÚDO PRINCIPAL -->
     <main id="conteudo" class="capa-ampla" tabindex="-1">

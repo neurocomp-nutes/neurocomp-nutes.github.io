@@ -301,6 +301,15 @@ main.capa-ampla {
   padding-top: 0;
 }
 
+/* A ordem visual acompanha a navegação: sobre antes das notícias. */
+main.capa-ampla > .apresentacao { order: 1; }
+main.capa-ampla > #sobre { order: 2; }
+main.capa-ampla > #noticias { order: 3; }
+main.capa-ampla > #pesquisa { order: 4; }
+main.capa-ampla > #publicacoes { order: 5; }
+main.capa-ampla > #equipe { order: 6; }
+main.capa-ampla > .grade { order: 7; }
+
 /* Mantém as demais seções centralizadas e com espaço nas laterais. */
 main.capa-ampla > * {
   width: calc(100% - 48px);

@@ -1,0 +1,346 @@
+---
+// <-------------------PÁGINA DE PRODUÇÃO CIENTÍFICA------------------->
+// Usada por src/pages/producao-cientifica/index.astro (português) e
+// src/pages/en/producao-cientifica/index.astro (inglês); os rótulos ficam em src/i18n/paginas/producao.ts.
+import LayoutPrincipal from '../../layouts/LayoutPrincipal.astro';
+import CartaoProducao from '../CartaoProducao.astro';
+import DestaqueProducao from '../DestaqueProducao.astro';
+import DetalheProducao from '../DetalheProducao.astro';
+import FiltrosProducao from '../FiltrosProducao.astro';
+import {
+  contagens,
+  producoes,
+  producoesOrdenadas,
+  validarProducoes,
+} from '../../data/producaoCientifica';
+import { validarIdsPessoas } from '../../data/pessoas';
+import { idiomaAtual, inicioDoIdioma, localizar } from '../../i18n/idiomas';
+import { conteudoProducao } from '../../i18n/paginas/producao';
+import { textos } from '../../i18n/textos';
+
+const idioma = idiomaAtual(Astro.currentLocale);
+const c = conteudoProducao[idioma];
+
+validarIdsPessoas();
+validarProducoes();
+
+const contagem = contagens();
+const destaque = producoes.find((producao) => Boolean(producao.destaque));
+const ccnec = producoesOrdenadas.filter((producao) => producao.veiculo.sigla === 'CCNeC');
+const outrosEventos = producoesOrdenadas.filter((producao) => producao.tipo === 'apresentacao' && producao.veiculo.sigla !== 'CCNeC');
+const edicoes = [
+  {
+    ano: 2026,
+    numero: 17,
+    trabalhos: ccnec.filter((producao) => producao.ano === 2026),
+    formato: 'banner' as const,
+  },
+  {
+    ano: 2025,
+    numero: 16,
+    trabalhos: ccnec.filter((producao) => producao.ano === 2025),
+    formato: 'slides' as const,
+  },
+];
+const totalCCNeC = ccnec.length;
+const opcoesContagem = [
+  { rotulo: c.artigos, valor: contagem.porTipo.artigo },
+  { rotulo: c.resumos, valor: contagem.porTipo.resumo },
+  { rotulo: c.apresentacoes, valor: contagem.porTipo.apresentacao },
+  { rotulo: c.premios, valor: contagem.premios },
+];
+const contador = (visiveis: number) => c.ccnec.contador.replace('{visiveis}', String(visiveis)).replace('{total}', String(totalCCNeC));
+---
+
+<LayoutPrincipal titulo={c.tituloPagina} descricao={c.descricao}>
+  <div class="capa-producao-pagina">
+    <a class="voltar" href={`${inicioDoIdioma(idioma)}#inicio`}>{c.voltar}</a>
+    <p class="etiqueta">{c.etiqueta}</p>
+    <h1>{c.titulo}</h1>
+    <p class="introducao">{c.introducao}</p>
+    <dl class="faixa-contagens" aria-label={c.contagem}>
+      {opcoesContagem.map((item) => (
+        <div><dt>{item.rotulo}</dt><dd>{item.valor}</dd></div>
+      ))}
+    </dl>
+  </div>
+
+  <div class="navegacao-local-container">
+    <nav class="navegacao-local" aria-label={c.nestaPagina}>
+      <a href="#destaque">{c.navDestaque}</a>
+      <a href="#ccnec">{c.navCCNeC}</a>
+      <a href="#outros-eventos">{c.navOutros}</a>
+    </nav>
+  </div>
+
+  {destaque && (
+    <section id="destaque" class="secao-producao destaque-secao" aria-labelledby="titulo-destaque">
+      <p class="etiqueta">{c.destaque.etiqueta}</p>
+      <h2 id="titulo-destaque">{c.destaque.titulo}</h2>
+      <DestaqueProducao producao={destaque} essencial />
+    </section>
+  )}
+
+  <section id="ccnec" class="secao-producao" aria-labelledby="titulo-ccnec">
+    <p class="etiqueta">{c.ccnec.etiqueta}</p>
+    <h2 id="titulo-ccnec">{c.ccnec.titulo}</h2>
+    <p class="descricao-secao">{c.ccnec.descricao}</p>
+    <FiltrosProducao />
+    <p class="contador" data-contador data-modelo={c.ccnec.contador} aria-live="polite">
+      {contador(totalCCNeC)}
+    </p>
+
+    {edicoes.map((edicao) => {
+      const premiados = edicao.trabalhos.filter((producao) => Boolean(producao.premio)).length;
+      const formatos = [...new Set(edicao.trabalhos.map((producao) => producao.apresentacao?.formato).filter(Boolean))];
+      return (
+        <section class="edicao-producao" data-edicao={edicao.ano} aria-labelledby={`titulo-edicao-${edicao.ano}`}>
+          <h3 id={`titulo-edicao-${edicao.ano}`}>{c.ccnec.edicao(edicao.numero, edicao.ano)}</h3>
+          <p class="apoio-edicao">
+            {formatos.length > 0
+              ? formatos.map((formato) => c.ccnec.formatos[formato!]).join(' · ')
+              : c.ccnec.formatos[edicao.formato]}
+            {edicao.ano === 2026 && c.ccnec.anaisEmPublicacao}
+            {premiados > 0 && c.ccnec.premiados(premiados)}
+          </p>
+          {edicao.ano === 2026 && (
+            <p class="link-premiacao"><a href={localizar('/noticias/premiacao-tripla-ccnec/', idioma).href}>{c.ccnec.noticiaPremiacao}</a></p>
+          )}
+          {edicao.ano === 2025 && (
+            <p class="link-anais">
+              <a href="https://www.even3.com.br/anais/ccnec2025/" target="_blank" rel="noopener noreferrer">
+                {c.ccnec.verAnais} ↗<span class="somente-leitor"> {textos[idioma].comum.novaAba}</span>
+              </a>
+            </p>
+          )}
+          {edicao.trabalhos.length > 0 ? (
+            <div class="grade-producoes">
+              {edicao.trabalhos.map((producao) => <CartaoProducao producao={producao} />)}
+            </div>
+          ) : (
+            <p class="vazio-edicao">{c.ccnec.semFichas}</p>
+          )}
+        </section>
+      );
+    })}
+    <p class="nenhum-resultado" data-nenhum-resultado hidden>{c.ccnec.nenhumResultado}</p>
+  </section>
+
+  <section id="outros-eventos" class="secao-producao" aria-labelledby="titulo-outros-eventos">
+    <p class="etiqueta">{c.outros.etiqueta}</p>
+    <h2 id="titulo-outros-eventos">{c.outros.titulo}</h2>
+    {outrosEventos.length > 0 ? (
+      <div class="grade-producoes">
+        {outrosEventos.map((producao) => <CartaoProducao producao={producao} />)}
+      </div>
+    ) : (
+      <p class="vazio-edicao">{c.outros.vazio}</p>
+    )}
+  </section>
+
+  {producoesOrdenadas.map((producao) => <DetalheProducao producao={producao} />)}
+</LayoutPrincipal>
+
+<script>
+  // Funciona em /producao-cientifica/ e em /en/producao-cientifica/.
+  const pagina = window.location.pathname.endsWith('/') ? window.location.pathname : `${window.location.pathname}/`;
+  const filtros = document.querySelector<HTMLElement>('[data-filtros]');
+  const items = [...document.querySelectorAll<HTMLElement>('[data-item-producao]')];
+  const cardsCCNeC = [...document.querySelectorAll<HTMLElement>('#ccnec [data-producao-card]')];
+  const contador = document.querySelector<HTMLElement>('[data-contador]');
+  const mensagemVazia = document.querySelector<HTMLElement>('[data-nenhum-resultado]');
+  const edicoes = [...document.querySelectorAll<HTMLElement>('[data-edicao]')];
+  const dialogs = [...document.querySelectorAll<HTMLDialogElement>('[data-dialog-producao]')];
+  const parametrosUrl = new URLSearchParams(window.location.search);
+  const valores = {
+    ano: parametrosUrl.get('ano') ?? 'todos',
+    linha: parametrosUrl.get('linha') ?? 'todas',
+    autor: parametrosUrl.get('autor') ?? '',
+  };
+  let ultimoAbridor: HTMLElement | null = null;
+  let overflowAnterior = '';
+
+  const atualizarUrl = () => {
+    const parametros = new URLSearchParams();
+    if (valores.ano !== 'todos') parametros.set('ano', valores.ano);
+    if (valores.linha !== 'todas') parametros.set('linha', valores.linha);
+    if (valores.autor) parametros.set('autor', valores.autor);
+    const query = parametros.toString();
+    window.history.replaceState(window.history.state, '', `${pagina}${query ? `?${query}` : ''}${window.location.hash}`);
+  };
+
+  const aplicarFiltros = () => {
+    let visiveis = 0;
+    items.forEach((item) => {
+      const autores = (item.dataset.autores ?? '').split(/\s+/);
+      const estaNoCCNeC = Boolean(item.closest('#ccnec'));
+      const corresponde = (!valores.autor || autores.includes(valores.autor))
+        && (!estaNoCCNeC || valores.ano === 'todos' || item.dataset.ano === valores.ano)
+        && (!estaNoCCNeC || valores.linha === 'todas' || item.dataset.linhas?.split(',').includes(valores.linha));
+      item.hidden = !corresponde;
+      if (estaNoCCNeC && corresponde) visiveis += 1;
+    });
+
+    edicoes.forEach((edicao) => {
+      const temCardVisivel = edicao.querySelector('[data-producao-card]:not([hidden])');
+      const temCards = edicao.querySelector('[data-producao-card]');
+      edicao.hidden = Boolean(temCards && !temCardVisivel);
+    });
+
+    // O modelo do texto vem do HTML, já no idioma da página.
+    if (contador) {
+      contador.textContent = (contador.dataset.modelo ?? '{visiveis} / {total}')
+        .replace('{visiveis}', String(visiveis))
+        .replace('{total}', String(cardsCCNeC.length));
+    }
+    if (mensagemVazia) mensagemVazia.hidden = visiveis > 0;
+    atualizarUrl();
+  };
+
+  const atualizarBotoes = () => {
+    document.querySelectorAll<HTMLButtonElement>('[data-filtro-grupo]').forEach((botao) => {
+      const grupo = botao.dataset.filtroGrupo as 'ano' | 'linha';
+      botao.setAttribute('aria-pressed', String(botao.dataset.filtroValor === valores[grupo]));
+    });
+  };
+
+  const abrirDialog = (id: string, abridor?: HTMLElement | null) => {
+    const dialog = document.getElementById(id);
+    if (!(dialog instanceof HTMLDialogElement)) return false;
+    if (!dialog.open) dialog.showModal();
+    ultimoAbridor = abridor ?? null;
+    overflowAnterior = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const botaoFechar = dialog.querySelector<HTMLButtonElement>('[data-fechar-modal]');
+    botaoFechar?.focus();
+    if (!abridor) {
+      requestAnimationFrame(() => {
+        if (dialog.open) botaoFechar?.focus();
+      });
+    }
+    dialog.querySelectorAll<HTMLElement>('[data-pdf-src]').forEach((pdf) => {
+      const caminho = pdf.dataset.pdfSrc;
+      if (caminho && !pdf.hasAttribute('data')) pdf.setAttribute('data', caminho);
+    });
+    if (window.location.hash !== `#${id}`) {
+      window.history.replaceState(window.history.state, '', `${window.location.pathname}${window.location.search}#${id}`);
+    }
+    return true;
+  };
+
+  const fecharDialog = (dialog: HTMLDialogElement) => {
+    const id = dialog.id;
+    if (dialog.open) dialog.close();
+    if (window.location.hash === `#${id}`) {
+      window.history.replaceState(window.history.state, '', `${window.location.pathname}${window.location.search}`);
+    }
+    document.body.style.overflow = overflowAnterior;
+    ultimoAbridor?.focus();
+    ultimoAbridor = null;
+  };
+
+  filtros?.removeAttribute('hidden');
+  document.querySelectorAll<HTMLButtonElement>('[data-filtro-grupo]').forEach((botao) => {
+    botao.addEventListener('click', () => {
+      const grupo = botao.dataset.filtroGrupo as 'ano' | 'linha';
+      valores[grupo] = botao.dataset.filtroValor ?? (grupo === 'linha' ? 'todas' : 'todos');
+      atualizarBotoes();
+      aplicarFiltros();
+    });
+  });
+  document.querySelector('[data-limpar-filtros]')?.addEventListener('click', () => {
+    valores.ano = 'todos';
+    valores.linha = 'todas';
+    valores.autor = '';
+    atualizarBotoes();
+    aplicarFiltros();
+  });
+
+  document.addEventListener('click', (evento) => {
+    const alvo = evento.target;
+    if (!(alvo instanceof Element)) return;
+    const abre = alvo.closest<HTMLElement>('[data-modal-open], [data-abrir-hash]');
+    if (abre) {
+      evento.preventDefault();
+      abrirDialog(abre.dataset.modalOpen ?? abre.dataset.abrirHash ?? '', abre);
+    }
+
+    const copiar = alvo.closest<HTMLElement>('[data-copiar-citacao]');
+    if (copiar) {
+      const id = copiar.dataset.copiarCitacao;
+      const contexto = copiar.closest<HTMLElement>('.destaque-producao, dialog') ?? document;
+      const texto = id ? contexto.querySelector<HTMLElement>(`[data-citacao-texto="${CSS.escape(id)}"]`)?.textContent?.trim() : '';
+      const status = id ? contexto.querySelector<HTMLElement>(`[data-status-copia="${CSS.escape(id)}"]`) : null;
+      if (texto && status) {
+        if (!navigator.clipboard?.writeText) {
+          status.textContent = copiar.dataset.textoErro ?? 'Não foi possível copiar a citação';
+          console.error('A Clipboard API não está disponível neste contexto.');
+          return;
+        }
+        navigator.clipboard.writeText(texto).then(() => {
+          status.textContent = copiar.dataset.textoCopiada ?? 'Citação copiada';
+        }).catch((erro: unknown) => {
+          status.textContent = copiar.dataset.textoErro ?? 'Não foi possível copiar a citação';
+          console.error('Falha ao copiar a citação.', erro);
+        });
+      }
+    }
+  });
+
+  dialogs.forEach((dialog) => {
+    dialog.querySelector('[data-fechar-modal]')?.addEventListener('click', () => fecharDialog(dialog));
+    dialog.addEventListener('click', (evento) => {
+      if (evento.target === dialog) fecharDialog(dialog);
+    });
+    dialog.addEventListener('close', () => {
+      document.body.style.overflow = overflowAnterior;
+      ultimoAbridor?.focus();
+      ultimoAbridor = null;
+      if (window.location.hash === `#${dialog.id}`) {
+        window.history.replaceState(window.history.state, '', `${window.location.pathname}${window.location.search}`);
+      }
+    });
+  });
+
+  atualizarBotoes();
+  aplicarFiltros();
+  const hashInicial = window.location.hash.slice(1);
+  if (hashInicial) abrirDialog(decodeURIComponent(hashInicial));
+</script>
+
+<style>
+  :global(main) { max-width: 1160px; }
+  .capa-producao-pagina { padding: clamp(24px, 5vw, 56px); border: 1px solid var(--borda); border-radius: 18px; background: var(--superficie); box-shadow: 0 8px 26px var(--sombra-cartao); }
+  .voltar { display: inline-block; margin-bottom: 22px; font-size: .9rem; }
+  .capa-producao-pagina .etiqueta { margin: 0 0 8px; color: var(--verde); font-size: .85rem; font-weight: 700; }
+  h1 { margin: 0 0 12px; color: var(--texto-titulo); font-size: clamp(2.2rem, 5vw, 3.6rem); }
+  .introducao { max-width: 68ch; margin: 0; color: var(--texto-secundario); font-size: 1.05rem; }
+  .faixa-contagens { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 28px 0 0; }
+  .faixa-contagens div { padding: 14px; border-radius: 10px; background: var(--superficie-suave); }
+  .faixa-contagens dt { color: var(--texto-secundario); font-size: .78rem; }
+  .faixa-contagens dd { margin: 0; color: var(--texto-titulo); font-size: 1.5rem; font-weight: 800; }
+  .navegacao-local-container { margin-block: 28px; }
+  .navegacao-local { display: flex; width: 100%; box-sizing: border-box; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px 14px; padding: 14px 18px; border: 1px solid var(--borda); border-radius: 12px; background: var(--superficie); }
+  .navegacao-local a { padding: 8px 14px; border: 1px solid transparent; border-radius: 999px; background: var(--superficie-suave); color: var(--verde); font-size: .9rem; text-decoration: none; transition: background-color 160ms ease, color 160ms ease, transform 160ms ease; }
+  .navegacao-local a:hover { transform: translateY(-1px); background: var(--verde); color: var(--fundo); }
+  .secao-producao { margin-top: 24px; padding: clamp(22px, 4vw, 36px); border: 1px solid var(--borda); border-radius: 16px; background: var(--superficie); }
+  .secao-producao > .etiqueta { margin: 0 0 5px; color: var(--verde); font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
+  .secao-producao > h2 { margin: 0 0 10px; }
+  .descricao-secao { margin: 0; color: var(--texto-secundario); }
+  .contador { margin: 0 0 22px; color: var(--texto-secundario); font-size: .88rem; }
+  .edicao-producao { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--borda); }
+  .edicao-producao h3 { margin: 0 0 6px; color: var(--texto-titulo); font-size: 1.3rem; }
+  .apoio-edicao, .link-premiacao, .link-anais { margin: 0 0 12px; color: var(--texto-secundario); font-size: .9rem; }
+  .link-premiacao a, .link-anais a { color: var(--verde); }
+  .grade-producoes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: stretch; }
+  .vazio-edicao, .nenhum-resultado { padding: 18px; border-radius: 10px; background: var(--superficie-suave); color: var(--texto-secundario); }
+  .somente-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  [hidden] { display: none !important; }
+  :global(.grade-producoes [hidden]) { display: none !important; }
+  @media (max-width: 900px) { .grade-producoes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 760px) { .faixa-contagens { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 649px) {
+    main { padding-inline: 16px; }
+    .grade-producoes { grid-template-columns: 1fr; }
+  }
+</style>

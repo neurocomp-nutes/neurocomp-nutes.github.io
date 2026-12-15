@@ -1,25 +1,30 @@
 ---
-const destinoInicio = Astro.url.pathname === '/' ? '#inicio' : '/#inicio';
+import { caminhoSemIdioma, idiomaAtual, inicioDoIdioma } from '../i18n/idiomas';
+import { textos } from '../i18n/textos';
+
+const idioma = idiomaAtual(Astro.currentLocale);
+const t = textos[idioma].rodape;
+const destinoInicio = caminhoSemIdioma(Astro.url.pathname) === '/' ? '#inicio' : `${inicioDoIdioma(idioma)}#inicio`;
 ---
 
 <footer id="contato" aria-labelledby="titulo-contato">
   <div class="rodape-interno">
     <div class="apresentacao-rodape">
       <div class="apresentacao-conteudo">
-        <p class="etiqueta">Contato</p>
-        <h2 id="titulo-contato">Vamos conversar?</h2>
-        <p class="descricao">Grupo de Pesquisa em Neurociência Computacional<br />NUTES | UEPB</p>
+        <p class="etiqueta">{t.contato}</p>
+        <h2 id="titulo-contato">{t.titulo}</h2>
+        <p class="descricao">{t.grupo}<br />NUTES | UEPB</p>
       </div>
       <a class="voltar-inicio" href="#inicio">
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
           <path d="M12 19V5m-7 7 7-7 7 7"></path>
         </svg>
-        <span>Voltar ao início</span>
+        <span>{t.voltarInicio}</span>
       </a>
     </div>
 
-    <nav class="redes-sociais" aria-label="Canais de contato do NeuroComp">
-      <p class="titulo-redes">Acompanhe e fale com o NeuroComp</p>
+    <nav class="redes-sociais" aria-label={t.canais}>
+      <p class="titulo-redes">{t.tituloRedes}</p>
       <a href="mailto:neurocomp.nutes@gmail.com">
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
           <rect x="3" y="5" width="18" height="14" rx="2"></rect>
@@ -44,14 +49,14 @@ const destinoInicio = Astro.url.pathname === '/' ? '#inicio' : '/#inicio';
     </nav>
 
     <section class="localizacao" aria-labelledby="titulo-localizacao">
-      <h3 id="titulo-localizacao">VISITE-NOS</h3>
+      <h3 id="titulo-localizacao">{t.visite}</h3>
       <address class="endereco-localizacao">
-        Rua Baraúnas, 351, Bairro Universitário<br />
-        Campina Grande-PB · CEP: 58429-500
+        {t.endereco[0]}<br />
+        {t.endereco[1]}
       </address>
       <iframe
-        title="Mapa do NUTES/UEPB na Rua Baraúnas, 351"
-        src="https://maps.google.com/maps?q=Rua%20Bara%C3%BAnas%2C%20351%2C%20Bairro%20Universit%C3%A1rio%2C%20Campina%20Grande-PB%2C%2058429-500&z=16&output=embed"
+        title={t.tituloMapa}
+        src={`https://maps.google.com/maps?q=Rua%20Bara%C3%BAnas%2C%20351%2C%20Bairro%20Universit%C3%A1rio%2C%20Campina%20Grande-PB%2C%2058429-500&z=16&output=embed&hl=${idioma === 'en' ? 'en' : 'pt-BR'}`}
         loading="lazy"
         referrerpolicy="no-referrer-when-downgrade"
       ></iframe>
@@ -60,7 +65,7 @@ const destinoInicio = Astro.url.pathname === '/' ? '#inicio' : '/#inicio';
         target="_blank"
         rel="noreferrer"
       >
-        Abrir no Google Maps
+        {t.abrirMapa}
       </a>
     </section>
 
@@ -70,7 +75,7 @@ const destinoInicio = Astro.url.pathname === '/' ? '#inicio' : '/#inicio';
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
           <path d="M12 19V5m-7 7 7-7 7 7"></path>
         </svg>
-        <span>Voltar ao início</span>
+        <span>{t.voltarInicio}</span>
       </a>
     </div>
   </div>
