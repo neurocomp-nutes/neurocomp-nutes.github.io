@@ -15,7 +15,7 @@ const destinoInicio = caminhoSemIdioma(Astro.url.pathname) === '/' ? '#inicio' :
         <h2 id="titulo-contato">{t.titulo}</h2>
         <p class="descricao">{t.grupo}<br />NUTES | UEPB</p>
       </div>
-      <a class="voltar-inicio" href="#inicio">
+      <a class="voltar-inicio" href={destinoInicio}>
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
           <path d="M12 19V5m-7 7 7-7 7 7"></path>
         </svg>
