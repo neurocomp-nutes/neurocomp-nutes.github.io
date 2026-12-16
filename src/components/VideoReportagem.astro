@@ -27,15 +27,6 @@ const tituloId = `titulo-video-reportagem-${randomUUID()}`;
       {texto.credito && <span>{texto.credito}</span>}
       {textos[idioma].comum.emPortugues && <span>{textos[idioma].comum.emPortugues}</span>}
     </div>
-    <a
-      class="video-reportagem-link"
-      href={URL_YOUTUBE}
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      {texto.abrirNoYoutube}
-      <span class="somente-leitor"> {textos[idioma].comum.novaAba}</span>
-    </a>
   </div>
 
   <div
@@ -163,18 +154,6 @@ const tituloId = `titulo-video-reportagem-${randomUUID()}`;
     font-size: 0.88rem;
   }
 
-  .video-reportagem-link {
-    color: var(--link);
-    font-weight: 700;
-    text-underline-offset: 3px;
-  }
-
-  .video-reportagem-link:focus-visible {
-    outline: 3px solid var(--foco);
-    outline-offset: 3px;
-    border-radius: 2px;
-  }
-
   /* <-------------------MINIATURA E PLAYER-------------------> */
   .video-reportagem-caixa {
     position: relative;
@@ -188,7 +167,7 @@ const tituloId = `titulo-video-reportagem-${randomUUID()}`;
   }
 
   .video-reportagem-miniatura,
-  .video-reportagem-caixa iframe {
+  .video-reportagem-caixa :global(iframe) {
     position: absolute;
     inset: 0;
     display: block;
@@ -257,7 +236,7 @@ const tituloId = `titulo-video-reportagem-${randomUUID()}`;
     object-fit: cover;
   }
 
-  .video-reportagem-caixa iframe:focus-visible {
+  .video-reportagem-caixa :global(iframe:focus-visible) {
     outline: 3px solid var(--foco);
     outline-offset: -3px;
   }

@@ -8,11 +8,12 @@ interface Props {
   membro: Omit<Membro, 'grupo'>;
   vinculo?: string;
   funcao?: string;
+  funcaoDestacada?: boolean;
   // Humanos estão abaixo de uma subseção (h3); não humanos ficam direto na seção (h2).
   nivelTitulo?: 'h3' | 'h4';
 }
 
-const { membro, vinculo, funcao, nivelTitulo = 'h4' } = Astro.props;
+const { membro, vinculo, funcao, funcaoDestacada, nivelTitulo = 'h4' } = Astro.props;
 const Titulo = nivelTitulo;
 const TituloInteresses = nivelTitulo === 'h3' ? 'h4' : 'h5';
 const temContatos = membro.lattes || membro.github || membro.site || membro.email;
@@ -36,7 +37,7 @@ const tituloId = `membro-${membro.id}`;
   <div class="informacoes">
     <Titulo class="nome-membro" id={tituloId}>{membro.nome}</Titulo>
     {vinculo && <p class="vinculo">{vinculo}</p>}
-    {funcao && <p class="funcao">{funcao}</p>}
+    {funcao && <p class:list={['funcao', { 'funcao-destacada': funcaoDestacada }]}>{funcao}</p>}
 
     <!-- INTERESSES DE PESQUISA -->
     <TituloInteresses class="titulo-interesses">Interesses de pesquisa</TituloInteresses>
@@ -135,6 +136,18 @@ const tituloId = `membro-${membro.id}`;
   .nome-membro { margin: 0 0 24px; color: var(--texto-titulo); font-size: 1.5rem; }
   .vinculo { margin: -16px 0 12px; color: var(--verde); font-size: .85rem; font-weight: 700; }
   .funcao { margin: 0 0 20px; font-size: .92rem; }
+  .funcao-destacada {
+    width: fit-content;
+    max-width: 100%;
+    padding: 8px 12px;
+    border: 1px solid var(--borda);
+    border-left: 3px solid var(--azul);
+    border-radius: 9px;
+    background: var(--superficie);
+    color: var(--texto-titulo);
+    font-weight: 700;
+    box-shadow: 0 5px 14px var(--sombra-cartao);
+  }
   .titulo-interesses { margin: 0 0 12px; font-size: 1rem; }
   .interesses { margin: 0 0 24px; padding-left: 20px; }
   .interesses li + li { margin-top: 4px; }
