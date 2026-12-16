@@ -128,7 +128,7 @@ export const producoes: Producao[] = [
     palavrasChave: ['Neurociência Cognitiva Computacional', 'Modelos computacionais', 'Revisão de escopo'],
     linhas: [],
     acessoAberto: true,
-    destaque: 'Primeira publicação internacional do NeuroComp',
+    destaque: 'Primeira publicação internacional',
     identificadores: { doi: '10.1007/s12559-026-10658-8' },
     links: {
       pagina: 'https://link.springer.com/article/10.1007/s12559-026-10658-8',

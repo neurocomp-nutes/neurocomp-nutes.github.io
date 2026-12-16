@@ -46,8 +46,8 @@ const autores = producao.autores.map((autor) => {
   <div class="texto-destaque">
     <div class="selos">
       {!essencial && producao.destaque && <span class="selo destaque">{producao.destaque}</span>}
-      {producao.acessoAberto && <span class="selo">Acesso aberto</span>}
-      <span class="selo">{rotuloSituacao(producao.situacao)}</span>
+      {!compacto && producao.acessoAberto && <span class="selo">Acesso aberto</span>}
+      {!compacto && <span class="selo">{rotuloSituacao(producao.situacao)}</span>}
     </div>
     <h3>{producao.titulo}</h3>
     {(!compacto || essencial) && producao.tituloTraduzido && <p class="traducao">{producao.tituloTraduzido}</p>}
