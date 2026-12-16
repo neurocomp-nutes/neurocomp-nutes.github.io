@@ -157,6 +157,10 @@ export const linhasPesquisaEn: Record<string, TraducaoLinha> = {
         vinculo: 'Volunteer outreach member · Computer Science',
         funcao: 'Research on Alzheimer’s disease biomarkers, channel density, and data processing methods.',
       },
+      {
+        vinculo: 'Volunteer outreach member · Computer Science',
+        funcao: 'Research on Alzheimer’s disease biomarkers, channel density, and data processing methods.',
+      },
     ],
     instrumentos: [
       { nome: 'Clinical interview (anamnesis)', categoria: 'Assessment', descricao: 'Interview to learn about the participant’s clinical history, complaints, and aspects of daily life.', versao: 'Adapted' },
