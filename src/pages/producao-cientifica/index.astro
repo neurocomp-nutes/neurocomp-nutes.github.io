@@ -4,6 +4,7 @@ import CartaoProducao from '../../components/CartaoProducao.astro';
 import DestaqueProducao from '../../components/DestaqueProducao.astro';
 import DetalheProducao from '../../components/DetalheProducao.astro';
 import FiltrosProducao from '../../components/FiltrosProducao.astro';
+import NoticiaPremiacao from '../../components/NoticiaPremiacao.astro';
 import {
   contagens,
   producoes,
@@ -97,7 +98,7 @@ const opcoesContagem = [
             {premiados > 0 && <> · {premiados} {premiados === 1 ? 'trabalho premiado' : 'trabalhos premiados'}</>}
           </p>
           {edicao.ano === 2026 && (
-            <p class="link-premiacao"><a href="/noticias/premiacao-tripla-ccnec/">Leia a notícia da premiação</a></p>
+            <p class="link-premiacao"><a href="#premiacao-tripla-ccnec" data-modal-open="premiacao-tripla-ccnec">Leia a notícia da premiação</a></p>
           )}
           {edicao.ano === 2025 && (
             <p class="link-anais">
@@ -132,6 +133,7 @@ const opcoesContagem = [
   </section>
 
   {producoesOrdenadas.map((producao) => <DetalheProducao producao={producao} />)}
+  <NoticiaPremiacao />
 </LayoutPrincipal>
 
 <script>
@@ -194,9 +196,13 @@ const opcoesContagem = [
   const abrirDialog = (id: string, abridor?: HTMLElement | null) => {
     const dialog = document.getElementById(id);
     if (!(dialog instanceof HTMLDialogElement)) return false;
+    // Um modal pode abrir por cima de outro (ex.: trabalho aberto a partir da notícia da premiação).
+    const empilhado = dialogs.some((outro) => outro !== dialog && outro.open);
     if (!dialog.open) dialog.showModal();
-    ultimoAbridor = abridor ?? null;
-    overflowAnterior = document.body.style.overflow;
+    if (!empilhado) {
+      ultimoAbridor = abridor ?? null;
+      overflowAnterior = document.body.style.overflow;
+    }
     document.body.style.overflow = 'hidden';
     const botaoFechar = dialog.querySelector<HTMLButtonElement>('[data-fechar-modal]');
     botaoFechar?.focus();
@@ -221,6 +227,7 @@ const opcoesContagem = [
     if (window.location.hash === `#${id}`) {
       window.history.replaceState(window.history.state, '', `${window.location.pathname}${window.location.search}`);
     }
+    if (dialogs.some((outro) => outro.open)) return;
     document.body.style.overflow = overflowAnterior;
     ultimoAbridor?.focus();
     ultimoAbridor = null;
@@ -280,12 +287,13 @@ const opcoesContagem = [
       if (evento.target === dialog) fecharDialog(dialog);
     });
     dialog.addEventListener('close', () => {
-      document.body.style.overflow = overflowAnterior;
-      ultimoAbridor?.focus();
-      ultimoAbridor = null;
       if (window.location.hash === `#${dialog.id}`) {
         window.history.replaceState(window.history.state, '', `${window.location.pathname}${window.location.search}`);
       }
+      if (dialogs.some((outro) => outro.open)) return;
+      document.body.style.overflow = overflowAnterior;
+      ultimoAbridor?.focus();
+      ultimoAbridor = null;
     });
   });
 

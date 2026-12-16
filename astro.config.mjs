@@ -16,4 +16,11 @@ export default defineConfig({
     defaultLocale: 'pt-BR',
     routing: { prefixDefaultLocale: false },
   },
+
+  // <-------------------ENDEREÇOS ANTIGOS------------------->
+  // A notícia da premiação virou pop-up na página inicial; os links antigos continuam funcionando.
+  redirects: {
+    '/noticias/premiacao-tripla-ccnec': '/#premiacao-tripla-ccnec',
+    '/en/noticias/premiacao-tripla-ccnec': '/en/#premiacao-tripla-ccnec',
+  },
 });

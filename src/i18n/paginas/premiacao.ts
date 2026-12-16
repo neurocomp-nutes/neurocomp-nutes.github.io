@@ -1,13 +1,11 @@
 import type { Idioma } from '../idiomas';
 
 // <-------------------TEXTOS DA NOTÍCIA "PREMIAÇÃO TRIPLA NO 17º CCNeC"------------------->
-// A estrutura fica em src/components/paginas/PaginaPremiacao.astro.
-// A ordem de "premiacoes" segue a ordem dos trabalhos buscados na página (1º, 2º, menção honrosa).
+// A notícia abre como pop-up: a estrutura fica em src/components/NoticiaPremiacao.astro.
+// A ordem de "premiacoes" segue a ordem dos trabalhos buscados no componente (1º, 2º, menção honrosa).
 
 const ptBR = {
-  tituloPagina: 'Premiação tripla no 17º CCNeC | NeuroComp',
-  descricao: 'O grupo NeuroComp, vinculado ao NUTES da UEPB, conquista o 1º e o 2º lugares e uma menção honrosa no 17º Cursos e Conferências em Neurociência e Comportamento (CCNeC).',
-  voltar: '← Todas as notícias',
+  fechar: 'Fechar notícia',
   titulo: 'Premiação tripla no 17º CCNeC',
   subtitulo: 'Reconhecimento no 17º Cursos e Conferências em Neurociência e Comportamento (CCNeC), da UFPB, em João Pessoa.',
   resumo: 'Entre 85 trabalhos científicos submetidos ao evento, conquistamos o 1º e o 2º lugares, além de uma menção honrosa.',
@@ -53,9 +51,7 @@ const ptBR = {
 type ConteudoPremiacao = typeof ptBR;
 
 const en: ConteudoPremiacao = {
-  tituloPagina: 'Three awards at the 17th CCNeC | NeuroComp',
-  descricao: 'NeuroComp, a research group affiliated with NUTES at UEPB, won 1st and 2nd place and an honorable mention at the 17th Cursos e Conferências em Neurociência e Comportamento (CCNeC).',
-  voltar: '← All news',
+  fechar: 'Close story',
   titulo: 'Three awards at the 17th CCNeC',
   subtitulo: 'Recognition at the 17th Cursos e Conferências em Neurociência e Comportamento (CCNeC), hosted by UFPB in João Pessoa, Brazil.',
   resumo: 'Among 85 scientific works submitted to the event, we won 1st and 2nd place, plus an honorable mention.',

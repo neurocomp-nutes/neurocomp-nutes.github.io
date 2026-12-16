@@ -12,7 +12,6 @@ export const idiomaPadrao: Idioma = 'pt-BR';
 export const rotasTraduzidas = [
   '/',
   '/producao-cientifica/',
-  '/noticias/premiacao-tripla-ccnec/',
   ...linhasPesquisa.map((linha) => `/linha-pesquisa/${linha.slug}/`),
 ];
 

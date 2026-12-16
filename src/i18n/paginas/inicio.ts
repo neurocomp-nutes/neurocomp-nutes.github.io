@@ -97,7 +97,8 @@ const ptBR = {
         titulo: 'Premiação tripla no 17º CCNeC',
         descricao: '1º e 2º lugares e menção honrosa entre 85 trabalhos.',
         hashtags: '#NeuroComp #NUTES #UEPB',
-        href: '/noticias/premiacao-tripla-ccnec/',
+        href: '/#premiacao-tripla-ccnec',
+        modal: 'premiacao-tripla-ccnec',
       },
       {
         imagem: '/imgs/noticias/conexoes.svg',
@@ -279,7 +280,8 @@ const en: ConteudoInicio = {
         titulo: 'Three awards at the 17th CCNeC',
         descricao: '1st and 2nd place and an honorable mention among 85 submissions.',
         hashtags: '#NeuroComp #NUTES #UEPB',
-        href: '/noticias/premiacao-tripla-ccnec/',
+        href: '/#premiacao-tripla-ccnec',
+        modal: 'premiacao-tripla-ccnec',
       },
       {
         imagem: '/imgs/noticias/conexoes.svg',

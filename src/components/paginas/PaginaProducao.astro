@@ -6,6 +6,7 @@ import LayoutPrincipal from '../../layouts/LayoutPrincipal.astro';
 import CartaoProducao from '../CartaoProducao.astro';
 import DestaqueProducao from '../DestaqueProducao.astro';
 import DetalheProducao from '../DetalheProducao.astro';
+import NoticiaPremiacao from '../NoticiaPremiacao.astro';
 import FiltrosProducao from '../FiltrosProducao.astro';
 import {
   contagens,
@@ -14,7 +15,7 @@ import {
   validarProducoes,
 } from '../../data/producaoCientifica';
 import { validarIdsPessoas } from '../../data/pessoas';
-import { idiomaAtual, inicioDoIdioma, localizar } from '../../i18n/idiomas';
+import { idiomaAtual, inicioDoIdioma } from '../../i18n/idiomas';
 import { conteudoProducao } from '../../i18n/paginas/producao';
 import { textos } from '../../i18n/textos';
 
@@ -104,7 +105,7 @@ const contador = (visiveis: number) => c.ccnec.contador.replace('{visiveis}', St
             {premiados > 0 && c.ccnec.premiados(premiados)}
           </p>
           {edicao.ano === 2026 && (
-            <p class="link-premiacao"><a href={localizar('/noticias/premiacao-tripla-ccnec/', idioma).href}>{c.ccnec.noticiaPremiacao}</a></p>
+            <p class="link-premiacao"><a href="#premiacao-tripla-ccnec" data-modal-open="premiacao-tripla-ccnec">{c.ccnec.noticiaPremiacao}</a></p>
           )}
           {edicao.ano === 2025 && (
             <p class="link-anais">
@@ -139,6 +140,7 @@ const contador = (visiveis: number) => c.ccnec.contador.replace('{visiveis}', St
   </section>
 
   {producoesOrdenadas.map((producao) => <DetalheProducao producao={producao} />)}
+  <NoticiaPremiacao />
 </LayoutPrincipal>
 
 <script>
@@ -207,9 +209,13 @@ const contador = (visiveis: number) => c.ccnec.contador.replace('{visiveis}', St
   const abrirDialog = (id: string, abridor?: HTMLElement | null) => {
     const dialog = document.getElementById(id);
     if (!(dialog instanceof HTMLDialogElement)) return false;
+    // Um modal pode abrir por cima de outro (ex.: trabalho aberto a partir da notícia da premiação).
+    const empilhado = dialogs.some((outro) => outro !== dialog && outro.open);
     if (!dialog.open) dialog.showModal();
-    ultimoAbridor = abridor ?? null;
-    overflowAnterior = document.body.style.overflow;
+    if (!empilhado) {
+      ultimoAbridor = abridor ?? null;
+      overflowAnterior = document.body.style.overflow;
+    }
     document.body.style.overflow = 'hidden';
     const botaoFechar = dialog.querySelector<HTMLButtonElement>('[data-fechar-modal]');
     botaoFechar?.focus();
@@ -234,6 +240,7 @@ const contador = (visiveis: number) => c.ccnec.contador.replace('{visiveis}', St
     if (window.location.hash === `#${id}`) {
       window.history.replaceState(window.history.state, '', `${window.location.pathname}${window.location.search}`);
     }
+    if (dialogs.some((outro) => outro.open)) return;
     document.body.style.overflow = overflowAnterior;
     ultimoAbridor?.focus();
     ultimoAbridor = null;
@@ -293,12 +300,13 @@ const contador = (visiveis: number) => c.ccnec.contador.replace('{visiveis}', St
       if (evento.target === dialog) fecharDialog(dialog);
     });
     dialog.addEventListener('close', () => {
-      document.body.style.overflow = overflowAnterior;
-      ultimoAbridor?.focus();
-      ultimoAbridor = null;
       if (window.location.hash === `#${dialog.id}`) {
         window.history.replaceState(window.history.state, '', `${window.location.pathname}${window.location.search}`);
       }
+      if (dialogs.some((outro) => outro.open)) return;
+      document.body.style.overflow = overflowAnterior;
+      ultimoAbridor?.focus();
+      ultimoAbridor = null;
     });
   });
 

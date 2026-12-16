@@ -11,6 +11,7 @@ import CartaoMembro from '../CartaoMembro.astro';
 import CartaoProducao from '../CartaoProducao.astro';
 import DestaqueProducao from '../DestaqueProducao.astro';
 import CartaoAlumni from '../CartaoAlumni.astro';
+import NoticiaPremiacao from '../NoticiaPremiacao.astro';
 import { membros, gruposEquipe } from '../../data/membros';
 import { membrosNaoHumanos } from '../../data/membrosNaoHumanos';
 import { alumni, ordenarAlumni } from '../../data/alumni';
@@ -156,7 +157,7 @@ const verProducao = localizar('/producao-cientifica/', idioma);
             <p>{noticia.descricao}</p>
             {noticia.hashtags && <p class="hashtags-noticia">{noticia.hashtags}</p>}
             {noticia.destino && (
-              <a class="link-noticia" href={noticia.destino.href} hreflang={noticia.destino.emPortugues ? 'pt-BR' : undefined}>
+              <a class="link-noticia" href={noticia.destino.href} hreflang={noticia.destino.emPortugues ? 'pt-BR' : undefined} data-modal-open={noticia.modal}>
                 {c.noticias.leiaMais}{noticia.destino.emPortugues && ` ${emPortugues}`} <span aria-hidden="true">→</span>
               </a>
             )}
@@ -319,10 +320,59 @@ const verProducao = localizar('/producao-cientifica/', idioma);
       </div>
     </Secao>
   </div>
+
+  <!-- POP-UPS DAS NOTÍCIAS -->
+  <NoticiaPremiacao />
 </LayoutPrincipal>
 
 <script>
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  // <-------------------POP-UPS DAS NOTÍCIAS------------------->
+  // Mesmo comportamento dos resumos da produção científica: o link abre o modal se ele
+  // existir nesta página; caso contrário, segue o endereço normalmente.
+  const dialogs = [...document.querySelectorAll<HTMLDialogElement>('[data-dialog-producao]')];
+  let ultimoAbridor: HTMLElement | null = null;
+  let overflowAnterior = '';
+
+  const abrirDialog = (id: string, abridor?: HTMLElement | null) => {
+    const dialog = document.getElementById(id);
+    if (!(dialog instanceof HTMLDialogElement)) return false;
+    if (!dialog.open) dialog.showModal();
+    ultimoAbridor = abridor ?? null;
+    overflowAnterior = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    dialog.querySelector<HTMLButtonElement>('[data-fechar-modal]')?.focus();
+    if (window.location.hash !== `#${id}`) {
+      window.history.replaceState(window.history.state, '', `${window.location.pathname}${window.location.search}#${id}`);
+    }
+    return true;
+  };
+
+  document.addEventListener('click', (evento) => {
+    const alvo = evento.target;
+    if (!(alvo instanceof Element)) return;
+    const abre = alvo.closest<HTMLElement>('[data-modal-open]');
+    if (abre && abrirDialog(abre.dataset.modalOpen ?? '', abre)) evento.preventDefault();
+  });
+
+  dialogs.forEach((dialog) => {
+    dialog.querySelector('[data-fechar-modal]')?.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (evento) => {
+      if (evento.target === dialog) dialog.close();
+    });
+    dialog.addEventListener('close', () => {
+      document.body.style.overflow = overflowAnterior;
+      ultimoAbridor?.focus();
+      ultimoAbridor = null;
+      if (window.location.hash === `#${dialog.id}`) {
+        window.history.replaceState(window.history.state, '', `${window.location.pathname}${window.location.search}`);
+      }
+    });
+  });
+
+  const hashInicial = decodeURIComponent(window.location.hash.slice(1));
+  if (hashInicial) abrirDialog(hashInicial);
 
   document.addEventListener('click', (evento) => {
     const alvo = evento.target;
