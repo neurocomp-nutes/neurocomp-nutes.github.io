@@ -14,6 +14,8 @@ import { membrosNaoHumanos } from '../data/membrosNaoHumanos';
 import { alumni, ordenarAlumni } from '../data/alumni';
 import { contagens, producoes, validarProducoes } from '../data/producaoCientifica';
 import { validarIdsPessoas } from '../data/pessoas';
+import VideoReportagem from '../components/VideoReportagem.astro';
+import { conteudoInicio } from '../i18n/paginas/inicio';
 
 validarIdsPessoas();
 validarProducoes();
@@ -213,6 +215,8 @@ const noticias = [
 
   <!-- SOBRE E LOCALIZAÇÃO -->
   <Secao id="sobre" titulo="Sobre o NeuroComp" etiqueta="Nosso grupo">
+    <!-- A reportagem abre a apresentação do grupo -->
+    <VideoReportagem texto={conteudoInicio['pt-BR'].sobre.video} idioma="pt-BR" />
     <p>Somos um grupo de pesquisa em Neurociência Computacional afiliado ao NUTES, na Universidade Estadual da Paraíba (UEPB).</p>
     <!-- A descrição dos objetivos e o endereço devem ser aprovados pelo grupo. -->
     <div class="pendente"><p>Apresentação detalhada e informações de localização em preparação.</p></div>
@@ -257,7 +261,12 @@ const noticias = [
       <section class="grupo-membros" aria-labelledby={`grupo-${grupo.id}`}>
         <h3 class="titulo-grupo" id={`grupo-${grupo.id}`}>{grupo.titulo}</h3>
         <div class="grade-membros">
-          {grupo.pessoas.map((membro) => <CartaoMembro membro={membro} />)}
+          {grupo.pessoas.map((membro) => (
+            <CartaoMembro
+              membro={membro}
+              funcao={membro.id === 'sabrina-de-figueiredo-souto' ? 'Coordenadora do NeuroComp' : undefined}
+            />
+          ))}
         </div>
       </section>
     ))}

@@ -11,6 +11,7 @@ import CartaoMembro from '../CartaoMembro.astro';
 import CartaoProducao from '../CartaoProducao.astro';
 import DestaqueProducao from '../DestaqueProducao.astro';
 import CartaoAlumni from '../CartaoAlumni.astro';
+import VideoReportagem from '../VideoReportagem.astro';
 import { membros, gruposEquipe } from '../../data/membros';
 import { membrosNaoHumanos } from '../../data/membrosNaoHumanos';
 import { alumni, ordenarAlumni } from '../../data/alumni';
@@ -169,6 +170,8 @@ const verProducao = localizar('/producao-cientifica/', idioma);
 
   <!-- SOBRE E LOCALIZAÇÃO -->
   <Secao id="sobre" titulo={c.sobre.titulo} etiqueta={c.sobre.etiqueta}>
+    <!-- A reportagem abre a apresentação do grupo -->
+    <VideoReportagem texto={c.sobre.video} idioma={idioma} />
     <div class="sobre-moderno">
       <article class="sobre-visao">
         <div class="sobre-visao-marca">
@@ -292,7 +295,14 @@ const verProducao = localizar('/producao-cientifica/', idioma);
       <section class="grupo-membros" aria-labelledby={`grupo-${grupo.id}`}>
         <h3 class="titulo-grupo" id={`grupo-${grupo.id}`}>{grupo.titulo}</h3>
         <div class="grade-membros">
-          {grupo.pessoas.map((membro) => <CartaoMembro membro={membro} />)}
+          {grupo.pessoas.map((membro) => (
+            <CartaoMembro
+              membro={membro}
+              funcao={membro.id === 'sabrina-de-figueiredo-souto'
+                ? idioma === 'en' ? 'NeuroComp Coordinator' : 'Coordenadora do NeuroComp'
+                : undefined}
+            />
+          ))}
         </div>
       </section>
     ))}
