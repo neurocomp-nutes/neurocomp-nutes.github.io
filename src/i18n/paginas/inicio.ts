@@ -120,6 +120,17 @@ const ptBR = {
   sobre: {
     titulo: 'Sobre o NeuroComp',
     etiqueta: 'Nosso grupo',
+    video: {
+      etiqueta: 'Na mídia',
+      titulo: 'O NeuroComp na reportagem',
+      legenda: 'Assista à reportagem que apresenta o projeto, a equipe e as pesquisas do grupo.',
+      credito: '',
+      duracao: '6 min',
+      reproduzir: 'Reproduzir vídeo',
+      abrirNoYoutube: 'Assistir no YouTube',
+      miniaturaAlt: 'Miniatura da reportagem sobre o NeuroComp, com botão de reprodução',
+      tituloPlayer: 'Reportagem sobre o NeuroComp',
+    },
     visao: {
       marca: 'Perspectiva',
       titulo: 'Um olhar interdisciplinar',
@@ -302,6 +313,17 @@ const en: ConteudoInicio = {
   sobre: {
     titulo: 'About NeuroComp',
     etiqueta: 'Our group',
+    video: {
+      etiqueta: 'In the media',
+      titulo: 'NeuroComp in the news',
+      legenda: 'Watch the news report presenting the project, the team, and the group’s research.',
+      credito: '',
+      duracao: '6 min',
+      reproduzir: 'Play video',
+      abrirNoYoutube: 'Watch on YouTube',
+      miniaturaAlt: 'Thumbnail of the news report about NeuroComp, with a play button',
+      tituloPlayer: 'News report about NeuroComp',
+    },
     visao: {
       marca: 'Outlook',
       titulo: 'An interdisciplinary view',
