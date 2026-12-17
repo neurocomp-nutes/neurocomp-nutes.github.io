@@ -12,6 +12,11 @@ import CartaoProducao from '../CartaoProducao.astro';
 import DestaqueProducao from '../DestaqueProducao.astro';
 import CartaoAlumni from '../CartaoAlumni.astro';
 import VideoReportagem from '../VideoReportagem.astro';
+import NoticiaPremiacao from '../NoticiaPremiacao.astro';
+import NoticiaPalestraCCNeC from '../NoticiaPalestraCCNeC.astro';
+import NoticiaRegistroSoftware from '../NoticiaRegistroSoftware.astro';
+import NoticiaAprovacoes from '../NoticiaAprovacoes.astro';
+import NoticiaNovosIntegrantes from '../NoticiaNovosIntegrantes.astro';
 import { membros, gruposEquipe } from '../../data/membros';
 import { membrosNaoHumanos } from '../../data/membrosNaoHumanos';
 import { alumni, ordenarAlumni } from '../../data/alumni';
@@ -150,14 +155,14 @@ const verProducao = localizar('/producao-cientifica/', idioma);
     <div class="viewport viewport-noticias" data-carousel-viewport="noticias" aria-label={c.noticias.listaNoticias} tabindex="0">
       {noticias.map((noticia) => (
         <article class="cartao-noticia">
-          <img src={noticia.imagem} alt={noticia.alt} width="480" height="300" loading="lazy" />
+          <img src={noticia.imagem} alt={noticia.alt} style={noticia.posicaoImagem ? { objectPosition: noticia.posicaoImagem } : undefined} width="480" height="300" loading="lazy" />
           <div class="corpo-noticia">
             <span class="categoria">{noticia.categoria}</span>
             <h4>{noticia.titulo}</h4>
             <p>{noticia.descricao}</p>
             {noticia.hashtags && <p class="hashtags-noticia">{noticia.hashtags}</p>}
             {noticia.destino && (
-              <a class="link-noticia" href={noticia.destino.href} hreflang={noticia.destino.emPortugues ? 'pt-BR' : undefined}>
+              <a class="link-noticia" href={noticia.destino.href} hreflang={noticia.destino.emPortugues ? 'pt-BR' : undefined} data-modal-open={noticia.modal}>
                 {c.noticias.leiaMais}{noticia.destino.emPortugues && ` ${emPortugues}`} <span aria-hidden="true">→</span>
               </a>
             )}
@@ -173,82 +178,54 @@ const verProducao = localizar('/producao-cientifica/', idioma);
     <!-- A reportagem abre a apresentação do grupo -->
     <VideoReportagem texto={c.sobre.video} idioma={idioma} />
     <div class="sobre-moderno">
-      <article class="sobre-visao">
-        <div class="sobre-visao-marca">
-          <span aria-hidden="true">01</span>
-          <p>{c.sobre.visao.marca}</p>
+      <!-- PERSPECTIVA: painel de abertura em duas colunas -->
+      <article class="sobre-abertura" aria-labelledby="sobre-visao-titulo">
+        <div>
+          <p class="etiqueta">{c.sobre.visao.marca}</p>
+          <h3 id="sobre-visao-titulo">{c.sobre.visao.titulo}</h3>
+          <p class="sobre-frase">{c.sobre.visao.frase}</p>
         </div>
-        <div class="sobre-visao-conteudo">
-          <h3>{c.sobre.visao.titulo}</h3>
-          <p class="sobre-frase-destaque">{c.sobre.visao.frase}</p>
-          <p>{c.sobre.visao.texto}</p>
-        </div>
-        <img
-          class="sobre-visao-imagem"
-          src="/imgs/noticias/conexoes.svg"
-          alt={c.sobre.visao.imagemAlt}
-          width="720"
-          height="480"
-          loading="lazy"
-        />
+        <p class="sobre-texto">{c.sobre.visao.texto}</p>
       </article>
 
-      <article class="sobre-pesquisa" aria-labelledby="sobre-investigacao">
-        <div class="sobre-pesquisa-cabecalho">
-          <span class="sobre-numero" aria-hidden="true">02</span>
-          <div>
-            <p class="sobre-etiqueta">{c.sobre.pesquisa.etiqueta}</p>
-            <h3 id="sobre-investigacao">{c.sobre.pesquisa.titulo}</h3>
-          </div>
-        </div>
-        <div class="sobre-pesquisa-corpo">
-          <p>{c.sobre.pesquisa.texto.map((trecho) => trecho.forte ? <strong>{trecho.texto}</strong> : trecho.texto)}</p>
-          <img
-            src="/imgs/noticias/pesquisa.svg"
-            alt={c.sobre.pesquisa.imagemAlt}
-            width="720"
-            height="480"
-            loading="lazy"
-          />
-        </div>
+      <!-- INVESTIGAÇÃO -->
+      <article class="sobre-cartao" aria-labelledby="sobre-investigacao">
+        <p class="etiqueta">{c.sobre.pesquisa.etiqueta}</p>
+        <h3 id="sobre-investigacao">{c.sobre.pesquisa.titulo}</h3>
+        <p class="sobre-texto">{c.sobre.pesquisa.texto.map((trecho) => trecho.forte ? <strong>{trecho.texto}</strong> : trecho.texto)}</p>
       </article>
 
-      <section class="sobre-ciencia" aria-labelledby="sobre-ciencia-titulo">
-        <div class="sobre-ciencia-cabecalho">
-          <span class="sobre-numero" aria-hidden="true">03</span>
-          <div>
-            <p class="sobre-etiqueta">{c.sobre.ciencia.etiqueta}</p>
-            <h3 id="sobre-ciencia-titulo">{c.sobre.ciencia.titulo}</h3>
-          </div>
-        </div>
-        <p class="sobre-ciencia-intro">{c.sobre.ciencia.intro}</p>
+      <!-- IMPACTO: as duas frentes em cartões internos -->
+      <article class="sobre-cartao" aria-labelledby="sobre-ciencia-titulo">
+        <p class="etiqueta">{c.sobre.ciencia.etiqueta}</p>
+        <h3 id="sobre-ciencia-titulo">{c.sobre.ciencia.titulo}</h3>
+        <p class="sobre-texto">{c.sobre.ciencia.intro}</p>
         <div class="sobre-frentes">
-          <article class="sobre-frente sobre-frente-basica">
-            <span>{c.sobre.ciencia.basica.rotulo}</span>
+          <div class="sobre-frente">
+            <span class="sobre-rotulo">{c.sobre.ciencia.basica.rotulo}</span>
             <h4>{c.sobre.ciencia.basica.titulo}</h4>
             <p>{c.sobre.ciencia.basica.texto}</p>
-          </article>
-          <article class="sobre-frente sobre-frente-aplicada">
-            <span>{c.sobre.ciencia.aplicada.rotulo}</span>
+          </div>
+          <div class="sobre-frente sobre-frente-aplicada">
+            <span class="sobre-rotulo">{c.sobre.ciencia.aplicada.rotulo}</span>
             <h4>{c.sobre.ciencia.aplicada.titulo}</h4>
             <p>{c.sobre.ciencia.aplicada.texto}</p>
-          </article>
-        </div>
-        <p class="sobre-ciencia-fecho">{c.sobre.ciencia.fecho}</p>
-      </section>
-
-      <aside class="sobre-vinculo" aria-labelledby="sobre-vinculo-titulo">
-        <div class="sobre-vinculo-marca">
-          <p>{c.sobre.vinculo.marca}</p>
-          <div class="sobre-vinculo-logos" aria-hidden="true">
-            <img src="/imgs/logos/nutes_logo.png" alt="" width="433" height="290" loading="lazy" />
-            <span>×</span>
-            <img src="/imgs/logos/uepb.png" alt="" width="589" height="989" loading="lazy" />
           </div>
         </div>
-        <div class="sobre-vinculo-conteudo">
+        <p class="sobre-texto sobre-fecho">{c.sobre.ciencia.fecho}</p>
+      </article>
+
+      <!-- VÍNCULO INSTITUCIONAL: mesmo formato dos cartões das linhas de pesquisa -->
+      <aside class="sobre-cartao sobre-vinculo" aria-labelledby="sobre-vinculo-titulo">
+        <div class="sobre-vinculo-logos" aria-hidden="true">
+          <img src="/imgs/logos/nutes_logo.png" alt="" width="433" height="290" loading="lazy" />
+          <span>×</span>
+          <img src="/imgs/logos/uepb.png" alt="" width="589" height="989" loading="lazy" />
+        </div>
+        <div>
+          <p class="etiqueta">{c.sobre.vinculo.marca}</p>
           <h3 id="sobre-vinculo-titulo">{c.sobre.vinculo.titulo}</h3>
-          <p>{c.sobre.vinculo.texto}</p>
+          <p class="sobre-texto">{c.sobre.vinculo.texto}</p>
         </div>
       </aside>
     </div>
@@ -330,10 +307,63 @@ const verProducao = localizar('/producao-cientifica/', idioma);
       </div>
     </Secao>
   </div>
+
+  <!-- POP-UPS DAS NOTÍCIAS -->
+  <NoticiaPremiacao />
+  <NoticiaPalestraCCNeC />
+  <NoticiaRegistroSoftware />
+  <NoticiaNovosIntegrantes />
+  <NoticiaAprovacoes />
 </LayoutPrincipal>
 
 <script>
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  // <-------------------POP-UPS DAS NOTÍCIAS------------------->
+  // Mesmo comportamento dos resumos da produção científica: o link abre o modal se ele
+  // existir nesta página; caso contrário, segue o endereço normalmente.
+  const dialogs = [...document.querySelectorAll<HTMLDialogElement>('[data-dialog-producao]')];
+  let ultimoAbridor: HTMLElement | null = null;
+  let overflowAnterior = '';
+
+  const abrirDialog = (id: string, abridor?: HTMLElement | null) => {
+    const dialog = document.getElementById(id);
+    if (!(dialog instanceof HTMLDialogElement)) return false;
+    if (!dialog.open) dialog.showModal();
+    ultimoAbridor = abridor ?? null;
+    overflowAnterior = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    dialog.querySelector<HTMLButtonElement>('[data-fechar-modal]')?.focus();
+    if (window.location.hash !== `#${id}`) {
+      window.history.replaceState(window.history.state, '', `${window.location.pathname}${window.location.search}#${id}`);
+    }
+    return true;
+  };
+
+  document.addEventListener('click', (evento) => {
+    const alvo = evento.target;
+    if (!(alvo instanceof Element)) return;
+    const abre = alvo.closest<HTMLElement>('[data-modal-open]');
+    if (abre && abrirDialog(abre.dataset.modalOpen ?? '', abre)) evento.preventDefault();
+  });
+
+  dialogs.forEach((dialog) => {
+    dialog.querySelector('[data-fechar-modal]')?.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (evento) => {
+      if (evento.target === dialog) dialog.close();
+    });
+    dialog.addEventListener('close', () => {
+      document.body.style.overflow = overflowAnterior;
+      ultimoAbridor?.focus();
+      ultimoAbridor = null;
+      if (window.location.hash === `#${dialog.id}`) {
+        window.history.replaceState(window.history.state, '', `${window.location.pathname}${window.location.search}`);
+      }
+    });
+  });
+
+  const hashInicial = decodeURIComponent(window.location.hash.slice(1));
+  if (hashInicial) abrirDialog(hashInicial);
 
   document.addEventListener('click', (evento) => {
     const alvo = evento.target;
@@ -542,369 +572,201 @@ const verProducao = localizar('/producao-cientifica/', idioma);
 </script>
 
 <style>
+  /* <-------------------SOBRE-------------------> */
+  /* Segue o padrão dos demais cartões do site: borda fina, cantos arredondados e fundos suaves. */
   .sobre-moderno {
     display: grid;
     gap: 20px;
+    margin-top: 8px;
   }
 
-  .sobre-visao {
-    display: grid;
-    grid-template-columns: 88px minmax(0, 1fr) 190px;
-    align-items: center;
-    gap: 28px;
-    padding: clamp(24px, 4vw, 40px);
-    overflow: hidden;
-    border-radius: 18px;
-    background: linear-gradient(125deg, var(--faixa-navegacao), var(--faixa-rodape));
-    color: var(--texto-rodape);
-    box-shadow: 0 18px 40px rgb(22 46 66 / 18%);
-  }
-
-  .sobre-visao-marca {
-    display: grid;
-    align-content: start;
-    gap: 10px;
-  }
-
-  .sobre-visao-marca span {
-    display: grid;
-    width: 76px;
-    height: 76px;
-    place-items: center;
-    border-radius: 50%;
-    background: rgb(255 255 255 / 9%);
-    color: var(--destaque-rodape);
-    font-size: 2.7rem;
-    font-weight: 800;
-    letter-spacing: -0.07em;
-    line-height: 0.9;
-  }
-
-  .sobre-visao-marca p {
-    margin: 0;
-    color: var(--texto-rodape-suave);
+  .sobre-moderno p { max-width: none; }
+  /* Escala de texto: h2 da seção > título da abertura > títulos dos cartões > h4 > corpo. */
+  .sobre-moderno .etiqueta {
+    margin: 0 0 6px;
     font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+    line-height: 1.4;
   }
 
-  .sobre-visao-conteudo h3,
-  .sobre-pesquisa h3,
-  .sobre-ciencia h3,
-  .sobre-vinculo h3 {
-    margin: 0;
+  .sobre-moderno h3 {
+    margin: 0 0 12px;
     color: var(--texto-titulo);
-    font-size: clamp(1.2rem, 2vw, 1.55rem);
+    font-size: clamp(1.2rem, 2vw, 1.35rem);
     line-height: 1.3;
   }
 
-  .sobre-visao-conteudo h3 {
-    margin-bottom: 16px;
-    color: var(--texto-rodape);
-  }
-
-  .sobre-visao-conteudo p {
-    max-width: 70ch;
+  .sobre-texto {
     margin: 0;
-    color: var(--texto-rodape-suave);
+    color: var(--texto);
     font-size: 1rem;
-    line-height: 1.75;
+    line-height: 1.7;
   }
 
-  .sobre-visao-conteudo .sobre-frase-destaque {
-    margin-bottom: 12px;
-    color: var(--texto-rodape);
-    font-size: 1.1rem;
-    line-height: 1.65;
-  }
+  .sobre-texto strong { color: var(--texto-titulo); }
 
-  .sobre-visao-imagem {
-    display: block;
-    width: 100%;
-    height: auto;
-    align-self: center;
-    aspect-ratio: 3 / 2;
-    object-fit: cover;
-    border-radius: 12px;
-    box-shadow: 0 12px 28px rgb(0 0 0 / 18%);
-  }
-
-  .sobre-pesquisa {
+  /* Abertura: frase de destaque à esquerda e texto à direita. */
+  /* Usa o azul da navegação e o verde-claro do rodapé para dar contraste à abertura. */
+  .sobre-abertura {
     display: grid;
-    gap: 20px;
-    padding: 30px 32px;
-    border: 1px solid var(--borda);
-    border-radius: 18px;
-    background: var(--superficie);
-    box-shadow: 0 14px 32px var(--sombra-cartao);
-  }
-
-  .sobre-pesquisa-corpo {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 230px;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
     align-items: center;
-    gap: 28px;
-  }
-
-  .sobre-pesquisa-cabecalho,
-  .sobre-ciencia-cabecalho {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-  }
-
-  .sobre-numero {
-    display: grid;
-    width: 42px;
-    height: 42px;
-    flex: 0 0 auto;
-    place-items: center;
-    border-radius: 50%;
+    gap: clamp(24px, 5vw, 56px);
+    padding: clamp(28px, 5vw, 48px);
+    border-radius: 16px;
     background: var(--faixa-navegacao);
     color: var(--texto-rodape);
-    font-size: 0.8rem;
-    font-weight: 700;
+    box-shadow: 0 10px 28px var(--sombra-cartao);
   }
 
-  .sobre-etiqueta {
-    margin: 0 0 4px;
-    color: var(--azul);
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+  .sobre-abertura .etiqueta { color: var(--destaque-rodape); }
+  .sobre-abertura h3 {
+    margin-bottom: 18px;
+    color: var(--texto-rodape);
+    font-size: clamp(1.6rem, 3.2vw, 2rem);
+    letter-spacing: -0.01em;
+    line-height: 1.15;
   }
 
-  .sobre-pesquisa-corpo > p {
+  .sobre-frase {
+    position: relative;
     margin: 0;
-    color: var(--texto-secundario);
-    font-size: 1rem;
-    line-height: 1.75;
+    padding-left: 34px;
+    color: var(--texto-rodape);
+    font-size: clamp(1.08rem, 1.7vw, 1.2rem);
+    font-weight: 400;
+    line-height: 1.6;
   }
 
-  .sobre-pesquisa strong {
-    color: var(--texto-titulo);
-    font-weight: 700;
+  /* Aspas decorativas no verde-claro do rodapé. */
+  .sobre-frase::before {
+    position: absolute;
+    top: -8px;
+    left: 0;
+    content: '\201C';
+    color: var(--destaque-rodape);
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 3rem;
+    line-height: 1;
   }
 
-  .sobre-pesquisa-corpo img {
-    display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 3 / 2;
-    object-fit: cover;
+  .sobre-abertura .sobre-texto {
+    padding: clamp(20px, 3vw, 28px);
     border-radius: 12px;
-    box-shadow: 0 8px 20px var(--sombra-cartao);
+    background: rgb(255 255 255 / 8%);
+    color: var(--texto-rodape-suave);
+    font-size: 0.95rem;
   }
 
-  .sobre-ciencia {
-    display: grid;
-    gap: 18px;
-    padding: 30px 32px;
+  /* Cartões das demais partes. */
+  .sobre-cartao {
+    padding: clamp(24px, 4vw, 32px);
     border: 1px solid var(--borda);
-    border-radius: 18px;
-    background: var(--superficie-suave);
+    border-radius: 16px;
+    background: var(--superficie);
   }
 
-  .sobre-ciencia-intro {
-    margin: 0;
-    color: var(--texto-secundario);
-    font-size: 1.02rem;
-  }
-
+  /* Frentes da ciência: cartões internos lado a lado. */
   .sobre-frentes {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
+    gap: 16px;
+    margin: 20px 0;
   }
 
   .sobre-frente {
-    padding: 20px;
-    border: 1px solid var(--borda);
-    border-radius: 14px;
-    background: var(--superficie);
-    box-shadow: 0 8px 20px var(--sombra-cartao);
+    padding: 22px;
+    border-radius: 12px;
+    background: var(--capa-memoria-inicio);
   }
 
-  .sobre-frente > span {
-    display: inline-flex;
-    width: fit-content;
-    padding: 6px 9px;
-    border-radius: 999px;
-    background: var(--superficie-suave);
-    color: var(--texto-secundario);
-    font-size: 0.7rem;
+  .sobre-frente-aplicada { background: var(--capa-dor-inicio); }
+
+  .sobre-rotulo {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 20px;
+    background: var(--superficie);
+    color: var(--verde);
+    font-size: 0.68rem;
     font-weight: 700;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
   }
 
   .sobre-frente h4 {
-    margin: 8px 0;
+    margin: 12px 0 6px;
     color: var(--texto-titulo);
     font-size: 1.05rem;
+    line-height: 1.3;
   }
 
   .sobre-frente p {
     margin: 0;
-    color: var(--texto-secundario);
-    font-size: 0.94rem;
+    color: var(--texto);
+    font-size: 0.95rem;
     line-height: 1.65;
   }
 
-  .sobre-ciencia > .sobre-ciencia-fecho {
-    max-width: none;
-    margin: 0;
-    padding: 16px 18px;
-    border: 1px solid var(--borda);
-    border-radius: 12px;
-    background: var(--superficie);
-    color: var(--texto-secundario);
-    font-size: 0.98rem;
-    line-height: 1.7;
-    box-shadow: 0 6px 16px var(--sombra-cartao);
-  }
+  .sobre-fecho { color: var(--texto-secundario); }
 
+  /* Vínculo: área de logos no mesmo tom da imagem dos cartões de linha de pesquisa. */
   .sobre-vinculo {
     display: grid;
-    grid-template-columns: minmax(180px, 0.55fr) minmax(0, 1.45fr);
+    grid-template-columns: minmax(180px, 0.45fr) minmax(0, 1.55fr);
     align-items: center;
-    gap: 28px;
-    padding: 26px 32px;
-    border: 1px solid var(--borda);
-    border-radius: 18px;
-    background: linear-gradient(110deg, var(--superficie-suave), var(--superficie));
-    box-shadow: 0 12px 28px var(--sombra-cartao);
-  }
-
-  .sobre-vinculo-marca {
-    display: grid;
-    gap: 8px;
+    gap: clamp(20px, 4vw, 36px);
   }
 
   .sobre-vinculo-logos {
     display: flex;
     align-items: center;
-    gap: 10px;
+    justify-content: center;
+    gap: 14px;
+    height: 100%;
+    min-height: 120px;
+    padding: 20px;
+    border-radius: 12px;
+    background: #edf4fa;
   }
 
   .sobre-vinculo-logos img {
     display: block;
     width: auto;
-    height: 44px;
-    max-width: 100px;
+    height: 52px;
+    max-width: 110px;
     padding: 5px;
     border-radius: 8px;
     object-fit: contain;
   }
 
   .sobre-vinculo-logos img:last-of-type {
-    height: 56px;
-    max-width: 42px;
+    height: 64px;
+    max-width: 44px;
   }
 
   .sobre-vinculo-logos span {
-    color: var(--texto-secundario);
+    color: #506477;
     font-size: 1.1rem;
     font-weight: 700;
   }
 
-  .sobre-vinculo-marca p {
-    margin: 0;
-    color: var(--texto-secundario);
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-  }
-
-  .sobre-vinculo-conteudo h3 {
-    margin-bottom: 8px;
-  }
-
-  .sobre-vinculo-conteudo p {
-    margin: 0;
-    color: var(--texto-secundario);
-    font-size: 0.98rem;
-    line-height: 1.7;
-  }
-
-  .sobre-visao-conteudo p,
-  .sobre-pesquisa-corpo > p,
-  .sobre-ciencia-intro,
-  .sobre-frente p,
-  .sobre-ciencia-fecho,
-  .sobre-vinculo-conteudo p {
+  .sobre-texto,
+  .sobre-frente p {
     text-align: justify;
     text-justify: inter-word;
     hyphens: auto;
   }
 
-  @media (max-width: 800px) {
-    .sobre-visao {
-      grid-template-columns: 72px minmax(0, 1fr) 150px;
-      gap: 20px;
-    }
-
-    .sobre-pesquisa-corpo {
-      grid-template-columns: minmax(0, 1fr) 190px;
-      gap: 24px;
-    }
-  }
-
-  @media (max-width: 600px) {
-    .sobre-visao {
-      grid-template-columns: 1fr;
-      gap: 18px;
-    }
-
-    .sobre-visao-marca {
-      grid-template-columns: auto 1fr;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .sobre-visao-marca span {
-      width: 56px;
-      height: 56px;
-      font-size: 2rem;
-    }
-
-    .sobre-visao-imagem {
-      max-width: 320px;
-      justify-self: center;
-    }
-
-    .sobre-pesquisa-corpo {
-      grid-template-columns: 1fr;
-    }
-
-    .sobre-pesquisa-corpo img {
-      max-width: 320px;
-      justify-self: center;
-    }
-
+  @media (max-width: 760px) {
+    .sobre-abertura,
     .sobre-frentes,
     .sobre-vinculo {
       grid-template-columns: 1fr;
     }
 
-    .sobre-pesquisa,
-    .sobre-ciencia,
-    .sobre-vinculo {
-      padding: 22px;
-    }
-
-    .sobre-vinculo {
-      gap: 14px;
-    }
-
-    .sobre-visao-imagem,
-    .sobre-pesquisa-corpo img {
-      max-width: 260px;
-    }
+    .sobre-vinculo-logos { min-height: 0; }
   }
+
   /* <-------------------PRODUÇÃO CIENTÍFICA-------------------> */
   .contagens-publicacoes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 0 0 24px; }
   .contagens-publicacoes div { padding: 12px; border-radius: 10px; background: var(--superficie-suave); }
@@ -1103,11 +965,11 @@ const verProducao = localizar('/producao-cientifica/', idioma);
   .cabecalho-noticias { margin-bottom: 18px; }
   .viewport-noticias { gap: 20px; padding: 2px 2px 8px; }
   .cartao-noticia { position: relative; flex: 0 0 calc((100% - 40px) / 3); min-width: 0; overflow: hidden; scroll-snap-align: start; border: 1px solid var(--borda); border-radius: 12px; background: var(--superficie); }
-  .cartao-noticia > img { display: block; width: 100%; aspect-ratio: 8 / 5; object-fit: cover; }
-  .corpo-noticia { display: flex; min-height: 210px; flex-direction: column; align-items: flex-start; padding: 20px; }
-  .corpo-noticia h4 { margin: 8px 0; color: var(--texto-titulo); font-size: 1.1rem; line-height: 1.3; }
-  .corpo-noticia p { font-size: 0.9rem; }
-  .hashtags-noticia { margin-top: 12px !important; color: var(--verde) !important; font-size: 0.8rem !important; overflow-wrap: anywhere; }
+  .cartao-noticia > img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+  .corpo-noticia { display: flex; min-height: 180px; flex-direction: column; align-items: flex-start; padding: 16px; }
+  .corpo-noticia h4 { margin: 6px 0; color: var(--texto-titulo); font-size: 1rem; line-height: 1.3; }
+  .corpo-noticia p { font-size: 0.85rem; line-height: 1.5; }
+  .hashtags-noticia { margin-top: 10px !important; color: var(--verde) !important; font-size: 0.8rem !important; overflow-wrap: anywhere; }
   .link-noticia { position: static; z-index: 1; display: inline-block; margin-top: auto; padding-block: 8px; color: var(--verde); font-size: 0.85rem; font-weight: 700; text-underline-offset: 4px; }
   .link-noticia::after { position: absolute; inset: 0; content: ''; cursor: pointer; }
   .em-breve { margin-top: auto; padding-top: 16px; color: var(--verde); font-size: 0.8rem; font-weight: 700; }

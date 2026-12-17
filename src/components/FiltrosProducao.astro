@@ -1,26 +1,26 @@
 ---
 import { producoes } from '../data/producaoCientifica';
+import { idiomaAtual } from '../i18n/idiomas';
+import { textos } from '../i18n/textos';
 
+const t = textos[idiomaAtual(Astro.currentLocale)];
+const f = t.filtros;
 const anos = [...new Set(producoes.map((producao) => producao.ano))].sort((a, b) => b - a);
-const linhas = [
-  { valor: 'memoria', texto: 'Memória' },
-  { valor: 'dor', texto: 'Dor' },
-  { valor: 'transversal', texto: 'Transversal' },
-];
+const linhas = (['memoria', 'dor', 'transversal'] as const).map((valor) => ({ valor, texto: t.linhas.nomes[valor] }));
 ---
 
 <div class="filtros-producao" data-filtros hidden>
-  <div class="grupo-filtro" role="group" aria-label="Filtrar por ano">
-    <span>Ano</span>
-    <button type="button" data-filtro-grupo="ano" data-filtro-valor="todos" aria-pressed="true">Todos</button>
+  <div class="grupo-filtro" role="group" aria-label={f.filtrarAno}>
+    <span>{f.ano}</span>
+    <button type="button" data-filtro-grupo="ano" data-filtro-valor="todos" aria-pressed="true">{f.todos}</button>
     {anos.map((ano) => <button type="button" data-filtro-grupo="ano" data-filtro-valor={ano} aria-pressed="false">{ano}</button>)}
   </div>
-  <div class="grupo-filtro" role="group" aria-label="Filtrar por linha">
-    <span>Linha</span>
-    <button type="button" data-filtro-grupo="linha" data-filtro-valor="todas" aria-pressed="true">Todas</button>
+  <div class="grupo-filtro" role="group" aria-label={f.filtrarLinha}>
+    <span>{f.linha}</span>
+    <button type="button" data-filtro-grupo="linha" data-filtro-valor="todas" aria-pressed="true">{f.todas}</button>
     {linhas.map((linha) => <button type="button" data-filtro-grupo="linha" data-filtro-valor={linha.valor} aria-pressed="false">{linha.texto}</button>)}
   </div>
-  <button class="limpar-filtros" type="button" data-limpar-filtros>Limpar filtros</button>
+  <button class="limpar-filtros" type="button" data-limpar-filtros>{f.limpar}</button>
 </div>
 
 <style>

@@ -259,4 +259,19 @@ export const membros: Membro[] = [
     email: 'j.pinheiro@aluno.uepb.edu.br',
     github: 'https://github.com/jpinheiroalves',
   },
+  {
+    id: 'leticia-cruz',
+    nome: 'Letícia Barbosa Monteiro da Cruz',
+    grupo: 'graduandos',
+    interesses: [
+      'Eletroencefalograma',
+      'Processos Cognitivos',
+      'Inteligência Artificial',
+      'Dispositivos Médicos',
+    ],
+    foto: '/imgs/people/leticia.jpeg',
+    lattes: 'https://lattes.cnpq.br/4773340396873985',
+    email: 'cruz.leticia@aluno.uepb.edu.br',
+    github: 'https://github.com/daCruzZzLeticia',
+  },
 ];

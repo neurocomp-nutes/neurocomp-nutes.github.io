@@ -1,13 +1,11 @@
 import type { Idioma } from '../idiomas';
 
 // <-------------------TEXTOS DA NOTÍCIA "PREMIAÇÃO TRIPLA NO 17º CCNeC"------------------->
-// A estrutura fica em src/components/paginas/PaginaPremiacao.astro.
-// A ordem de "premiacoes" segue a ordem dos trabalhos buscados na página (1º, 2º, menção honrosa).
+// A notícia abre como pop-up: a estrutura fica em src/components/NoticiaPremiacao.astro.
+// A ordem de "premiacoes" segue a ordem dos trabalhos buscados no componente (1º, 2º, menção honrosa).
 
 const ptBR = {
-  tituloPagina: 'Premiação tripla no 17º CCNeC | NeuroComp',
-  descricao: 'O grupo NeuroComp, vinculado ao NUTES da UEPB, conquista o 1º e o 2º lugares e uma menção honrosa no 17º Cursos e Conferências em Neurociência e Comportamento (CCNeC).',
-  voltar: '← Todas as notícias',
+  fechar: 'Fechar notícia',
   titulo: 'Premiação tripla no 17º CCNeC',
   subtitulo: 'Reconhecimento no 17º Cursos e Conferências em Neurociência e Comportamento (CCNeC), da UFPB, em João Pessoa.',
   resumo: 'Entre 85 trabalhos científicos submetidos ao evento, conquistamos o 1º e o 2º lugares, além de uma menção honrosa.',
@@ -41,10 +39,18 @@ const ptBR = {
   },
   instagram: {
     etiqueta: 'Compartilhe',
-    titulo: 'Acompanhe no Instagram',
-    publicacao: 'Publicação do NeuroComp',
-    acessar: 'Acessar a postagem ↗',
-    pendente: 'Link da postagem será adicionado aqui',
+    titulo: 'Veja no Instagram',
+    descricao: 'A premiação foi celebrada no perfil do NeuroComp. Curta, comente e compartilhe com quem se interessa por neurociência e inovação em saúde!',
+    conta: 'neuro_comp',
+    nomeConta: 'NeuroComp · NUTES/UEPB',
+    arteEtiqueta: '17º CCNeC · UFPB',
+    arteTitulo: 'Premiação tripla',
+    arteResultado: '1º e 2º lugares · Menção honrosa',
+    legenda: 'Três trabalhos do NeuroComp premiados no 17º CCNeC, entre 85 submetidos. Parabéns aos nossos pesquisadores! 🏆🧠',
+    acessar: 'Ver postagem no Instagram',
+    // Usado enquanto o link da postagem não for adicionado em NoticiaPremiacao.astro.
+    acessarPerfil: 'Ver perfil no Instagram',
+    novaAba: '(abre em nova aba)',
   },
   // As hashtags são as da postagem original e ficam iguais nos dois idiomas.
   hashtags: '#NeuroComp #NUTES #UEPB #Neurociência #PesquisaCientífica #Inovação #InteligênciaArtificial',
@@ -53,9 +59,7 @@ const ptBR = {
 type ConteudoPremiacao = typeof ptBR;
 
 const en: ConteudoPremiacao = {
-  tituloPagina: 'Three awards at the 17th CCNeC | NeuroComp',
-  descricao: 'NeuroComp, a research group affiliated with NUTES at UEPB, won 1st and 2nd place and an honorable mention at the 17th Cursos e Conferências em Neurociência e Comportamento (CCNeC).',
-  voltar: '← All news',
+  fechar: 'Close story',
   titulo: 'Three awards at the 17th CCNeC',
   subtitulo: 'Recognition at the 17th Cursos e Conferências em Neurociência e Comportamento (CCNeC), hosted by UFPB in João Pessoa, Brazil.',
   resumo: 'Among 85 scientific works submitted to the event, we won 1st and 2nd place, plus an honorable mention.',
@@ -89,10 +93,17 @@ const en: ConteudoPremiacao = {
   },
   instagram: {
     etiqueta: 'Share',
-    titulo: 'Follow us on Instagram',
-    publicacao: 'NeuroComp post',
-    acessar: 'View the post ↗',
-    pendente: 'The post link will be added here',
+    titulo: 'See it on Instagram',
+    descricao: 'The awards were celebrated on NeuroComp’s profile. Like, comment, and share it with anyone interested in neuroscience and health innovation!',
+    conta: 'neuro_comp',
+    nomeConta: 'NeuroComp · NUTES/UEPB',
+    arteEtiqueta: '17th CCNeC · UFPB',
+    arteTitulo: 'Three awards',
+    arteResultado: '1st and 2nd place · Honorable mention',
+    legenda: 'Three NeuroComp works awarded at the 17th CCNeC, out of 85 submissions. Congratulations to our researchers! 🏆🧠',
+    acessar: 'View the post on Instagram',
+    acessarPerfil: 'View the profile on Instagram',
+    novaAba: '(opens in a new tab)',
   },
   hashtags: '#NeuroComp #NUTES #UEPB #Neurociência #PesquisaCientífica #Inovação #InteligênciaArtificial',
 };

@@ -23,6 +23,7 @@ const termos: Record<string, string> = {
   'Neurociência da Dor': 'Pain Neuroscience',
   'Neurociência da Adicção': 'Neuroscience of Addiction',
   'Modelagem de Processos Cognitivos': 'Cognitive Process Modeling',
+  'Processos Cognitivos': 'Cognitive Processes',
   'Processamento de Sinais Neurofisiológicos': 'Neurophysiological Signal Processing',
   'Neurotecnologia': 'Neurotechnology',
   'Neuromodulação': 'Neuromodulation',

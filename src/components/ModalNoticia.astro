@@ -1,0 +1,73 @@
+---
+// <-------------------ESTRUTURA COMUM DAS NOTÍCIAS EM POP-UP------------------->
+// Monta o <dialog> com cabeçalho fixo, botão de fechar e área de conteúdo.
+// Quem usa passa o ícone no slot "icone" e os blocos (<section class="bloco-modal">) no slot padrão.
+// Links com data-fechar-e-seguir fecham o pop-up antes de seguir para outra parte da página.
+// O comportamento de abrir/fechar fica na página (atributo data-dialog-producao).
+interface Props {
+  id: string;
+  titulo: string;
+  fechar: string;
+}
+
+const { id, titulo, fechar } = Astro.props;
+const tituloId = `titulo-${id}`;
+---
+
+<dialog class="noticia-modal" id={id} aria-labelledby={tituloId} data-dialog-producao>
+  <div class="cabecalho-modal">
+    <button class="fechar-modal" type="button" data-fechar-modal autofocus aria-label={fechar}><span aria-hidden="true">×</span></button>
+    <p class="etiqueta">NeuroComp · NUTES · UEPB</p>
+    <div class="titulo-noticia">
+      <slot name="icone" />
+      <h2 id={tituloId}>{titulo}</h2>
+    </div>
+  </div>
+
+  <div class="conteudo-modal">
+    <slot />
+  </div>
+</dialog>
+
+<script>
+  // Links marcados com data-fechar-e-seguir (ex.: perfil na equipe) fecham o pop-up antes de seguir o endereço.
+  document.querySelectorAll<HTMLAnchorElement>('.noticia-modal [data-fechar-e-seguir]').forEach((link) => {
+    link.addEventListener('click', () => link.closest('dialog')?.close());
+  });
+</script>
+
+<style>
+  .noticia-modal { width: min(860px, calc(100vw - 32px)); max-width: 860px; max-height: min(90vh, 960px); padding: 0; overflow: auto; border: 1px solid var(--borda); border-radius: 16px; background: var(--superficie); color: var(--texto); box-shadow: 0 20px 70px rgb(0 0 0 / 35%); }
+  .noticia-modal::backdrop { background: rgb(9 20 30 / 72%); }
+  .cabecalho-modal { position: sticky; z-index: 1; top: 0; padding: 28px 32px 20px; border-bottom: 1px solid var(--borda); background: var(--superficie); }
+  .fechar-modal { float: right; display: inline-grid; width: 42px; height: 42px; place-items: center; padding: 0; border: 1px solid var(--borda); border-radius: 50%; background: var(--superficie); color: var(--texto); font: inherit; font-size: 1.35rem; line-height: 1; cursor: pointer; transition: background 160ms ease, color 160ms ease, border-color 160ms ease, transform 160ms ease; }
+  .fechar-modal:hover { border-color: var(--verde); background: var(--verde); color: #fff; transform: scale(1.04); }
+  .fechar-modal:focus-visible { outline: 3px solid var(--foco); outline-offset: 3px; }
+  .fechar-modal span { display: block; }
+  .etiqueta { margin: 0 0 8px; }
+  .titulo-noticia { display: flex; gap: 12px; align-items: center; padding-right: 52px; }
+  .titulo-noticia h2 { margin: 0; color: var(--texto-titulo); font-size: clamp(1.45rem, 3.5vw, 2rem); line-height: 1.25; }
+  .titulo-noticia > :global(svg) { display: block; flex: 0 0 40px; width: 40px; height: 40px; color: var(--verde); fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2.5; }
+  .conteudo-modal { display: grid; gap: 16px; padding: 24px 32px 32px; }
+
+  /* Blocos do conteúdo: vêm de outros componentes, por isso os seletores são globais (limitados a este pop-up).
+     O :where() deixa a especificidade baixa, para que cada notícia possa sobrescrever esses estilos. */
+  :global(:where(.noticia-modal) .bloco-modal) { min-width: 0; margin: 0; padding: 20px; border: 1px solid var(--borda); border-radius: 12px; background: var(--superficie); }
+  :global(:where(.noticia-modal) .bloco-modal h3) { margin: 0 0 12px; color: var(--texto-titulo); font-size: 1.1rem; }
+  :global(:where(.noticia-modal) .bloco-modal p) { margin: 0 0 10px; font-size: .96rem; }
+  :global(:where(.noticia-modal) .bloco-modal p:last-child) { margin-bottom: 0; }
+  :global(:where(.noticia-modal) .bloco-modal .etiqueta) { margin: 0 0 8px; }
+  :global(:where(.noticia-modal) .subtitulo) { color: var(--verde); font-size: 1.05rem; font-weight: 700; }
+
+  @media (max-width: 600px) {
+    .noticia-modal { width: 100vw; max-width: none; max-height: 100dvh; height: 100dvh; border: 0; border-radius: 0; }
+    .cabecalho-modal { position: static; padding: 20px 18px 16px; }
+    .fechar-modal { position: fixed; z-index: 3; top: 12px; right: 12px; float: none; }
+    .conteudo-modal { padding: 18px; }
+    :global(:where(.noticia-modal) .bloco-modal) { padding: 16px; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .noticia-modal[open] { animation: modal-entrada 180ms ease-out; }
+    @keyframes modal-entrada { from { opacity: 0; transform: translateY(8px) scale(.99); } to { opacity: 1; transform: none; } }
+  }
+</style>

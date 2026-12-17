@@ -2,9 +2,13 @@
 // <-------------------DADOS RECEBIDOS------------------->
 // O import de tipo orienta o editor; ele não envia código ao navegador.
 import type { Membro } from '../data/membros';
+import { idiomaAtual } from '../i18n/idiomas';
+import { membroNoIdioma } from '../i18n/dados';
+import { textos } from '../i18n/textos';
 
 interface Props {
   // O cartão exibe o perfil; a classificação em grupos é responsabilidade da página.
+  // Recebe o registro original: os interesses são traduzidos aqui pelo glossário.
   membro: Omit<Membro, 'grupo'>;
   vinculo?: string;
   funcao?: string;
@@ -13,7 +17,11 @@ interface Props {
   nivelTitulo?: 'h3' | 'h4';
 }
 
-const { membro, vinculo, funcao, funcaoDestacada, nivelTitulo = 'h4' } = Astro.props;
+const { vinculo, funcao, funcaoDestacada, nivelTitulo = 'h4' } = Astro.props;
+const idioma = idiomaAtual(Astro.currentLocale);
+const t = textos[idioma];
+const membro = membroNoIdioma(Astro.props.membro, idioma);
+const novaAba = t.comum.novaAba;
 const Titulo = nivelTitulo;
 const TituloInteresses = nivelTitulo === 'h3' ? 'h4' : 'h5';
 const temContatos = membro.lattes || membro.github || membro.site || membro.email;
@@ -27,7 +35,7 @@ const tituloId = `membro-${membro.id}`;
     class="foto"
     src={membro.foto}
     style={{ objectPosition: membro.posicaoFoto }}
-    alt={`Foto de ${membro.nome}`}
+    alt={t.membro.foto(membro.nome)}
     width="400"
     height="400"
     loading="lazy"
@@ -40,7 +48,7 @@ const tituloId = `membro-${membro.id}`;
     {funcao && <p class:list={['funcao', { 'funcao-destacada': funcaoDestacada }]}>{funcao}</p>}
 
     <!-- INTERESSES DE PESQUISA -->
-    <TituloInteresses class="titulo-interesses">Interesses de pesquisa</TituloInteresses>
+    <TituloInteresses class="titulo-interesses">{t.membro.interesses}</TituloInteresses>
     <ul class="interesses">
       {membro.interesses.map((interesse) => <li>{interesse}</li>)}
     </ul>
@@ -55,8 +63,8 @@ const tituloId = `membro-${membro.id}`;
             href={membro.lattes}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Currículo Lattes (abre em nova aba)"
-            title="Currículo Lattes"
+            aria-label={`${t.membro.lattes} ${novaAba}`}
+            title={t.membro.lattes}
           >
             <img src="/imgs/logos/logo-lattes.png" alt="" aria-hidden="true" width="30" height="30" />
           </a>
@@ -67,7 +75,7 @@ const tituloId = `membro-${membro.id}`;
             href={membro.github}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="GitHub (abre em nova aba)"
+            aria-label={`GitHub ${novaAba}`}
             title="GitHub"
           >
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -81,8 +89,8 @@ const tituloId = `membro-${membro.id}`;
             href={membro.site}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Site pessoal (abre em nova aba)"
-            title="Site pessoal"
+            aria-label={`${t.membro.sitePessoal} ${novaAba}`}
+            title={t.membro.sitePessoal}
           >
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
               <circle cx="12" cy="12" r="9" />
@@ -94,7 +102,7 @@ const tituloId = `membro-${membro.id}`;
           <a
             class="contato contato-email"
             href={`mailto:${membro.email}`}
-            aria-label={`Enviar e-mail para ${membro.email}`}
+            aria-label={t.membro.enviarEmail(membro.email)}
             title={`E-mail: ${membro.email}`}
           >
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">

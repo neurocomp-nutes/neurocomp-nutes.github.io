@@ -1,7 +1,7 @@
 import { linhasPesquisa } from '../data/linhasPesquisa';
 
 // <-------------------IDIOMAS DO SITE------------------->
-// Mantenha esta lista igual à de astro.config.mjs (i18n.locales).
+// Fonte única: astro.config.mjs importa esta lista para configurar o i18n do Astro.
 export const idiomas = ['pt-BR', 'en'] as const;
 export type Idioma = (typeof idiomas)[number];
 export const idiomaPadrao: Idioma = 'pt-BR';
@@ -12,7 +12,6 @@ export const idiomaPadrao: Idioma = 'pt-BR';
 export const rotasTraduzidas = [
   '/',
   '/producao-cientifica/',
-  '/noticias/premiacao-tripla-ccnec/',
   ...linhasPesquisa.map((linha) => `/linha-pesquisa/${linha.slug}/`),
 ];
 

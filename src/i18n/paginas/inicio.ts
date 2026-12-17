@@ -14,11 +14,15 @@ interface Noticia {
   id?: 'publicacao-destaque';
   imagem: string;
   alt: string;
+  // Parte da imagem que fica visível no recorte do card (object-position). Padrão: centro.
+  posicaoImagem?: string;
   categoria: string;
   titulo: string;
   descricao: string;
   hashtags?: string;
   href?: string;
+  // Id do pop-up (dialog) que o link abre na página inicial.
+  modal?: string;
   emBreve?: boolean;
 }
 
@@ -74,30 +78,82 @@ const ptBR = {
     lista: [
       // O card da apresentação da Laís entra aqui quando a ficha e os arquivos forem enviados
       {
-        imagem: '/imgs/linhas_de_pesquisa/memoria/extensao_cidade_madura/01_montagem_headset.jpeg',
-        alt: 'Dois integrantes da equipe, de jaleco, ajustam um headset de EEG em uma participante sentada em poltrona.',
-        categoria: 'Extensão',
-        titulo: 'Lançamento do projeto de extensão Cidade Madura',
-        descricao: 'Em 24 de agosto de 2026, começou a coleta de dados do Cidade Madura, projeto de extensão que leva monitoramento cognitivo a pessoas idosas do condomínio. A iniciativa combina avaliação cognitiva, neurotecnologia acessível e promoção da saúde, aproximando universidade e comunidade.',
-        href: '/linha-pesquisa/memoria/#extensao',
-      },
-      {
         id: 'publicacao-destaque',
         imagem: '/imgs/noticias/pesquisa.svg',
         alt: 'Resumo gráfico da revisão de escopo publicada na Cognitive Computation',
         categoria: 'Publicação internacional',
         titulo: 'Revisão de escopo publicada na Cognitive Computation',
-        descricao: 'Nossa primeira publicação internacional mapeia dez anos de avanços da Neurociência Cognitiva Computacional. Publicada em 10 de novembro de 2026, em acesso aberto.',
+        descricao: 'Nossa primeira publicação internacional mapeia dez anos de avanços da Neurociência Cognitiva Computacional, em acesso aberto.',
         href: '/producao-cientifica/#cogcomp2026-revisao-escopo-ccn',
+      },
+      {
+        imagem: '/imgs/noticias/registro_neuroseizure_inpi/certificado_registro_inpi.jpeg',
+        alt: 'Arte do NeuroComp com o título “NeuroSeizure-EEG: Registro de Software concedido pelo INPI” e o certificado de registro de programa de computador emitido pelo INPI',
+        posicaoImagem: 'center 95%',
+        categoria: 'Inovação · INPI',
+        titulo: 'NeuroSeizure-EEG recebe registro no INPI',
+        descricao: 'O software do NeuroComp que usa EEG vestível e IA para prever crises epilépticas foi registrado como programa de computador.',
+        hashtags: '#NeuroComp #NUTES #UEPB',
+        href: '/#registro-neuroseizure-eeg',
+        modal: 'registro-neuroseizure-eeg',
       },
       {
         imagem: '/imgs/noticias/premiacao_ccnec2026/premiacao.jpeg',
         alt: 'Ilustração de neurônios conectados para a notícia sobre a premiação no CCNeC',
         categoria: 'Premiação · CCNeC',
         titulo: 'Premiação tripla no 17º CCNeC',
-        descricao: '1º e 2º lugares e menção honrosa entre 85 trabalhos.',
+        descricao: 'Nossos trabalhos conquistaram o 1º e o 2º lugares e uma menção honrosa entre os 85 trabalhos apresentados no congresso.',
         hashtags: '#NeuroComp #NUTES #UEPB',
-        href: '/noticias/premiacao-tripla-ccnec/',
+        href: '/#premiacao-tripla-ccnec',
+        modal: 'premiacao-tripla-ccnec',
+      },
+      {
+        imagem: '/imgs/people/sabrina.jpeg',
+        alt: 'Retrato da professora Sabrina de Figueirêdo Souto',
+        categoria: 'Palestra · CCNeC',
+        titulo: 'Sabrina Souto na palestra de abertura do 17º CCNeC',
+        descricao: 'Nossa coordenadora apresentou “NeuroIA: Decifrando o cérebro com Inteligência Artificial” em 15 de setembro de 2026, na UFPB.',
+        hashtags: '#ccnec2026 #NeuroComp',
+        href: '/#palestra-abertura-ccnec',
+        modal: 'palestra-abertura-ccnec',
+      },
+      {
+        imagem: '/imgs/linhas_de_pesquisa/memoria/extensao_cidade_madura/01_montagem_headset.jpeg',
+        alt: 'Dois integrantes da equipe, de jaleco, ajustam um headset de EEG em uma participante sentada em poltrona.',
+        categoria: 'Extensão',
+        titulo: 'Lançamento do projeto de extensão Cidade Madura',
+        descricao: 'Em 24 de agosto de 2026, começou a coleta de dados do projeto, que leva monitoramento cognitivo a pessoas idosas do condomínio.',
+        href: '/linha-pesquisa/memoria/#extensao',
+      },
+      {
+        imagem: '/imgs/linhas_de_pesquisa/dor/extensao/coleta_extensao_eeg.jpeg',
+        alt: 'Participante usando headset de EEG enquanto integrantes da equipe acompanham a coleta por um notebook.',
+        posicaoImagem: 'center 30%',
+        categoria: 'Extensão',
+        titulo: 'Extensão na Clínica da Dor da UEPB',
+        descricao: 'Com EEG e neuromodulação, o projeto acompanha pacientes com dor crônica atendidos na Clínica da Dor da UEPB e apoia o cuidado.',
+        href: '/linha-pesquisa/dor/#extensao',
+      },
+      {
+        imagem: '/imgs/noticias/pesquisa.svg',
+        alt: 'Ilustração abstrata de dados e sinais científicos',
+        categoria: 'Extensão · Iniciação científica',
+        titulo: 'Aprovações no PROBEX e no PIBIC 2026/2027',
+        descricao: 'Um projeto de extensão no PROBEX e dois de iniciação científica no PIBIC foram aprovados com membros do NeuroComp.',
+        hashtags: '#NeuroComp #NUTES #UEPB',
+        href: '/#aprovacoes-probex-pibic-2026',
+        modal: 'aprovacoes-probex-pibic-2026',
+      },
+      {
+        imagem: '/imgs/noticias/novos_integrantes_2026/boas_vindas_joao_paulo_leticia_cruz.png',
+        alt: 'Arte do NeuroComp com o título “Novos integrantes!”, as fotos de João Paulo e Letícia Cruz e a frase “Sejam bem-vindos!”',
+        posicaoImagem: 'center 55%',
+        categoria: 'Equipe',
+        titulo: 'Boas-vindas aos novos integrantes',
+        descricao: 'João Paulo e Letícia Cruz chegam ao NeuroComp com novas ideias e perspectivas para a pesquisa em neurociência e tecnologia.',
+        hashtags: '#NeuroComp #NUTES #UEPB',
+        href: '/#novos-integrantes-2026',
+        modal: 'novos-integrantes-2026',
       },
       {
         imagem: '/imgs/noticias/conexoes.svg',
@@ -136,7 +192,6 @@ const ptBR = {
       titulo: 'Um olhar interdisciplinar',
       frase: 'Compreender o cérebro e suas relações com a cognição, o comportamento e a saúde exige olhar para além das fronteiras de uma única área do conhecimento.',
       texto: 'É a partir dessa perspectiva que nasce o NeuroComp: um grupo de pesquisa que reúne pesquisadores com formações em Medicina, Ciência da Computação, Psicologia e Fisioterapia, construindo um espaço de colaboração entre diferentes saberes e perspectivas.',
-      imagemAlt: 'Ilustração de conexões entre diferentes áreas de conhecimento',
     },
     pesquisa: {
       etiqueta: 'Investigação',
@@ -158,7 +213,6 @@ const ptBR = {
         { texto: 'dor', forte: true },
         { texto: '.' },
       ] as Trecho[],
-      imagemAlt: 'Ilustração de sinais cerebrais analisados por métodos computacionais',
     },
     ciencia: {
       etiqueta: 'Impacto',
@@ -267,30 +321,82 @@ const en: ConteudoInicio = {
     ],
     lista: [
       {
-        imagem: '/imgs/linhas_de_pesquisa/memoria/extensao_cidade_madura/01_montagem_headset.jpeg',
-        alt: 'Two team members in lab coats fit an EEG headset on a participant seated in an armchair.',
-        categoria: 'Outreach',
-        titulo: 'Launch of the Cidade Madura outreach project',
-        descricao: 'On August 24, 2026, data collection began for Cidade Madura, an outreach project that brings cognitive monitoring to older adults living in the Cidade Madura residential community. The initiative combines cognitive assessment, accessible neurotechnology, and health promotion, bringing the university and the community closer together.',
-        href: '/linha-pesquisa/memoria/#extensao',
-      },
-      {
         id: 'publicacao-destaque',
         imagem: '/imgs/noticias/pesquisa.svg',
         alt: 'Graphical abstract of the scoping review published in Cognitive Computation',
         categoria: 'International publication',
         titulo: 'Scoping review published in Cognitive Computation',
-        descricao: 'Our first international publication maps ten years of advances in Computational Cognitive Neuroscience. Published open access on November 10, 2026.',
+        descricao: 'Our first international publication maps ten years of advances in Computational Cognitive Neuroscience, published open access.',
         href: '/producao-cientifica/#cogcomp2026-revisao-escopo-ccn',
+      },
+      {
+        imagem: '/imgs/noticias/registro_neuroseizure_inpi/certificado_registro_inpi.jpeg',
+        alt: 'NeuroComp artwork titled “NeuroSeizure-EEG: Software registration granted by INPI”, showing the computer program registration certificate issued by INPI',
+        posicaoImagem: 'center 95%',
+        categoria: 'Innovation · INPI',
+        titulo: 'NeuroSeizure-EEG is registered with INPI',
+        descricao: 'NeuroComp’s software that uses wearable EEG and AI to predict epileptic seizures has been registered as a computer program.',
+        hashtags: '#NeuroComp #NUTES #UEPB',
+        href: '/#registro-neuroseizure-eeg',
+        modal: 'registro-neuroseizure-eeg',
       },
       {
         imagem: '/imgs/noticias/premiacao_ccnec2026/premiacao.jpeg',
         alt: 'Illustration of connected neurons for the story about the CCNeC awards',
         categoria: 'Awards · CCNeC',
         titulo: 'Three awards at the 17th CCNeC',
-        descricao: '1st and 2nd place and an honorable mention among 85 submissions.',
+        descricao: 'Our work won 1st and 2nd place and an honorable mention among the 85 submissions presented at the conference.',
         hashtags: '#NeuroComp #NUTES #UEPB',
-        href: '/noticias/premiacao-tripla-ccnec/',
+        href: '/#premiacao-tripla-ccnec',
+        modal: 'premiacao-tripla-ccnec',
+      },
+      {
+        imagem: '/imgs/people/sabrina.jpeg',
+        alt: 'Portrait of Professor Sabrina de Figueirêdo Souto',
+        categoria: 'Lecture · CCNeC',
+        titulo: 'Sabrina Souto gives the 17th CCNeC opening lecture',
+        descricao: 'Our coordinator presented “NeuroIA: Decoding the brain with Artificial Intelligence” on September 15, 2026, at UFPB.',
+        hashtags: '#ccnec2026 #NeuroComp',
+        href: '/#palestra-abertura-ccnec',
+        modal: 'palestra-abertura-ccnec',
+      },
+      {
+        imagem: '/imgs/linhas_de_pesquisa/memoria/extensao_cidade_madura/01_montagem_headset.jpeg',
+        alt: 'Two team members in lab coats fit an EEG headset on a participant seated in an armchair.',
+        categoria: 'Outreach',
+        titulo: 'Launch of the Cidade Madura outreach project',
+        descricao: 'On August 24, 2026, data collection began for the project, which brings cognitive monitoring to older adults in the residential community.',
+        href: '/linha-pesquisa/memoria/#extensao',
+      },
+      {
+        imagem: '/imgs/linhas_de_pesquisa/dor/extensao/coleta_extensao_eeg.jpeg',
+        alt: 'A participant wears an EEG headset while team members follow the recording on a laptop.',
+        posicaoImagem: 'center 30%',
+        categoria: 'Outreach',
+        titulo: 'Outreach at the UEPB Pain Clinic',
+        descricao: 'Using EEG and neuromodulation, the project follows patients with chronic pain treated at the UEPB Pain Clinic and supports their care.',
+        href: '/linha-pesquisa/dor/#extensao',
+      },
+      {
+        imagem: '/imgs/noticias/pesquisa.svg',
+        alt: 'Abstract illustration of scientific data and signals',
+        categoria: 'Outreach · Undergraduate research',
+        titulo: 'Projects approved in PROBEX and PIBIC 2026/2027',
+        descricao: 'NeuroComp members had one outreach project approved in PROBEX and two undergraduate research projects approved in PIBIC.',
+        hashtags: '#NeuroComp #NUTES #UEPB',
+        href: '/#aprovacoes-probex-pibic-2026',
+        modal: 'aprovacoes-probex-pibic-2026',
+      },
+      {
+        imagem: '/imgs/noticias/novos_integrantes_2026/boas_vindas_joao_paulo_leticia_cruz.png',
+        alt: 'NeuroComp artwork titled “Novos integrantes!” (New members!), with photos of João Paulo and Letícia Cruz and the words “Sejam bem-vindos!” (Welcome!)',
+        posicaoImagem: 'center 55%',
+        categoria: 'Team',
+        titulo: 'Welcome to our new members',
+        descricao: 'João Paulo and Letícia Cruz join NeuroComp, bringing fresh ideas and perspectives to our research in neuroscience and technology.',
+        hashtags: '#NeuroComp #NUTES #UEPB',
+        href: '/#novos-integrantes-2026',
+        modal: 'novos-integrantes-2026',
       },
       {
         imagem: '/imgs/noticias/conexoes.svg',
@@ -329,7 +435,6 @@ const en: ConteudoInicio = {
       titulo: 'An interdisciplinary view',
       frase: 'Understanding the brain and how it relates to cognition, behavior, and health requires looking beyond the boundaries of any single field of knowledge.',
       texto: 'This is the outlook that gave rise to NeuroComp: a research group that brings together researchers trained in Medicine, Computer Science, Psychology, and Physiotherapy, creating a space for collaboration across different fields and perspectives.',
-      imagemAlt: 'Illustration of connections between different fields of knowledge',
     },
     pesquisa: {
       etiqueta: 'Inquiry',
@@ -351,7 +456,6 @@ const en: ConteudoInicio = {
         { texto: 'pain', forte: true },
         { texto: '.' },
       ],
-      imagemAlt: 'Illustration of brain signals analyzed with computational methods',
     },
     ciencia: {
       etiqueta: 'Impact',
