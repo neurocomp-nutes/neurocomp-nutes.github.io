@@ -1,17 +1,31 @@
 ---
 // <-------------------DADOS DO CARTÃO------------------->
 import type { LinhaPesquisa } from '../data/linhasPesquisa';
+import { idiomaAtual, localizar } from '../i18n/idiomas';
+import { linhaNoIdioma } from '../i18n/dados';
+import { textos } from '../i18n/textos';
 interface Props { linha: LinhaPesquisa }
-const { linha } = Astro.props;
+
+const idioma = idiomaAtual(Astro.currentLocale);
+const t = textos[idioma];
+const linha = linhaNoIdioma(Astro.props.linha, idioma);
+const destino = localizar(`/linha-pesquisa/${linha.slug}/`, idioma);
 ---
-<a class="cartao-linha" href={`/linha-pesquisa/${linha.slug}/`} target="_blank" rel="noopener noreferrer" aria-label={`Conheça a linha ${linha.nome}`}>
+<a
+  class="cartao-linha"
+  href={destino.href}
+  hreflang={destino.emPortugues ? 'pt-BR' : undefined}
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label={`${t.linhas.conhecaLinha(linha.nome)} ${t.comum.emPortugues} ${t.comum.novaAba}`.replace(/\s+/g, ' ')}
+>
   <div class="imagem-linha"><img src={linha.logo} alt="" width="1440" height="1100" loading="lazy" /></div>
   <div class="texto-linha">
-    <p class="etiqueta">Pesquisa e extensão</p>
+    <p class="etiqueta">{t.linhas.etiqueta}</p>
     <h3>{linha.nome}</h3>
     <p>{linha.resumo}</p>
     <ul>{linha.temas.map((tema) => <li>{tema}</li>)}</ul>
-    <span class="conhecer">Conheça a linha <span aria-hidden="true">↗</span></span>
+    <span class="conhecer">{t.linhas.conhecer}{destino.emPortugues && ` ${t.comum.emPortugues}`} <span aria-hidden="true">↗</span></span>
   </div>
 </a>
 <style>

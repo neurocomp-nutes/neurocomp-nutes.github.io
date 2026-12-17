@@ -1,18 +1,25 @@
 ---
 import type { ExIntegrante } from '../data/alumni';
+import { idiomaAtual, localizar } from '../i18n/idiomas';
+import { alumniNoIdioma } from '../i18n/dados';
+import { textos } from '../i18n/textos';
 
 interface Props {
+  // Sempre o registro original de src/data; a tradução é aplicada aqui.
   pessoa: ExIntegrante;
 }
 
-const { pessoa } = Astro.props;
+const idioma = idiomaAtual(Astro.currentLocale);
+const t = textos[idioma];
+const novaAba = t.comum.novaAba;
+const pessoa = alumniNoIdioma(Astro.props.pessoa, idioma);
 const iniciais = pessoa.nome
   .split(/\s+/)
   .filter((parte) => !['da', 'de', 'do', 'das', 'dos'].includes(parte.toLocaleLowerCase('pt-BR')))
   .slice(0, 2)
   .map((parte) => parte[0]?.toLocaleUpperCase('pt-BR'))
   .join('');
-const meses = ['jan.', 'fev.', 'mar.', 'abr.', 'maio', 'jun.', 'jul.', 'ago.', 'set.', 'out.', 'nov.', 'dez.'];
+const meses = t.alumni.meses;
 const periodo = (valor: string) => {
   const [ano, mes] = valor.split('-');
   const mesNumero = Number(mes);
@@ -26,39 +33,39 @@ const temContatos = pessoa.lattes || pessoa.github || pessoa.site || pessoa.emai
 
 <article class="cartao-alumni" aria-labelledby={`alumni-${pessoa.id}`}>
   {pessoa.foto ? (
-    <img class="foto" src={pessoa.foto} style={{ objectPosition: pessoa.posicaoFoto }} alt={`Foto de ${pessoa.nome}`} loading="lazy" decoding="async" />
+    <img class="foto" src={pessoa.foto} style={{ objectPosition: pessoa.posicaoFoto }} alt={t.membro.foto(pessoa.nome)} loading="lazy" decoding="async" />
   ) : (
     <div class="iniciais" aria-hidden="true">{iniciais}</div>
   )}
   <div class="informacoes">
     <h3 class="nome-membro" id={`alumni-${pessoa.id}`}>{pessoa.nome}</h3>
-    {pessoa.periodo && <p class="periodo">{periodo(pessoa.periodo.inicio)} a {periodo(pessoa.periodo.fim)}</p>}
+    {pessoa.periodo && <p class="periodo">{t.alumni.periodo(periodo(pessoa.periodo.inicio), periodo(pessoa.periodo.fim))}</p>}
     <p class="vinculo">{pessoa.formacaoNaEpoca}</p>
-    <h4 class="titulo-contribuicoes">Contribuições no NeuroComp</h4>
+    <h4 class="titulo-contribuicoes">{t.alumni.contribuicoes}</h4>
     <ul class="contribuicoes">
       {pessoa.contribuicoes.map((contribuicao) => (
         <li>
           {contribuicao.descricao}
-          {contribuicao.link && <> <a href={contribuicao.link.href}>{contribuicao.link.texto}</a></>}
+          {contribuicao.link && <> <a href={localizar(contribuicao.link.href, idioma).href}>{contribuicao.link.texto}</a></>}
         </li>
       ))}
     </ul>
     {temContatos && (
       <div class="contatos">
         {pessoa.lattes && (
-          <a class="contato contato-lattes" href={pessoa.lattes} target="_blank" rel="noopener noreferrer" aria-label="Currículo Lattes (abre em nova aba)" title="Currículo Lattes">
+          <a class="contato contato-lattes" href={pessoa.lattes} target="_blank" rel="noopener noreferrer" aria-label={`${t.membro.lattes} ${novaAba}`} title={t.membro.lattes}>
             <img src="/imgs/logos/logo-lattes.png" alt="" aria-hidden="true" width="30" height="30" />
           </a>
         )}
         {pessoa.github && (
-          <a class="contato contato-github" href={pessoa.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub (abre em nova aba)" title="GitHub">
+          <a class="contato contato-github" href={pessoa.github} target="_blank" rel="noopener noreferrer" aria-label={`GitHub ${novaAba}`} title="GitHub">
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
               <path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3Z" />
             </svg>
           </a>
         )}
         {pessoa.site && (
-          <a class="contato contato-site" href={pessoa.site} target="_blank" rel="noopener noreferrer" aria-label="Site pessoal (abre em nova aba)" title="Site pessoal">
+          <a class="contato contato-site" href={pessoa.site} target="_blank" rel="noopener noreferrer" aria-label={`${t.membro.sitePessoal} ${novaAba}`} title={t.membro.sitePessoal}>
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
               <circle cx="12" cy="12" r="9" />
               <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
@@ -66,7 +73,7 @@ const temContatos = pessoa.lattes || pessoa.github || pessoa.site || pessoa.emai
           </a>
         )}
         {pessoa.email && (
-          <a class="contato contato-email" href={`mailto:${pessoa.email}`} aria-label={`Enviar e-mail para ${pessoa.email}`} title={`E-mail: ${pessoa.email}`}>
+          <a class="contato contato-email" href={`mailto:${pessoa.email}`} aria-label={t.membro.enviarEmail(pessoa.email)} title={`E-mail: ${pessoa.email}`}>
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
               <rect x="2" y="4" width="20" height="16" rx="2" />
               <path d="m3 6 9 7 9-7" />

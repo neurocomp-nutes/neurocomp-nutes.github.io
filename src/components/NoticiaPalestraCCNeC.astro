@@ -1,0 +1,98 @@
+---
+// <-------------------NOTÍCIA: SABRINA NA PALESTRA DE ABERTURA DO 17º CCNeC (POP-UP)------------------->
+// Usa a estrutura comum de ModalNoticia.astro e o bloco BlocoInstagram.astro.
+// Os textos ficam em src/i18n/paginas/palestra.ts.
+// Qualquer link com data-modal-open="palestra-abertura-ccnec" (ou o endereço #palestra-abertura-ccnec) abre o pop-up.
+import ModalNoticia from './ModalNoticia.astro';
+import BlocoInstagram from './BlocoInstagram.astro';
+import { membros } from '../data/membros';
+import { idiomaAtual } from '../i18n/idiomas';
+import { conteudoPalestra } from '../i18n/paginas/palestra';
+
+const idNoticiaPalestra = 'palestra-abertura-ccnec';
+
+const idioma = idiomaAtual(Astro.currentLocale);
+const c = conteudoPalestra[idioma];
+
+const instagramUrl = 'https://www.instagram.com/p/DZ8dOyxKEWg/';
+const palestrante = membros.find((membro) => membro.id === 'sabrina-de-figueiredo-souto');
+// O cartão da equipe está na página inicial, onde este pop-up é usado.
+const perfilHref = palestrante && `#membro-${palestrante.id}`;
+---
+
+<ModalNoticia id={idNoticiaPalestra} titulo={c.titulo} fechar={c.fechar}>
+  <svg slot="icone" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+    <rect x="17" y="5" width="14" height="24" rx="7" />
+    <path d="M11 22a13 13 0 0 0 26 0M24 35v7m-8 0h16" />
+  </svg>
+
+  <section class="bloco-modal capa-noticia">
+    <div>
+      <p class="subtitulo">{c.subtitulo}</p>
+      <p>{c.resumo}</p>
+    </div>
+    {palestrante && (
+      <img
+        src={palestrante.foto}
+        style={{ objectPosition: palestrante.posicaoFoto }}
+        alt={c.imagemAlt}
+        width="400"
+        height="400"
+        loading="lazy"
+      />
+    )}
+  </section>
+
+  <section class="bloco-modal" aria-labelledby="titulo-palestra">
+    <p class="etiqueta">{c.palestra.etiqueta}</p>
+    <h3 id="titulo-palestra" class="titulo-palestra">“{c.palestra.titulo}”</h3>
+    <dl class="detalhes-palestra">
+      {c.palestra.detalhes.map((detalhe) => (
+        <div>
+          <dt>{detalhe.rotulo}</dt>
+          <dd>{detalhe.valor}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <section class="bloco-modal" aria-labelledby="titulo-palestrante">
+    <p class="etiqueta">{c.palestrante.etiqueta}</p>
+    <h3 id="titulo-palestrante">{c.palestrante.titulo}</h3>
+    {c.palestrante.paragrafos.map((paragrafo) => <p>{paragrafo}</p>)}
+    {perfilHref && <a class="link-perfil" href={perfilHref} data-fechar-e-seguir>{c.palestrante.verPerfil} <span aria-hidden="true">→</span></a>}
+  </section>
+
+  <BlocoInstagram id={idNoticiaPalestra} url={instagramUrl} textos={c.instagram} hashtags={c.hashtags.split(' ')} sigla="CC">
+    {palestrante && (
+      <img class="arte-foto" src={palestrante.foto} style={{ objectPosition: palestrante.posicaoFoto }} alt="" width="400" height="400" loading="lazy" />
+    )}
+    <span class="arte-etiqueta">{c.instagram.arteEtiqueta}</span>
+    <span class="arte-titulo">{c.palestra.titulo}</span>
+    <span class="arte-nome">{c.palestrante.titulo}</span>
+    <span class="arte-data">{c.instagram.arteData}</span>
+  </BlocoInstagram>
+</ModalNoticia>
+
+<style>
+  .capa-noticia { display: grid; grid-template-columns: 1.6fr 1fr; gap: 24px; align-items: center; }
+  .capa-noticia img { display: block; width: 100%; max-width: 220px; aspect-ratio: 1; justify-self: center; border-radius: 50%; object-fit: cover; border: 4px solid var(--superficie-suave); }
+  .titulo-palestra { font-size: 1.3rem; line-height: 1.35; }
+  .detalhes-palestra { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 0; }
+  .detalhes-palestra div { padding: 14px 16px; border: 1px solid var(--borda); border-radius: 12px; background: var(--superficie-suave); }
+  .detalhes-palestra dt { margin-bottom: 4px; color: var(--verde); font-size: .78rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+  .detalhes-palestra dd { margin: 0; color: var(--texto-titulo); font-weight: 600; }
+  .link-perfil { display: inline-block; margin-top: 4px; color: var(--verde); font-size: .92rem; }
+
+  /* Arte da prévia do Instagram */
+  .arte-foto { width: 38%; aspect-ratio: 1; margin-bottom: 6px; border: 3px solid #fff; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 4px rgb(255 255 255 / 20%); }
+  .arte-etiqueta { padding: 3px 10px; border-radius: 999px; background: rgb(255 255 255 / 16%); font-size: .66rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+  .arte-titulo { font-size: .98rem; font-weight: 800; line-height: 1.25; }
+  .arte-nome { font-size: .78rem; opacity: .9; }
+  .arte-data { margin-top: 4px; color: #f3c66b; font-size: .74rem; font-weight: 700; }
+
+  @media (max-width: 700px) {
+    .capa-noticia, .detalhes-palestra { grid-template-columns: 1fr; }
+    .capa-noticia img { max-width: 180px; }
+  }
+</style>

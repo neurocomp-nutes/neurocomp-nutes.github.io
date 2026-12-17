@@ -235,7 +235,11 @@ export const linhasPesquisa: LinhaPesquisa[] = [
         vinculo: 'Extensionista voluntária · Ciência da Computação',
         funcao: 'Pesquisa em biomarcadores de Alzheimer, densidade de canais e métodos de tratamento de dados.',
       },
-      // Letícia será incluída quando seu perfil, foto e links estiverem cadastrados.
+      {
+        id: 'leticia-cruz',
+        vinculo: 'Extensionista voluntária · Ciência da Computação',
+        funcao: 'Pesquisa em biomarcadores de Alzheimer, densidade de canais e métodos de tratamento de dados.',
+      },
     ],
     instrumentos: [
       { nome: 'Anamnese', categoria: 'Avaliação', descricao: 'Entrevista para conhecer a história clínica, as queixas e aspectos do cotidiano do participante.', imagem: 'anamnese.svg', versao: 'Adaptada' },

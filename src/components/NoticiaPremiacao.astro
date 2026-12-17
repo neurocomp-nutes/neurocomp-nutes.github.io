@@ -1,0 +1,119 @@
+---
+// <-------------------NOTÍCIA: PREMIAÇÃO TRIPLA NO 17º CCNeC (POP-UP)------------------->
+// Usa a estrutura comum de ModalNoticia.astro e o bloco BlocoInstagram.astro.
+// Usada na página inicial e na produção científica; os textos ficam em src/i18n/paginas/premiacao.ts.
+// Qualquer link com data-modal-open="premiacao-tripla-ccnec" (ou o endereço #premiacao-tripla-ccnec) abre o pop-up.
+import ModalNoticia from './ModalNoticia.astro';
+import BlocoInstagram from './BlocoInstagram.astro';
+import { producoes } from '../data/producaoCientifica';
+import { idiomaAtual, localizar } from '../i18n/idiomas';
+import { conteudoPremiacao } from '../i18n/paginas/premiacao';
+
+const idNoticiaPremiacao = 'premiacao-tripla-ccnec';
+
+const idioma = idiomaAtual(Astro.currentLocale);
+const c = conteudoPremiacao[idioma];
+
+// Cole aqui o link da postagem; enquanto estiver vazio, o bloco leva ao perfil do NeuroComp.
+const instagramUrl = '';
+const perfilInstagram = 'https://www.instagram.com/neuro_comp/';
+const textosInstagram = { ...c.instagram, acessar: instagramUrl ? c.instagram.acessar : c.instagram.acessarPerfil };
+const normalizar = (valor: string) => valor.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLocaleLowerCase('pt-BR');
+const localizarTrabalhoPremiado = (trechoTitulo: string, primeiroAutor: string, premio: string) =>
+  producoes.find((producao) =>
+    producao.premio === premio
+    && producao.autores[0]?.nome === primeiroAutor
+    && normalizar(producao.titulo).includes(normalizar(trechoTitulo)),
+  );
+const trabalhosPremiados = [
+  localizarTrabalhoPremiado('Individualização da janela pré-ictal', 'Danilo Pedro da Silva Valério', '1º lugar'),
+  localizarTrabalhoPremiado('Aprendizado de máquina explicável', 'Tiago Souto Rocha', '2º lugar'),
+  localizarTrabalhoPremiado('Sono, sintomas depressivos', 'Aline Macedo Brito', 'Menção honrosa'),
+];
+// Junta os textos de cada prêmio ao trabalho correspondente.
+// Na produção científica, o link abre o modal do trabalho; nas outras páginas, leva até ele.
+const premiacoes = c.premiacoes.map((premiacao, indice) => {
+  const trabalho = trabalhosPremiados[indice];
+  return {
+    ...premiacao,
+    id: trabalho?.id,
+    href: trabalho && localizar(`/producao-cientifica/#${trabalho.id}`, idioma).href,
+  };
+});
+---
+
+<ModalNoticia id={idNoticiaPremiacao} titulo={c.titulo} fechar={c.fechar}>
+  <svg slot="icone" class="icone-trofeu" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+    <path d="M13 7h22v12a11 11 0 0 1-22 0V7Z" />
+    <path d="M13 12H6v5a9 9 0 0 0 9 9m20-14h7v5a9 9 0 0 1-9 9M24 30v7m-8 4h16m-14-4h12" />
+  </svg>
+
+  <section class="bloco-modal capa-noticia">
+    <div>
+      <p class="subtitulo">{c.subtitulo}</p>
+      <p>{c.resumo}</p>
+    </div>
+    <img
+      src="/imgs/noticias/premiacao_ccnec2026/trofeis.png"
+      alt={c.imagemAlt}
+      width="720"
+      height="480"
+      loading="lazy"
+    />
+  </section>
+
+  <section class="bloco-modal" aria-labelledby="titulo-premiacoes">
+    <p class="etiqueta">{c.resultados.etiqueta}</p>
+    <h3 id="titulo-premiacoes">{c.resultados.titulo}</h3>
+    <div class="lista-premiacoes">
+      {premiacoes.map((premiacao) => (
+        <article class="premiacao">
+          <span class="classificacao">{premiacao.classificacao}</span>
+          <h4>{premiacao.titulo}</h4>
+          <p>{premiacao.autoria}</p>
+          {premiacao.href && <a class="link-trabalho" href={premiacao.href} data-modal-open={premiacao.id}>{c.verTrabalho}</a>}
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="bloco-modal" aria-labelledby="titulo-fechamento-premiacao">
+    <p class="etiqueta">{c.fechamento.etiqueta}</p>
+    <h3 id="titulo-fechamento-premiacao">{c.fechamento.titulo}</h3>
+    {c.fechamento.paragrafos.map((paragrafo) => <p>{paragrafo}</p>)}
+  </section>
+
+  <BlocoInstagram id={idNoticiaPremiacao} url={instagramUrl || perfilInstagram} textos={textosInstagram} hashtags={c.hashtags.split(' ')} sigla="NC">
+    <svg class="arte-trofeu" viewBox="0 0 48 48" focusable="false">
+      <path d="M13 7h22v12a11 11 0 0 1-22 0V7Z" />
+      <path d="M13 12H6v5a9 9 0 0 0 9 9m20-14h7v5a9 9 0 0 1-9 9M24 30v7m-8 4h16m-14-4h12" />
+    </svg>
+    <span class="arte-etiqueta">{c.instagram.arteEtiqueta}</span>
+    <span class="arte-titulo">{c.instagram.arteTitulo}</span>
+    <span class="arte-resultado">{c.instagram.arteResultado}</span>
+  </BlocoInstagram>
+</ModalNoticia>
+
+<style>
+  /* O troféu do título fica dourado, no lugar do ícone verde padrão do ModalNoticia. */
+  :global(.noticia-modal) .icone-trofeu { color: #b77a20; fill: #f3c66b; }
+  .capa-noticia { display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px; align-items: center; }
+  .capa-noticia img { display: block; width: 100%; max-height: 220px; padding: 12px; border-radius: 12px; background: #edf4fa; object-fit: contain; }
+  .lista-premiacoes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .premiacao { display: flex; min-width: 0; flex-direction: column; align-items: flex-start; padding: 16px; border: 1px solid var(--borda); border-radius: 12px; background: var(--superficie-suave); }
+  .classificacao { display: inline-block; margin-bottom: 10px; padding: 4px 10px; border-radius: 999px; background: #f3c66b; color: #382508; font-size: .78rem; font-weight: 800; }
+  .premiacao h4 { margin: 0 0 8px; color: var(--texto-titulo); font-size: 1rem; line-height: 1.4; }
+  .premiacao p { font-size: .9rem; }
+  .link-trabalho { margin-top: auto; padding-top: 10px; color: var(--verde); font-size: .88rem; }
+
+  /* Arte da prévia do Instagram */
+  .arte-trofeu { width: 64px; height: 64px; margin-bottom: 6px; fill: #f3c66b; stroke: #fff; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2.5; filter: drop-shadow(0 4px 10px rgb(0 0 0 / 25%)); }
+  .arte-etiqueta { padding: 3px 10px; border-radius: 999px; background: rgb(255 255 255 / 16%); font-size: .66rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+  .arte-titulo { font-size: 1.3rem; font-weight: 800; line-height: 1.2; }
+  .arte-resultado { color: #f3c66b; font-size: .78rem; font-weight: 700; }
+
+  @media (max-width: 700px) {
+    .lista-premiacoes, .capa-noticia { grid-template-columns: 1fr; }
+    .capa-noticia img { max-width: 280px; justify-self: center; }
+  }
+</style>

@@ -1,38 +1,52 @@
 ---
 import type { Producao } from '../data/producaoCientifica';
-import { gerarCitacaoABNT, producoes, rotuloFormato, rotuloSituacao, rotuloTipo } from '../data/producaoCientifica';
+import { gerarCitacaoABNT, producoes } from '../data/producaoCientifica';
 import { encontrarPessoa } from '../data/pessoas';
+import { idiomaAtual, localizar } from '../i18n/idiomas';
+import { gerarCitacaoAPA, producaoNoIdioma } from '../i18n/dados';
+import { textos } from '../i18n/textos';
 
 interface Props {
+  // Sempre o registro original de src/data; a tradução é aplicada aqui.
   producao: Producao;
 }
 
-const { producao } = Astro.props;
-const citation = gerarCitacaoABNT(producao);
-const autores = producao.autores.map((autor) => ({
-  ...autor,
-  pessoa: autor.pessoaId ? encontrarPessoa(autor.pessoaId) : undefined,
-  apresentou: Boolean(
-    (autor.pessoaId && producao.apresentacao?.apresentadoPor?.includes(autor.pessoaId))
-    || producao.apresentacao?.apresentadoPorNome?.includes(autor.nome),
-  ),
-}));
+const idioma = idiomaAtual(Astro.currentLocale);
+const t = textos[idioma];
+const d = t.detalhe;
+const novaAba = t.comum.novaAba;
+// A citação parte do registro original: em inglês sai em APA, com o título original e a tradução.
+const citation = idioma === 'en' ? gerarCitacaoAPA(Astro.props.producao) : gerarCitacaoABNT(Astro.props.producao);
+const producao = producaoNoIdioma(Astro.props.producao, idioma);
+const autores = producao.autores.map((autor) => {
+  const pessoa = autor.pessoaId ? encontrarPessoa(autor.pessoaId) : undefined;
+  return {
+    ...autor,
+    href: pessoa && localizar(pessoa.ancora, idioma).href,
+    apresentou: Boolean(
+      (autor.pessoaId && producao.apresentacao?.apresentadoPor?.includes(autor.pessoaId))
+      || producao.apresentacao?.apresentadoPorNome?.includes(autor.nome),
+    ),
+  };
+});
 const dataApresentacao = producao.data
-  ? new Date(`${producao.data}T12:00:00`).toLocaleDateString('pt-BR', { dateStyle: 'long' })
+  ? new Date(`${producao.data}T12:00:00`).toLocaleDateString(d.localData, { dateStyle: 'long' })
   : undefined;
 const temApresentacao = Boolean(producao.apresentacao);
 const relacionados = (producao.relacionados ?? [])
   .map((id) => producoes.find((item) => item.id === id))
-  .filter((item) => item !== undefined);
+  .filter((item) => item !== undefined)
+  .map((item) => producaoNoIdioma(item, idioma));
+const noticia = producao.noticiaHref ? localizar(producao.noticiaHref, idioma) : undefined;
 ---
 
 <dialog class="detalhe-producao" id={producao.id} aria-labelledby={`titulo-${producao.id}`} data-dialog-producao>
   <div class="cabecalho-modal">
-    <button class="fechar-modal" type="button" data-fechar-modal autofocus aria-label="Fechar detalhes"><span aria-hidden="true">×</span></button>
+    <button class="fechar-modal" type="button" data-fechar-modal autofocus aria-label={d.fechar}><span aria-hidden="true">×</span></button>
     <div class="selos">
-      <span class="selo tipo">{rotuloTipo(producao.tipo)}</span>
-      <span class="selo">{rotuloSituacao(producao.situacao)}</span>
-      {temApresentacao && <span class="selo">{rotuloFormato(producao.apresentacao!.formato)}</span>}
+      <span class="selo tipo">{t.producao.tipo[producao.tipo]}</span>
+      <span class="selo">{t.producao.situacao[producao.situacao]}</span>
+      {temApresentacao && <span class="selo">{t.producao.formato[producao.apresentacao!.formato]}</span>}
       {producao.premio && (
         <span class="selo premio">
           <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
@@ -42,8 +56,8 @@ const relacionados = (producao.relacionados ?? [])
           {producao.premio}
         </span>
       )}
-      {producao.acessoAberto && <span class="selo">Acesso aberto</span>}
-      {producao.resumoAcessivel.resultadosPreliminares && <span class="selo preliminar">Resultados preliminares</span>}
+      {producao.acessoAberto && <span class="selo">{t.producao.acessoAberto}</span>}
+      {producao.resumoAcessivel.resultadosPreliminares && <span class="selo preliminar">{d.resultadosPreliminares}</span>}
     </div>
     <h2 id={`titulo-${producao.id}`}>{producao.titulo}</h2>
     {producao.tituloTraduzido && <p class="titulo-traduzido">{producao.tituloTraduzido}</p>}
@@ -51,58 +65,58 @@ const relacionados = (producao.relacionados ?? [])
 
   <div class="conteudo-modal">
     <section class="bloco-modal autores-modal">
-      <h3>Autoria</h3>
+      <h3>{d.autoria}</h3>
       <ul>
         {autores.map((autor) => (
           <li>
-            {autor.pessoa
-              ? <a href={autor.pessoa.ancora}>{autor.nome}</a>
+            {autor.href
+              ? <a href={autor.href}>{autor.nome}</a>
               : autor.nome}
-            {autor.apresentou && <span class="apresentou"> (apresentou)</span>}
+            {autor.apresentou && <span class="apresentou">{d.apresentou}</span>}
           </li>
         ))}
       </ul>
     </section>
 
     <section class="bloco-modal">
-      <h3>Publicação e evento</h3>
+      <h3>{d.publicacaoEvento}</h3>
       <dl class="metadados">
-        <div><dt>Veículo</dt><dd>{producao.veiculo.nome}</dd></div>
-        {producao.veiculo.edicao && <div><dt>Edição</dt><dd>{producao.veiculo.edicao}</dd></div>}
-        {producao.veiculo.local && <div><dt>Local</dt><dd>{producao.veiculo.local}</dd></div>}
-        {producao.veiculo.instituicao && <div><dt>Instituição</dt><dd>{producao.veiculo.instituicao}</dd></div>}
-        {producao.veiculo.editora && <div><dt>Editora</dt><dd>{producao.veiculo.editora}</dd></div>}
-        {producao.veiculo.volume && <div><dt>Volume</dt><dd>{producao.veiculo.volume}</dd></div>}
-        {producao.veiculo.numeroArtigo && <div><dt>Número do artigo</dt><dd>{producao.veiculo.numeroArtigo}</dd></div>}
-        {dataApresentacao && <div><dt>Data</dt><dd>{dataApresentacao}</dd></div>}
-        {producao.modalidade && <div><dt>Modalidade</dt><dd>{producao.modalidade}</dd></div>}
-        {producao.areaTematica && <div><dt>Área temática</dt><dd>{producao.areaTematica}</dd></div>}
+        <div><dt>{d.veiculo}</dt><dd>{producao.veiculo.nome}</dd></div>
+        {producao.veiculo.edicao && <div><dt>{d.edicao}</dt><dd>{producao.veiculo.edicao}</dd></div>}
+        {producao.veiculo.local && <div><dt>{d.local}</dt><dd>{producao.veiculo.local}</dd></div>}
+        {producao.veiculo.instituicao && <div><dt>{d.instituicao}</dt><dd>{producao.veiculo.instituicao}</dd></div>}
+        {producao.veiculo.editora && <div><dt>{d.editora}</dt><dd>{producao.veiculo.editora}</dd></div>}
+        {producao.veiculo.volume && <div><dt>{d.volume}</dt><dd>{producao.veiculo.volume}</dd></div>}
+        {producao.veiculo.numeroArtigo && <div><dt>{d.numeroArtigo}</dt><dd>{producao.veiculo.numeroArtigo}</dd></div>}
+        {dataApresentacao && <div><dt>{d.data}</dt><dd>{dataApresentacao}</dd></div>}
+        {producao.modalidade && <div><dt>{d.modalidade}</dt><dd>{producao.modalidade}</dd></div>}
+        {producao.areaTematica && <div><dt>{d.areaTematica}</dt><dd>{producao.areaTematica}</dd></div>}
       </dl>
     </section>
 
     <section class="bloco-modal explicacao">
-      <h3>O que motivou o trabalho</h3>
+      <h3>{t.producao.motivacao}</h3>
       <p>{producao.resumoAcessivel.motivacao}</p>
     </section>
     <section class="bloco-modal explicacao">
-      <h3>O que encontramos</h3>
+      <h3>{t.producao.resultados}</h3>
       <p>{producao.resumoAcessivel.resultados}</p>
     </section>
     <section class="bloco-modal explicacao">
-      <h3>Para que serve</h3>
+      <h3>{t.producao.utilidade}</h3>
       <p>{producao.resumoAcessivel.utilidade}</p>
     </section>
 
     {producao.apresentacao?.formato === 'banner' && producao.imagem?.tipo === 'banner' && (
       <section class="bloco-modal material">
-        <h3>Banner apresentado</h3>
+        <h3>{d.bannerApresentado}</h3>
         <a href={producao.imagem.src} target="_blank" rel="noopener noreferrer">
           <img src={producao.imagem.src} alt={producao.imagem.alt} loading="lazy" />
-          <span class="somente-leitor">Abrir imagem em tamanho original (abre em nova aba)</span>
+          <span class="somente-leitor">{d.abrirImagem} {novaAba}</span>
         </a>
         {producao.apresentacao.pdf && (
           <a href={producao.apresentacao.pdf} target="_blank" rel="noopener noreferrer">
-            Baixar banner (PDF) ↗<span class="somente-leitor"> (abre em nova aba)</span>
+            {d.baixarBanner} ↗<span class="somente-leitor"> {novaAba}</span>
           </a>
         )}
       </section>
@@ -110,44 +124,44 @@ const relacionados = (producao.relacionados ?? [])
 
     {producao.apresentacao?.formato === 'banner' && !producao.imagem && producao.apresentacao.pdf && (
       <section class="bloco-modal material">
-        <h3>Banner apresentado</h3>
+        <h3>{d.bannerApresentado}</h3>
         <object
           type="application/pdf"
-          aria-label={`Banner de ${producao.titulo}`}
+          aria-label={d.bannerDe(producao.titulo)}
           data-pdf-src={producao.apresentacao.pdf}
         >
-          <p>O visualizador de PDF não está disponível. <a href={producao.apresentacao.pdf} target="_blank" rel="noopener noreferrer">Baixar banner (PDF) ↗<span class="somente-leitor"> (abre em nova aba)</span></a></p>
+          <p>{d.pdfIndisponivel} <a href={producao.apresentacao.pdf} target="_blank" rel="noopener noreferrer">{d.baixarBanner} ↗<span class="somente-leitor"> {novaAba}</span></a></p>
         </object>
         <a href={producao.apresentacao.pdf} target="_blank" rel="noopener noreferrer">
-          Baixar banner (PDF) ↗<span class="somente-leitor"> (abre em nova aba)</span>
+          {d.baixarBanner} ↗<span class="somente-leitor"> {novaAba}</span>
         </a>
       </section>
     )}
 
     {producao.apresentacao?.formato === 'slides' && producao.apresentacao.pdf && (
       <section class="bloco-modal material">
-        <h3>Apresentação em slides</h3>
+        <h3>{d.apresentacaoSlides}</h3>
         <object
           type="application/pdf"
-          aria-label={`Slides de ${producao.titulo}`}
+          aria-label={d.slidesDe(producao.titulo)}
           data-pdf-src={producao.apresentacao.pdf}
         >
-          <p>O visualizador de PDF não está disponível. <a href={producao.apresentacao.pdf} target="_blank" rel="noopener noreferrer">Baixar slides (PDF) ↗<span class="somente-leitor"> (abre em nova aba)</span></a></p>
+          <p>{d.pdfIndisponivel} <a href={producao.apresentacao.pdf} target="_blank" rel="noopener noreferrer">{d.baixarSlides} ↗<span class="somente-leitor"> {novaAba}</span></a></p>
         </object>
         <a href={producao.apresentacao.pdf} target="_blank" rel="noopener noreferrer">
-          Baixar slides (PDF) ↗<span class="somente-leitor"> (abre em nova aba)</span>
+          {d.baixarSlides} ↗<span class="somente-leitor"> {novaAba}</span>
         </a>
       </section>
     )}
 
     {producao.imagem?.tipo === 'resumo-grafico' && (
       <figure class="bloco-modal material resumo-grafico">
-        <h3>Resumo gráfico</h3>
+        <h3>{d.resumoGrafico}</h3>
         <img src={producao.imagem.src} alt={producao.imagem.alt} loading="lazy" />
         <figcaption>
-          Resumo gráfico. Fonte: {producao.imagem.credito}.
+          {d.resumoGraficoFonte(producao.imagem.credito ?? '')}
           {producao.imagem.licenca && (
-            <> Licença <a href={producao.imagem.licenca.url} target="_blank" rel="noopener noreferrer">{producao.imagem.licenca.nome} ↗<span class="somente-leitor"> (abre em nova aba)</span></a>.</>
+            <> {d.licenca} <a href={producao.imagem.licenca.url} target="_blank" rel="noopener noreferrer">{producao.imagem.licenca.nome} ↗<span class="somente-leitor"> {novaAba}</span></a>.</>
           )}
         </figcaption>
       </figure>
@@ -162,54 +176,54 @@ const relacionados = (producao.relacionados ?? [])
 
     {producao.palavrasChave.length > 0 && (
       <section class="bloco-modal">
-        <h3>Palavras-chave</h3>
+        <h3>{d.palavrasChave}</h3>
         <ul class="palavras-chave">{producao.palavrasChave.map((palavra) => <li>{palavra}</li>)}</ul>
       </section>
     )}
 
     {producao.resumoOriginal && (
       <details class="bloco-modal resumo-original">
-        <summary>Resumo publicado</summary>
+        <summary>{d.resumoPublicado}</summary>
         <p>{producao.resumoOriginal}</p>
       </details>
     )}
 
     {(producao.links?.pagina || producao.links?.pdf || producao.identificadores?.doi || producao.situacao === 'aprovado-evento') && (
       <section class="bloco-modal links-oficiais">
-        <h3>Links oficiais</h3>
+        <h3>{d.linksOficiais}</h3>
         <div>
           {producao.links?.pagina && (
-            <a href={producao.links.pagina} target="_blank" rel="noopener noreferrer">Página do trabalho ↗<span class="somente-leitor"> (abre em nova aba)</span></a>
+            <a href={producao.links.pagina} target="_blank" rel="noopener noreferrer">{d.paginaTrabalho} ↗<span class="somente-leitor"> {novaAba}</span></a>
           )}
           {producao.links?.pdf && (
-            <a href={producao.links.pdf} target="_blank" rel="noopener noreferrer">{producao.tipo === 'resumo' ? 'Resumo (PDF)' : 'PDF'} ↗<span class="somente-leitor"> (abre em nova aba)</span></a>
+            <a href={producao.links.pdf} target="_blank" rel="noopener noreferrer">{producao.tipo === 'resumo' ? d.resumoPdf : 'PDF'} ↗<span class="somente-leitor"> {novaAba}</span></a>
           )}
           {producao.identificadores?.doi && (
             <a href={`https://doi.org/${producao.identificadores.doi}`} target="_blank" rel="noopener noreferrer">
-              DOI ↗<span class="somente-leitor"> (abre em nova aba)</span>
+              DOI ↗<span class="somente-leitor"> {novaAba}</span>
             </a>
           )}
         </div>
-        {producao.situacao === 'aprovado-evento' && <p>Link disponível quando os anais forem publicados</p>}
+        {producao.situacao === 'aprovado-evento' && <p>{d.linkAnais}</p>}
       </section>
     )}
 
     <section class="bloco-modal citacao">
-      <h3>Como citar</h3>
+      <h3>{d.comoCitar}</h3>
       <p data-citacao-texto={producao.id}>{citation}</p>
-      <button type="button" data-copiar-citacao={producao.id}>Copiar citação</button>
+      <button type="button" data-copiar-citacao={producao.id} data-texto-copiada={t.producao.citacaoCopiada} data-texto-erro={t.producao.erroCopiar}>{t.producao.copiarCitacao}</button>
       <span data-status-copia={producao.id} aria-live="polite"></span>
     </section>
 
-    {producao.noticiaHref && (
+    {noticia && (
       <section class="bloco-modal">
-        <h3>Notícia relacionada</h3>
-        <a href={producao.noticiaHref}>Leia a notícia relacionada</a>
+        <h3>{d.noticiaRelacionada}</h3>
+        <a href={noticia.href} hreflang={noticia.emPortugues ? 'pt-BR' : undefined}>{d.leiaNoticia}{noticia.emPortugues && ` ${t.comum.emPortugues}`}</a>
       </section>
     )}
     {relacionados.length > 0 && (
       <section class="bloco-modal">
-        <h3>Trabalhos relacionados</h3>
+        <h3>{d.relacionados}</h3>
         <ul>{relacionados.map((relacionado) => <li><a href={`#${relacionado.id}`} data-abrir-hash={relacionado.id}>{relacionado.titulo}</a></li>)}</ul>
       </section>
     )}

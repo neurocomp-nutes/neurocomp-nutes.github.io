@@ -1,0 +1,130 @@
+---
+// <-------------------BLOCO "VEJA NO INSTAGRAM" DAS NOTÍCIAS------------------->
+// Texto + botão à esquerda e, à direita, uma prévia no estilo de uma postagem do Instagram.
+// A arte quadrada da prévia vem no slot padrão (o estilo dela fica em quem usa o bloco).
+// O cartão inteiro é clicável, mas fica fora da navegação por teclado: o botão é o link acessível.
+interface TextosInstagram {
+  etiqueta: string;
+  titulo: string;
+  descricao: string;
+  conta: string;
+  nomeConta: string;
+  legenda: string;
+  acessar: string;
+  novaAba: string;
+}
+
+interface Props {
+  id: string;
+  url: string;
+  textos: TextosInstagram;
+  hashtags?: string[];
+  // Sigla exibida no avatar do perfil.
+  sigla: string;
+  // Fundo da arte (qualquer valor de "background").
+  fundoArte?: string;
+}
+
+const { id, url, textos: t, hashtags = [], sigla, fundoArte } = Astro.props;
+const tituloId = `titulo-instagram-${id}`;
+---
+
+<section class="bloco-modal bloco-instagram" aria-labelledby={tituloId}>
+  <div class="instagram-texto">
+    <p class="etiqueta">{t.etiqueta}</p>
+    <h3 id={tituloId}>{t.titulo}</h3>
+    <p>{t.descricao}</p>
+    {hashtags.length > 0 && (
+      <ul class="chips-hashtags">
+        {hashtags.map((hashtag) => <li>{hashtag}</li>)}
+      </ul>
+    )}
+    <a class="botao-instagram" href={url} target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <rect x="3" y="3" width="18" height="18" rx="5" />
+        <circle cx="12" cy="12" r="4" />
+        <circle class="preenchido" cx="17.5" cy="6.5" r="1" />
+      </svg>
+      {t.acessar}
+      <span class="sr-only">{t.novaAba}</span>
+    </a>
+  </div>
+
+  <a class="post-instagram" href={url} target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+    <span class="post-cabecalho">
+      <span class="post-avatar"><span>{sigla}</span></span>
+      <span class="post-conta">
+        <strong>{t.conta}</strong>
+        <small>{t.nomeConta}</small>
+      </span>
+      <svg class="post-mais" viewBox="0 0 24 24" focusable="false"><circle cx="5" cy="12" r="1.6" /><circle cx="12" cy="12" r="1.6" /><circle cx="19" cy="12" r="1.6" /></svg>
+    </span>
+
+    <span class="post-arte" style={fundoArte ? { background: fundoArte } : undefined}>
+      <slot />
+    </span>
+
+    <span class="post-acoes">
+      <svg viewBox="0 0 24 24" focusable="false"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z" /></svg>
+      <svg viewBox="0 0 24 24" focusable="false"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4.2A8 8 0 1 1 20 11.5Z" /></svg>
+      <svg viewBox="0 0 24 24" focusable="false"><path d="M21 3 3 10.5l7 2.5 2.5 7L21 3Zm-11 10 5-5" /></svg>
+      <svg class="post-salvar" viewBox="0 0 24 24" focusable="false"><path d="M6 3h12v18l-6-4.5L6 21V3Z" /></svg>
+    </span>
+
+    <span class="post-legenda"><strong>{t.conta}</strong> {t.legenda}</span>
+  </a>
+</section>
+
+<style>
+  /* Degradê oficial do Instagram usado como destaque do bloco. */
+  .bloco-instagram {
+    --degrade-instagram: linear-gradient(45deg, #feda75 0%, #fa7e1e 25%, #d62976 50%, #962fbf 75%, #4f5bd5 100%);
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr minmax(0, 300px);
+    gap: 28px;
+    align-items: center;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 100% 0%, rgb(214 41 118 / 14%), transparent 55%),
+      radial-gradient(circle at 0% 100%, rgb(250 126 30 / 12%), transparent 50%),
+      var(--superficie);
+  }
+  .bloco-instagram::before { content: ''; position: absolute; inset: 0 0 auto; height: 4px; background: var(--degrade-instagram); }
+  .instagram-texto { min-width: 0; }
+  .chips-hashtags { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 18px; padding: 0; list-style: none; }
+  .chips-hashtags li { padding: 4px 12px; border: 1px solid rgb(214 41 118 / 35%); border-radius: 999px; background: rgb(214 41 118 / 8%); color: #b0245f; font-size: .82rem; font-weight: 700; }
+  .instagram-texto > p + .botao-instagram { margin-top: 8px; }
+  .botao-instagram { display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px; border-radius: 999px; background: var(--degrade-instagram); color: #fff; font-weight: 700; text-decoration: none; box-shadow: 0 8px 22px rgb(214 41 118 / 30%); transition: transform 160ms ease, box-shadow 160ms ease; }
+  .botao-instagram:hover { color: #fff; transform: translateY(-2px); box-shadow: 0 12px 28px rgb(214 41 118 / 40%); }
+  .botao-instagram:focus-visible { outline: 3px solid var(--foco); outline-offset: 3px; }
+  .botao-instagram svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; }
+  .botao-instagram .preenchido { fill: currentColor; stroke: none; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* Prévia da postagem */
+  .post-instagram { display: block; overflow: hidden; border: 1px solid #dbdbdb; border-radius: 14px; background: #fff; color: #262626; text-decoration: none; box-shadow: 0 14px 36px rgb(0 0 0 / 14%); transform: rotate(1.5deg); transition: transform 200ms ease, box-shadow 200ms ease; }
+  .post-instagram:hover { color: #262626; transform: rotate(0) translateY(-4px); box-shadow: 0 18px 44px rgb(0 0 0 / 20%); }
+  .post-cabecalho, .post-acoes { display: flex; }
+  .post-cabecalho { align-items: center; gap: 10px; padding: 10px 12px; }
+  .post-avatar { display: grid; width: 34px; height: 34px; flex: 0 0 34px; place-items: center; padding: 2px; border-radius: 50%; background: var(--degrade-instagram); }
+  .post-avatar span { display: grid; width: 100%; height: 100%; place-items: center; border: 2px solid #fff; border-radius: 50%; background: #1d3557; color: #fff; font-size: .62rem; font-weight: 800; }
+  .post-conta { display: grid; line-height: 1.2; }
+  .post-conta strong { font-size: .85rem; }
+  .post-conta small { color: #737373; font-size: .72rem; }
+  .post-mais { width: 18px; height: 18px; margin-left: auto; fill: #262626; }
+  .post-arte { position: relative; display: flex; aspect-ratio: 1; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 18px; background: linear-gradient(160deg, #0f2a3f 0%, #1b4965 55%, #2a7f62 100%); color: #fff; text-align: center; }
+  .post-arte::after { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 20% 15%, rgb(255 255 255 / 14%), transparent 40%); pointer-events: none; }
+  .post-acoes { align-items: center; gap: 14px; padding: 10px 12px 4px; }
+  .post-acoes svg { width: 22px; height: 22px; fill: none; stroke: #262626; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8; }
+  .post-acoes .post-salvar { margin-left: auto; }
+  .post-legenda { display: block; padding: 4px 12px 14px; font-size: .8rem; line-height: 1.4; }
+
+  @media (max-width: 700px) {
+    .bloco-instagram { grid-template-columns: 1fr; }
+    .post-instagram { width: 100%; max-width: 300px; justify-self: center; transform: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .post-instagram, .post-instagram:hover, .botao-instagram:hover { transform: none; }
+  }
+</style>

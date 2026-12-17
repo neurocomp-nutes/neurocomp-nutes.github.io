@@ -1,17 +1,38 @@
 ---
+import { caminhoSemIdioma, idiomaAtual, inicioDoIdioma, temTraducao } from '../i18n/idiomas';
+import { textos } from '../i18n/textos';
+
+// <-------------------IDIOMA------------------->
+const idioma = idiomaAtual(Astro.currentLocale);
+const t = textos[idioma].cabecalho;
+
 // <-------------------NAVEGAÇÃO ENTRE PÁGINAS------------------->
-// Nas páginas internas, os links institucionais retornam à página inicial.
-const naPaginaInicial = Astro.url.pathname === '/';
-const destinoInicio = naPaginaInicial ? '#inicio' : '/#inicio';
+// Nas páginas internas, os links institucionais retornam à página inicial do mesmo idioma.
+const inicio = inicioDoIdioma(idioma);
+const caminhoBase = caminhoSemIdioma(Astro.url.pathname);
+const naPaginaInicial = caminhoBase === '/';
+const destinoInicio = naPaginaInicial ? '#inicio' : `${inicio}#inicio`;
 const links = [
-  { href: '#inicio', texto: 'Início' },
-  { href: '#sobre', texto: 'Sobre' },
-  { href: '#noticias', texto: 'Notícias' },
-  { href: '#pesquisa', texto: 'Pesquisa' },
-  { href: '#publicacoes', texto: 'Produção científica' },
-  { href: '#equipe', texto: 'Equipe' },
-  { href: '#contato', texto: 'Contato' },
+  { href: '#inicio', texto: t.links.inicio },
+  { href: '#sobre', texto: t.links.sobre },
+  { href: '#noticias', texto: t.links.noticias },
+  { href: '#pesquisa', texto: t.links.pesquisa },
+  { href: '#publicacoes', texto: t.links.publicacoes },
+  { href: '#equipe', texto: t.links.equipe },
+  { href: '#contato', texto: t.links.contato },
 ];
+
+// <-------------------TROCA DE IDIOMA------------------->
+// O botão leva à mesma página no outro idioma. Se ela ainda não tiver tradução,
+// leva à página inicial em inglês. A bandeira e o texto descrevem o destino.
+const outroIdioma = idioma === 'en' ? 'pt-BR' : 'en';
+const paginaTraduzida = temTraducao(caminhoBase);
+const destinoIdioma = outroIdioma === 'pt-BR'
+  ? caminhoBase
+  : paginaTraduzida ? `/en${caminhoBase}` : '/en/';
+const rotuloIdioma = outroIdioma === 'en' && !paginaTraduzida
+  ? textos.en.cabecalho.trocarIdiomaSemTraducao
+  : textos[outroIdioma].cabecalho.trocarIdioma;
 ---
 
 <header class="cabecalho">
@@ -35,7 +56,7 @@ const links = [
   -->
   <div class="faixa-marcas">
     <div class="marcas-interno">
-      <a class="marca-neurocomp" href={destinoInicio} aria-label="NeuroComp, início">
+      <a class="marca-neurocomp" href={destinoInicio} aria-label={t.marcaInicio}>
         <img
           src="/imgs/logos/oficial_brain_no_background.png"
           alt=""
@@ -44,15 +65,15 @@ const links = [
         />
         <span>
           <strong>NeuroComp</strong>
-          <small>Neurociência Computacional</small>
+          <small>{t.subtituloMarca}</small>
         </span>
       </a>
 
-      <div class="instituicoes" aria-label="Instituições: NUTES e Universidade Estadual da Paraíba">
+      <div class="instituicoes" aria-label={t.instituicoes}>
         <div class="marcas-institucionais">
           <img class="logo-nutes" src="/imgs/logos/nutes_logo.png" alt="NUTES" width="72" height="48" />
           <span class="divisor-marcas" aria-hidden="true"></span>
-          <span class="marca-uepb" role="img" aria-label="Universidade Estadual da Paraíba"></span>
+          <span class="marca-uepb" role="img" aria-label={t.uepb}></span>
         </div>
       </div>
     </div>
@@ -61,52 +82,77 @@ const links = [
   <div class="faixa-navegacao">
     <div class="navegacao-interna">
       <details class="menu" open>
-        <summary aria-label="Menu principal">
+        <summary aria-label={t.menuPrincipal}>
           <span class="icone-menu" aria-hidden="true"><span></span><span></span><span></span></span>
-          <span class="rotulo-menu">Menu</span>
+          <span class="rotulo-menu">{t.menu}</span>
         </summary>
-        <nav aria-label="Navegação principal">
+        <nav aria-label={t.navegacaoPrincipal}>
           <ul>
             {links.map((link) => (
-              <li><a href={naPaginaInicial || link.href === '#contato' ? link.href : `/${link.href}`}>{link.texto}</a></li>
+              <li><a href={naPaginaInicial || link.href === '#contato' ? link.href : `${inicio}${link.href}`}>{link.texto}</a></li>
             ))}
           </ul>
         </nav>
       </details>
       <div class="seletor-tema">
-        <button
+        <a
           class="botao-idioma"
-          type="button"
-          aria-label="Idioma atual: Português. Inglês em breve."
-          title="Inglês em breve"
-          disabled
+          href={destinoIdioma}
+          hreflang={outroIdioma}
+          lang={outroIdioma}
+          aria-label={rotuloIdioma}
+          title={rotuloIdioma}
         >
-          <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false">
-            <defs>
-              <clipPath id="bandeira-brasil-circular">
-                <circle cx="20" cy="20" r="18" />
-              </clipPath>
-            </defs>
-            <g clip-path="url(#bandeira-brasil-circular)">
-              <rect width="40" height="40" fill="#009b3a" />
-              <path d="M20 6 35 20 20 34 5 20Z" fill="#ffdf00" />
-              <circle cx="20" cy="20" r="8" fill="#002776" />
-              <path d="M12.5 17.2c4.8-1.5 10.1-.9 14.7 1.8" fill="none" stroke="#fff" stroke-width="1.5" />
-              <circle cx="16.7" cy="18.2" r=".65" fill="#fff" />
-              <circle cx="20.2" cy="17.9" r=".65" fill="#fff" />
-              <circle cx="23.3" cy="18.4" r=".65" fill="#fff" />
-              <circle cx="18.2" cy="21.3" r=".55" fill="#fff" />
-              <circle cx="22" cy="21.5" r=".55" fill="#fff" />
-            </g>
-            <circle cx="20" cy="20" r="18.5" fill="none" stroke="currentColor" stroke-opacity=".55" />
-          </svg>
-        </button>
+          {outroIdioma === 'en' ? (
+            <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+              <defs>
+                <clipPath id="bandeira-eua-circular">
+                  <circle cx="20" cy="20" r="18" />
+                </clipPath>
+              </defs>
+              <g clip-path="url(#bandeira-eua-circular)">
+                <rect width="40" height="40" fill="#fff" />
+                <path d="M0 1.54h40M0 7.69h40M0 13.85h40M0 20h40M0 26.15h40M0 32.31h40M0 38.46h40" stroke="#b22234" stroke-width="3.08" />
+                <rect width="20" height="21.54" fill="#3c3b6e" />
+                <g fill="#fff">
+                  <circle cx="4" cy="4" r=".9" /><circle cx="10" cy="4" r=".9" /><circle cx="16" cy="4" r=".9" />
+                  <circle cx="7" cy="8.5" r=".9" /><circle cx="13" cy="8.5" r=".9" />
+                  <circle cx="4" cy="13" r=".9" /><circle cx="10" cy="13" r=".9" /><circle cx="16" cy="13" r=".9" />
+                  <circle cx="7" cy="17.5" r=".9" /><circle cx="13" cy="17.5" r=".9" />
+                </g>
+              </g>
+              <circle cx="20" cy="20" r="18.5" fill="none" stroke="currentColor" stroke-opacity=".55" />
+            </svg>
+          ) : (
+            <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+              <defs>
+                <clipPath id="bandeira-brasil-circular">
+                  <circle cx="20" cy="20" r="18" />
+                </clipPath>
+              </defs>
+              <g clip-path="url(#bandeira-brasil-circular)">
+                <rect width="40" height="40" fill="#009b3a" />
+                <path d="M20 6 35 20 20 34 5 20Z" fill="#ffdf00" />
+                <circle cx="20" cy="20" r="8" fill="#002776" />
+                <path d="M12.5 17.2c4.8-1.5 10.1-.9 14.7 1.8" fill="none" stroke="#fff" stroke-width="1.5" />
+                <circle cx="16.7" cy="18.2" r=".65" fill="#fff" />
+                <circle cx="20.2" cy="17.9" r=".65" fill="#fff" />
+                <circle cx="23.3" cy="18.4" r=".65" fill="#fff" />
+                <circle cx="18.2" cy="21.3" r=".55" fill="#fff" />
+                <circle cx="22" cy="21.5" r=".55" fill="#fff" />
+              </g>
+              <circle cx="20" cy="20" r="18.5" fill="none" stroke="currentColor" stroke-opacity=".55" />
+            </svg>
+          )}
+        </a>
         <button
           class="alternar-tema"
           type="button"
-          aria-label="Mudar para tema escuro"
+          aria-label={t.temaEscuro}
           aria-pressed="false"
-          title="Mudar para tema escuro"
+          title={t.temaEscuro}
+          data-rotulo-escuro={t.temaEscuro}
+          data-rotulo-claro={t.temaClaro}
         >
           <svg class="icone-tema icone-sol" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
             <circle cx="12" cy="12" r="3.5"></circle>
@@ -149,9 +195,12 @@ const links = [
   const syncThemeToggle = () => {
     const theme = document.documentElement.dataset.theme ?? 'light';
     themeToggle?.classList.toggle('tema-azul', theme === 'blue');
-    const nextTheme = theme === 'blue' ? 'claro' : 'escuro';
-    themeToggle?.setAttribute('aria-label', `Mudar para tema ${nextTheme}`);
-    themeToggle?.setAttribute('title', `Mudar para tema ${nextTheme}`);
+    // Os rótulos vêm do HTML, já no idioma da página.
+    const rotulo = theme === 'blue' ? themeToggle?.dataset.rotuloClaro : themeToggle?.dataset.rotuloEscuro;
+    if (rotulo) {
+      themeToggle?.setAttribute('aria-label', rotulo);
+      themeToggle?.setAttribute('title', rotulo);
+    }
     themeToggle?.setAttribute('aria-pressed', String(theme === 'blue'));
   };
 
@@ -278,9 +327,13 @@ const links = [
     background: transparent;
     color: #fff;
     place-items: center;
-    opacity: 0.72;
-    cursor: not-allowed;
+    transition: border-color 160ms ease, background-color 160ms ease;
   }
+  .botao-idioma:hover {
+    border-color: rgb(255 255 255 / 75%);
+    background: rgb(255 255 255 / 12%);
+  }
+  .botao-idioma:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
   .botao-idioma svg { display: block; width: 34px; height: 34px; }
   .alternar-tema {
     position: relative;
@@ -405,6 +458,6 @@ const links = [
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .menu a, .menu a::after, .icone-menu span, .alternar-tema { transition: none; }
+    .menu a, .menu a::after, .icone-menu span, .alternar-tema, .botao-idioma { transition: none; }
   }
 </style>

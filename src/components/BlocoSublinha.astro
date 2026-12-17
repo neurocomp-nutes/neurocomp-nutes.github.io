@@ -1,6 +1,8 @@
 ---
 import Galeria from './Galeria.astro';
 import type { Sublinha } from '../data/linhasPesquisa';
+import { idiomaAtual } from '../i18n/idiomas';
+import { textos } from '../i18n/textos';
 
 interface Props {
   sublinha: Sublinha;
@@ -9,30 +11,31 @@ interface Props {
 }
 
 const { sublinha, id, numero } = Astro.props;
+const t = textos[idiomaAtual(Astro.currentLocale)];
 ---
 
 <article class="bloco-sublinha" aria-labelledby={`${id}-titulo`}>
-  <p class="etiqueta">Sublinha {numero}</p>
+  <p class="etiqueta">{t.sublinha.rotulo(numero)}</p>
   <h3 id={`${id}-titulo`}>{sublinha.titulo}</h3>
   <p class="foco">{sublinha.foco}</p>
 
   {sublinha.objetivo && (
     <div>
-      <h4>Objetivo</h4>
+      <h4>{t.sublinha.objetivo}</h4>
       <p>{sublinha.objetivo}</p>
     </div>
   )}
 
   {sublinha.importancia && (
     <div>
-      <h4>Por que isso importa</h4>
+      <h4>{t.sublinha.importancia}</h4>
       {sublinha.importancia.split('\n\n').map((paragrafo) => <p>{paragrafo}</p>)}
     </div>
   )}
 
   {sublinha.perguntas && sublinha.perguntas.length > 0 && (
     <div>
-      <h4>Perguntas de pesquisa</h4>
+      <h4>{t.sublinha.perguntas}</h4>
       <ol class="perguntas">
         {sublinha.perguntas.map((pergunta) => <li>{pergunta}</li>)}
       </ol>
@@ -51,13 +54,13 @@ const { sublinha, id, numero } = Astro.props;
   )}
 
   <figure class="overview">
-    <a href={sublinha.overview.src} target="_blank" rel="noopener noreferrer" aria-label={`Abrir imagem original: ${sublinha.titulo}`}>
+    <a href={sublinha.overview.src} target="_blank" rel="noopener noreferrer" aria-label={t.galeria.abrirImagem(sublinha.titulo)}>
       <img src={sublinha.overview.src} alt={sublinha.overview.alt} width="1536" height="1024" loading="lazy" decoding="async" />
     </a>
   </figure>
 
   {sublinha.visualizacoes && sublinha.visualizacoes.length > 0 && (
-    <Galeria titulo="Visualizações" itens={sublinha.visualizacoes} variante="gif" />
+    <Galeria titulo={t.galeria.visualizacoes} itens={sublinha.visualizacoes} variante="gif" />
   )}
 </article>
 
