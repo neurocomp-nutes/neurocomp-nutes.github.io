@@ -151,7 +151,6 @@ const ptBR = {
       titulo: 'Um olhar interdisciplinar',
       frase: 'Compreender o cérebro e suas relações com a cognição, o comportamento e a saúde exige olhar para além das fronteiras de uma única área do conhecimento.',
       texto: 'É a partir dessa perspectiva que nasce o NeuroComp: um grupo de pesquisa que reúne pesquisadores com formações em Medicina, Ciência da Computação, Psicologia e Fisioterapia, construindo um espaço de colaboração entre diferentes saberes e perspectivas.',
-      imagemAlt: 'Ilustração de conexões entre diferentes áreas de conhecimento',
     },
     pesquisa: {
       etiqueta: 'Investigação',
@@ -173,7 +172,6 @@ const ptBR = {
         { texto: 'dor', forte: true },
         { texto: '.' },
       ] as Trecho[],
-      imagemAlt: 'Ilustração de sinais cerebrais analisados por métodos computacionais',
     },
     ciencia: {
       etiqueta: 'Impacto',
@@ -355,7 +353,6 @@ const en: ConteudoInicio = {
       titulo: 'An interdisciplinary view',
       frase: 'Understanding the brain and how it relates to cognition, behavior, and health requires looking beyond the boundaries of any single field of knowledge.',
       texto: 'This is the outlook that gave rise to NeuroComp: a research group that brings together researchers trained in Medicine, Computer Science, Psychology, and Physiotherapy, creating a space for collaboration across different fields and perspectives.',
-      imagemAlt: 'Illustration of connections between different fields of knowledge',
     },
     pesquisa: {
       etiqueta: 'Inquiry',
@@ -377,7 +374,6 @@ const en: ConteudoInicio = {
         { texto: 'pain', forte: true },
         { texto: '.' },
       ],
-      imagemAlt: 'Illustration of brain signals analyzed with computational methods',
     },
     ciencia: {
       etiqueta: 'Impact',
