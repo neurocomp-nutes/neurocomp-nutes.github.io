@@ -14,6 +14,8 @@ interface Noticia {
   id?: 'publicacao-destaque';
   imagem: string;
   alt: string;
+  // Parte da imagem que fica visível no recorte do card (object-position). Padrão: centro.
+  posicaoImagem?: string;
   categoria: string;
   titulo: string;
   descricao: string;
@@ -75,6 +77,17 @@ const ptBR = {
     ],
     lista: [
       // O card da apresentação da Laís entra aqui quando a ficha e os arquivos forem enviados
+      {
+        imagem: '/imgs/noticias/registro_neuroseizure_inpi/certificado_registro_inpi.jpeg',
+        alt: 'Arte do NeuroComp com o título “NeuroSeizure-EEG: Registro de Software concedido pelo INPI” e o certificado de registro de programa de computador emitido pelo INPI',
+        posicaoImagem: 'top',
+        categoria: 'Inovação · INPI',
+        titulo: 'NeuroSeizure-EEG recebe registro no INPI',
+        descricao: 'O software do NeuroComp que usa EEG vestível e inteligência artificial para prever crises epilépticas foi registrado como programa de computador.',
+        hashtags: '#NeuroComp #NUTES #UEPB',
+        href: '/#registro-neuroseizure-eeg',
+        modal: 'registro-neuroseizure-eeg',
+      },
       {
         imagem: '/imgs/linhas_de_pesquisa/memoria/extensao_cidade_madura/01_montagem_headset.jpeg',
         alt: 'Dois integrantes da equipe, de jaleco, ajustam um headset de EEG em uma participante sentada em poltrona.',
@@ -268,6 +281,17 @@ const en: ConteudoInicio = {
       },
     ],
     lista: [
+      {
+        imagem: '/imgs/noticias/registro_neuroseizure_inpi/certificado_registro_inpi.jpeg',
+        alt: 'NeuroComp artwork titled “NeuroSeizure-EEG: Software registration granted by INPI”, showing the computer program registration certificate issued by INPI',
+        posicaoImagem: 'top',
+        categoria: 'Innovation · INPI',
+        titulo: 'NeuroSeizure-EEG is registered with INPI',
+        descricao: 'NeuroComp’s software that uses wearable EEG and artificial intelligence to predict epileptic seizures has been registered as a computer program.',
+        hashtags: '#NeuroComp #NUTES #UEPB',
+        href: '/#registro-neuroseizure-eeg',
+        modal: 'registro-neuroseizure-eeg',
+      },
       {
         imagem: '/imgs/linhas_de_pesquisa/memoria/extensao_cidade_madura/01_montagem_headset.jpeg',
         alt: 'Two team members in lab coats fit an EEG headset on a participant seated in an armchair.',

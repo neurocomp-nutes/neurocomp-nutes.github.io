@@ -1,0 +1,172 @@
+---
+// <-------------------NOTÍCIA: NEUROSEIZURE-EEG RECEBE REGISTRO NO INPI (POP-UP)------------------->
+// Usa a estrutura comum de ModalNoticia.astro e o bloco BlocoInstagram.astro.
+// Os textos ficam em src/i18n/paginas/registro.ts.
+// Qualquer link com data-modal-open="registro-neuroseizure-eeg" (ou o endereço #registro-neuroseizure-eeg) abre o pop-up.
+import ModalNoticia from './ModalNoticia.astro';
+import BlocoInstagram from './BlocoInstagram.astro';
+import { membros } from '../data/membros';
+import { idiomaAtual, localizar } from '../i18n/idiomas';
+import { conteudoRegistro } from '../i18n/paginas/registro';
+
+const idNoticiaRegistro = 'registro-neuroseizure-eeg';
+
+const idioma = idiomaAtual(Astro.currentLocale);
+const c = conteudoRegistro[idioma];
+
+const instagramUrl = 'https://www.instagram.com/p/DgAgF61Rdd1/';
+const imagem = '/imgs/noticias/registro_neuroseizure_inpi/certificado_registro_inpi.jpeg';
+const trabalhoRelacionado = localizar('/producao-cientifica/#ccnec2026-individualizacao-janela-preictal', idioma);
+
+// Quem está no site ganha foto e link para o cartão da equipe (na página inicial); os demais aparecem com as iniciais.
+const iniciais = (nome: string) => nome.split(' ').filter(Boolean).map((parte) => parte[0]).slice(0, 2).join('');
+const equipe = c.equipe.pessoas.map((pessoa) => {
+  const membro = pessoa.pessoaId ? membros.find((item) => item.id === pessoa.pessoaId) : undefined;
+  return {
+    ...pessoa,
+    foto: membro?.foto,
+    posicaoFoto: membro?.posicaoFoto,
+    href: membro && `#membro-${membro.id}`,
+  };
+});
+---
+
+<ModalNoticia id={idNoticiaRegistro} titulo={c.titulo} fechar={c.fechar}>
+  <svg slot="icone" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+    <path d="M24 5 39 11v11c0 10-6.5 17-15 21C15.5 39 9 32 9 22V11Z" />
+    <path d="m17 24 5 5 9-10" />
+  </svg>
+
+  <section class="bloco-modal capa-noticia">
+    <div>
+      <p class="subtitulo">{c.subtitulo}</p>
+      <p>{c.resumo}</p>
+      <div class="selo-registro">
+        <span class="selo-rotulo">{c.registro.rotulo}</span>
+        <strong>{c.registro.numero}</strong>
+        <span class="selo-tipo">{c.registro.tipo}</span>
+        <span class="selo-titulo" lang="pt-BR">{c.registro.tituloCompleto}</span>
+        <span class="selo-publicacao">{c.registro.publicacao}</span>
+      </div>
+    </div>
+    <a class="capa-imagem" href={imagem} target="_blank" rel="noopener noreferrer" aria-label={c.ampliarImagem}>
+      <img src={imagem} alt={c.imagemAlt} width="1080" height="1350" loading="lazy" />
+    </a>
+  </section>
+
+  <section class="bloco-modal" aria-labelledby="titulo-funcionamento-registro">
+    <p class="etiqueta">{c.funcionamento.etiqueta}</p>
+    <h3 id="titulo-funcionamento-registro">{c.funcionamento.titulo}</h3>
+    <p>{c.funcionamento.intro}</p>
+    <ol class="etapas">
+      {c.funcionamento.etapas.map((etapa, indice) => (
+        <li>
+          <span class="numero-etapa" aria-hidden="true">{indice + 1}</span>
+          <strong>{etapa.titulo}</strong>
+          <span>{etapa.texto}</span>
+        </li>
+      ))}
+    </ol>
+    <p>{c.funcionamento.fecho}</p>
+  </section>
+
+  <section class="bloco-modal" aria-labelledby="titulo-equipe-registro">
+    <p class="etiqueta">{c.equipe.etiqueta}</p>
+    <h3 id="titulo-equipe-registro">{c.equipe.titulo}</h3>
+    <ul class="equipe">
+      {equipe.map((pessoa, indice) => {
+        const conteudo = (
+          <>
+            {pessoa.foto
+              ? <img src={pessoa.foto} style={{ objectPosition: pessoa.posicaoFoto }} alt="" width="96" height="96" loading="lazy" />
+              : <span class="avatar-iniciais" aria-hidden="true">{iniciais(pessoa.nome)}</span>}
+            <span class="pessoa-texto">
+              <strong>{pessoa.nome}</strong>
+              <span>{pessoa.papel}</span>
+            </span>
+          </>
+        );
+        return (
+          <li class:list={['pessoa', { 'pessoa-destaque': indice === 0 }]}>
+            {pessoa.href
+              ? <a href={pessoa.href} data-fechar-e-seguir aria-label={c.equipe.verPerfil(pessoa.nome)}>{conteudo}</a>
+              : <div>{conteudo}</div>}
+          </li>
+        );
+      })}
+    </ul>
+  </section>
+
+  <section class="bloco-modal bloco-relacionada">
+    <p class="etiqueta">{c.relacionada.etiqueta}</p>
+    <p>{c.relacionada.texto}</p>
+    <a href={trabalhoRelacionado.href} hreflang={trabalhoRelacionado.emPortugues ? 'pt-BR' : undefined}>{c.relacionada.link} <span aria-hidden="true">→</span></a>
+  </section>
+
+  <section class="bloco-modal bloco-parabens">
+    <p>{c.fechamento}</p>
+  </section>
+
+  <BlocoInstagram id={idNoticiaRegistro} url={instagramUrl} textos={c.instagram} sigla="NC">
+    <svg class="arte-onda" viewBox="0 0 200 60" focusable="false">
+      <path d="M0 30 L18 26 L32 34 L46 24 L60 34 L72 28 L84 32 L94 14 L104 48 L114 8 L124 52 L134 18 L146 38 L160 30 L200 30" />
+    </svg>
+    <span class="arte-etiqueta">{c.instagram.arteEtiqueta}</span>
+    <span class="arte-titulo">NeuroSeizure-EEG</span>
+    <span class="arte-numero">{c.registro.numero}</span>
+    <svg class="arte-selo" viewBox="0 0 48 48" focusable="false">
+      <path d="M24 5 39 11v11c0 10-6.5 17-15 21C15.5 39 9 32 9 22V11Z" />
+      <path d="m17 24 5 5 9-10" />
+    </svg>
+  </BlocoInstagram>
+</ModalNoticia>
+
+<style>
+  .capa-noticia { display: grid; grid-template-columns: 1.3fr 1fr; gap: 24px; align-items: center; }
+  .capa-imagem { display: block; overflow: hidden; border: 1px solid var(--borda); border-radius: 12px; box-shadow: 0 10px 28px rgb(0 0 0 / 14%); transition: transform 160ms ease, box-shadow 160ms ease; }
+  .capa-imagem:hover { transform: translateY(-3px); box-shadow: 0 16px 36px rgb(0 0 0 / 20%); }
+  .capa-imagem:focus-visible { outline: 3px solid var(--foco); outline-offset: 3px; }
+  .capa-imagem img { display: block; width: 100%; height: auto; }
+  .selo-registro { display: inline-grid; gap: 2px; margin-top: 6px; padding: 12px 18px; border: 1px solid #e0a83e; border-left-width: 5px; border-radius: 10px; background: rgb(243 198 107 / 14%); }
+  .selo-rotulo, .selo-tipo { color: var(--texto-secundario); font-size: .78rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+  .selo-titulo { max-width: 46ch; margin-top: 6px; color: var(--texto); font-size: .85rem; font-style: italic; line-height: 1.35; }
+  .selo-publicacao { color: var(--texto-secundario); font-size: .8rem; }
+  .selo-registro strong { color: var(--texto-titulo); font-size: 1.15rem; font-variant-numeric: tabular-nums; letter-spacing: .03em; }
+
+  .etapas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 16px 0; padding: 0; list-style: none; counter-reset: etapa; }
+  .etapas li { position: relative; display: grid; gap: 6px; padding: 16px; border: 1px solid var(--borda); border-radius: 12px; background: var(--superficie-suave); }
+  .etapas li:not(:last-child)::after { content: '→'; position: absolute; top: 50%; right: -13px; z-index: 1; color: var(--verde); font-weight: 800; transform: translateY(-50%); }
+  .numero-etapa { display: grid; width: 30px; height: 30px; place-items: center; border-radius: 50%; background: var(--verde); color: #fff; font-size: .85rem; font-weight: 800; }
+  .etapas strong { color: var(--texto-titulo); }
+  .etapas li > span:last-child { font-size: .9rem; }
+
+  .equipe { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+  .pessoa > a, .pessoa > div { display: flex; height: 100%; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid var(--borda); border-radius: 12px; background: var(--superficie-suave); color: inherit; text-decoration: none; }
+  .pessoa > a { transition: border-color 160ms ease, transform 160ms ease; }
+  .pessoa > a:hover { border-color: var(--verde); transform: translateY(-2px); }
+  .pessoa > a:focus-visible { outline: 3px solid var(--foco); outline-offset: 3px; }
+  .pessoa img, .avatar-iniciais { width: 48px; height: 48px; flex: 0 0 48px; border-radius: 50%; object-fit: cover; }
+  .avatar-iniciais { display: grid; place-items: center; background: var(--verde); color: #fff; font-weight: 800; }
+  .pessoa-texto { display: grid; min-width: 0; line-height: 1.3; }
+  .pessoa-texto strong { color: var(--texto-titulo); }
+  .pessoa-texto span { color: var(--texto-secundario); font-size: .85rem; }
+  .pessoa-destaque > a { border-color: #e0a83e; background: rgb(243 198 107 / 14%); }
+
+  .bloco-relacionada a { color: var(--verde); font-weight: 700; }
+  .bloco-parabens { border-color: var(--verde); background: linear-gradient(135deg, rgb(42 127 98 / 10%), transparent 70%); }
+  .bloco-parabens p { color: var(--texto-titulo); font-size: 1.02rem; font-weight: 600; }
+
+  /* Arte da prévia do Instagram */
+  .arte-onda { width: 80%; margin-bottom: 4px; fill: none; stroke: #9fd3c7; stroke-linecap: round; stroke-linejoin: round; stroke-width: 3; }
+  .arte-etiqueta { padding: 3px 10px; border-radius: 999px; background: rgb(255 255 255 / 16%); font-size: .66rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+  .arte-titulo { font-size: 1.3rem; font-weight: 800; line-height: 1.2; }
+  .arte-numero { color: #f3c66b; font-size: .8rem; font-weight: 700; letter-spacing: .04em; }
+  .arte-selo { width: 46px; height: 46px; margin-top: 6px; fill: #f3c66b; stroke: #fff; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2.5; }
+  .arte-selo path:last-child { fill: none; stroke: #1b4965; stroke-width: 4; }
+
+  @media (max-width: 700px) {
+    .capa-noticia, .etapas { grid-template-columns: 1fr; }
+    .capa-imagem { max-width: 360px; justify-self: center; }
+    .etapas li:not(:last-child)::after { content: '↓'; top: auto; right: auto; bottom: -15px; left: 50%; transform: translateX(-50%); }
+  }
+</style>

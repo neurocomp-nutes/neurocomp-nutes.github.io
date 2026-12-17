@@ -13,6 +13,7 @@ import DestaqueProducao from '../DestaqueProducao.astro';
 import CartaoAlumni from '../CartaoAlumni.astro';
 import NoticiaPremiacao from '../NoticiaPremiacao.astro';
 import NoticiaPalestraCCNeC from '../NoticiaPalestraCCNeC.astro';
+import NoticiaRegistroSoftware from '../NoticiaRegistroSoftware.astro';
 import { membros, gruposEquipe } from '../../data/membros';
 import { membrosNaoHumanos } from '../../data/membrosNaoHumanos';
 import { alumni, ordenarAlumni } from '../../data/alumni';
@@ -151,7 +152,7 @@ const verProducao = localizar('/producao-cientifica/', idioma);
     <div class="viewport viewport-noticias" data-carousel-viewport="noticias" aria-label={c.noticias.listaNoticias} tabindex="0">
       {noticias.map((noticia) => (
         <article class="cartao-noticia">
-          <img src={noticia.imagem} alt={noticia.alt} width="480" height="300" loading="lazy" />
+          <img src={noticia.imagem} alt={noticia.alt} style={noticia.posicaoImagem ? { objectPosition: noticia.posicaoImagem } : undefined} width="480" height="300" loading="lazy" />
           <div class="corpo-noticia">
             <span class="categoria">{noticia.categoria}</span>
             <h4>{noticia.titulo}</h4>
@@ -325,6 +326,7 @@ const verProducao = localizar('/producao-cientifica/', idioma);
   <!-- POP-UPS DAS NOTÍCIAS -->
   <NoticiaPremiacao />
   <NoticiaPalestraCCNeC />
+  <NoticiaRegistroSoftware />
 </LayoutPrincipal>
 
 <script>
