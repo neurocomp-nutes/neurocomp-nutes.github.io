@@ -1,22 +1,32 @@
 ---
 import type { Producao } from '../data/producaoCientifica';
 import CapaProducao from './CapaProducao.astro';
-import { gerarCitacaoABNT, rotuloSituacao } from '../data/producaoCientifica';
+import { gerarCitacaoABNT } from '../data/producaoCientifica';
 import { encontrarPessoa } from '../data/pessoas';
+import { idiomaAtual, localizar } from '../i18n/idiomas';
+import { gerarCitacaoAPA, producaoNoIdioma } from '../i18n/dados';
+import { textos } from '../i18n/textos';
 
 interface Props {
+  // Sempre o registro original de src/data; a tradução é aplicada aqui.
   producao: Producao;
   compacto?: boolean;
   essencial?: boolean;
 }
 
-const { producao, compacto = false, essencial = false } = Astro.props;
-const citation = gerarCitacaoABNT(producao);
+const { compacto = false, essencial = false } = Astro.props;
+const idioma = idiomaAtual(Astro.currentLocale);
+const t = textos[idioma];
+const novaAba = t.comum.novaAba;
+// A citação parte do registro original: em inglês sai em APA, com o título original e a tradução.
+const citation = idioma === 'en' ? gerarCitacaoAPA(Astro.props.producao) : gerarCitacaoABNT(Astro.props.producao);
+const producao = producaoNoIdioma(Astro.props.producao, idioma);
 const imagemDestaque = producao.imagemDestaque ?? producao.imagem;
 const autores = producao.autores.map((autor) => {
   const pessoa = autor.pessoaId ? encontrarPessoa(autor.pessoaId) : undefined;
-  return { ...autor, href: pessoa?.ancora };
+  return { ...autor, href: pessoa && localizar(pessoa.ancora, idioma).href };
 });
+const destino = localizar(`/producao-cientifica/#${producao.id}`, idioma).href;
 ---
 
 <article
@@ -36,9 +46,9 @@ const autores = producao.autores.map((autor) => {
     {!compacto && !essencial && !producao.imagemDestaque && producao.imagem?.legenda && (
       <p class="legenda">
         {producao.imagem.legenda}
-        {producao.imagem.credito && <> Fonte: {producao.imagem.credito}.</>}
+        {producao.imagem.credito && <> {t.producao.fonte} {producao.imagem.credito}.</>}
         {producao.imagem.licenca && (
-          <> Licença: <a href={producao.imagem.licenca.url} target="_blank" rel="noopener noreferrer">{producao.imagem.licenca.nome} ↗<span class="somente-leitor"> (abre em nova aba)</span></a>.</>
+          <> {t.producao.licenca} <a href={producao.imagem.licenca.url} target="_blank" rel="noopener noreferrer">{producao.imagem.licenca.nome} ↗<span class="somente-leitor"> {novaAba}</span></a>.</>
         )}
       </p>
     )}
@@ -46,8 +56,8 @@ const autores = producao.autores.map((autor) => {
   <div class="texto-destaque">
     <div class="selos">
       {!essencial && producao.destaque && <span class="selo destaque">{producao.destaque}</span>}
-      {producao.acessoAberto && <span class="selo">Acesso aberto</span>}
-      <span class="selo">{rotuloSituacao(producao.situacao)}</span>
+      {producao.acessoAberto && <span class="selo">{t.producao.acessoAberto}</span>}
+      <span class="selo">{t.producao.situacao[producao.situacao]}</span>
     </div>
     <h3>{producao.titulo}</h3>
     {(!compacto || essencial) && producao.tituloTraduzido && <p class="traducao">{producao.tituloTraduzido}</p>}
@@ -65,34 +75,34 @@ const autores = producao.autores.map((autor) => {
     {!compacto && !essencial && (
       <div class="resumo-destaque">
         <section>
-          <h4>O que motivou o trabalho</h4>
+          <h4>{t.producao.motivacao}</h4>
           <p>{producao.resumoAcessivel.motivacao}</p>
         </section>
         <section>
-          <h4>O que encontramos</h4>
+          <h4>{t.producao.resultados}</h4>
           <p>{producao.resumoAcessivel.resultados}</p>
         </section>
         <section>
-          <h4>Para que serve</h4>
+          <h4>{t.producao.utilidade}</h4>
           <p>{producao.resumoAcessivel.utilidade}</p>
         </section>
       </div>
     )}
     <div class="acoes-destaque">
-      <a class="botao-detalhes" href={`/producao-cientifica/#${producao.id}`} data-modal-open={producao.id}>
-        Ver detalhes
+      <a class="botao-detalhes" href={destino} data-modal-open={producao.id}>
+        {t.producao.verDetalhes}
       </a>
       {!compacto && producao.links?.pagina && (
         <a href={producao.links.pagina} target="_blank" rel="noopener noreferrer">
-          {essencial ? 'Acessar artigo' : `Ler na ${producao.veiculo.nome}`} ↗<span class="somente-leitor"> (abre em nova aba)</span>
+          {essencial ? t.producao.acessarArtigo : t.producao.lerNa(producao.veiculo.nome)} ↗<span class="somente-leitor"> {novaAba}</span>
         </a>
       )}
       {!compacto && !essencial && producao.links?.pdf && (
         <a href={producao.links.pdf} target="_blank" rel="noopener noreferrer">
-          PDF ↗<span class="somente-leitor"> (abre em nova aba)</span>
+          PDF ↗<span class="somente-leitor"> {novaAba}</span>
         </a>
       )}
-      {!compacto && !essencial && <button type="button" data-copiar-citacao={producao.id}>Copiar citação</button>}
+      {!compacto && !essencial && <button type="button" data-copiar-citacao={producao.id} data-texto-copiada={t.producao.citacaoCopiada} data-texto-erro={t.producao.erroCopiar}>{t.producao.copiarCitacao}</button>}
     </div>
     {!compacto && !essencial && <span class="texto-citacao" data-citacao-texto={producao.id}>{citation}</span>}
     {!compacto && !essencial && <span class="status-copia" data-status-copia={producao.id} aria-live="polite"></span>}

@@ -1,22 +1,23 @@
 ---
 import type { Producao } from '../data/producaoCientifica';
 import CapaProducao from './CapaProducao.astro';
-import { rotuloSituacao } from '../data/producaoCientifica';
 import { encontrarPessoa } from '../data/pessoas';
+import { idiomaAtual, localizar } from '../i18n/idiomas';
+import { producaoNoIdioma } from '../i18n/dados';
+import { textos } from '../i18n/textos';
 
 interface Props {
+  // Sempre o registro original de src/data; a tradução é aplicada aqui.
   producao: Producao;
 }
 
-const { producao } = Astro.props;
+const idioma = idiomaAtual(Astro.currentLocale);
+const t = textos[idioma];
+const producao = producaoNoIdioma(Astro.props.producao, idioma);
 const linha = producao.linhas[0] ?? 'transversal';
-const nomeLinha = linha === 'memoria'
-  ? 'Memória'
-  : linha === 'dor'
-    ? 'Dor'
-    : 'Transversal';
+const nomeLinha = t.linhas.nomes[linha];
 const formato = producao.apresentacao?.formato;
-const rotuloFormato = formato === 'banner' ? 'Banner' : formato === 'slides' ? 'Slides' : formato === 'oral' ? 'Oral' : '';
+const rotuloFormato = formato ? t.producao.formatoCurto[formato] : '';
 const primeiroAutor = producao.autores[0]?.nome;
 const pessoaPrimeiroAutor = producao.autores[0]?.pessoaId
   ? encontrarPessoa(producao.autores[0].pessoaId)
@@ -24,7 +25,7 @@ const pessoaPrimeiroAutor = producao.autores[0]?.pessoaId
 const demaisAutores = producao.autores.length - 1;
 const primeiraFrase = producao.resumoAcessivel.utilidade.match(/^.+?[.!?](?=\s|$)/)?.[0]
   ?? producao.resumoAcessivel.utilidade;
-const destino = `/producao-cientifica/#${producao.id}`;
+const destino = localizar(`/producao-cientifica/#${producao.id}`, idioma).href;
 ---
 
 <article
@@ -65,7 +66,7 @@ const destino = `/producao-cientifica/#${producao.id}`;
   <div class="conteudo-cartao">
     <div class="selos">
       <span class="selo">{nomeLinha}</span>
-      <span class="selo situacao">{rotuloSituacao(producao.situacao)}</span>
+      <span class="selo situacao">{t.producao.situacao[producao.situacao]}</span>
       {rotuloFormato && <span class="selo formato">{rotuloFormato}</span>}
     </div>
     <p class="metadados">{producao.ano} · {producao.veiculo.sigla ?? producao.veiculo.nome}</p>
@@ -73,19 +74,19 @@ const destino = `/producao-cientifica/#${producao.id}`;
     {primeiroAutor && (
       <p class="autores">
         {pessoaPrimeiroAutor
-          ? <a href={pessoaPrimeiroAutor.ancora}>{primeiroAutor}</a>
+          ? <a href={localizar(pessoaPrimeiroAutor.ancora, idioma).href}>{primeiroAutor}</a>
           : primeiroAutor}
-        {demaisAutores > 0 && <> e mais {demaisAutores}</>}
+        {demaisAutores > 0 && t.producao.eMais(demaisAutores)}
       </p>
     )}
     <p class="utilidade">{primeiraFrase}</p>
     <a class="link-detalhes" href={destino} data-modal-open={producao.id}>
-      Ver detalhes
+      {t.producao.verDetalhes}
       <svg class="icone-detalhes" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
         <circle cx="10.8" cy="10.8" r="6.8" />
         <path d="m16 16 5 5" />
       </svg>
-      <span class="somente-leitor"> de {producao.titulo}</span>
+      <span class="somente-leitor">{t.producao.detalhesDe(producao.titulo)}</span>
     </a>
   </div>
 </article>

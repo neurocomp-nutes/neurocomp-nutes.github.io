@@ -1,5 +1,7 @@
 ---
 import type { Midia } from '../data/linhasPesquisa';
+import { idiomaAtual } from '../i18n/idiomas';
+import { textos } from '../i18n/textos';
 
 interface Props {
   itens: Midia[];
@@ -8,6 +10,7 @@ interface Props {
 }
 
 const { itens, titulo, variante = 'foto' } = Astro.props;
+const t = textos[idiomaAtual(Astro.currentLocale)];
 ---
 
 <div class:list={['galeria', `galeria-${variante}`]}>
@@ -15,7 +18,7 @@ const { itens, titulo, variante = 'foto' } = Astro.props;
   <div class="itens-galeria">
     {itens.map((item) => (
       <figure>
-        <a href={item.src} target="_blank" rel="noopener noreferrer" aria-label={`Abrir imagem original: ${item.legenda}`}>
+        <a href={item.src} target="_blank" rel="noopener noreferrer" aria-label={t.galeria.abrirImagem(item.legenda)}>
           <img
             src={item.src}
             alt={item.alt}

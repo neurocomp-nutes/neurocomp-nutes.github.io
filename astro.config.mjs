@@ -1,5 +1,6 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import { idiomas, idiomaPadrao } from './src/i18n/idiomas.ts';
 
 // <-------------------CONFIGURAÇÃO DO SITE------------------->
 
@@ -11,9 +12,10 @@ export default defineConfig({
   // <-------------------IDIOMAS------------------->
   // O português fica na raiz (/) e o inglês em /en/. Tudo é gerado no build,
   // sem JavaScript extra no navegador. Veja src/i18n/LEIA-ME.md.
+  // A lista de idiomas fica só em src/i18n/idiomas.ts, usada aqui e pelo site.
   i18n: {
-    locales: ['pt-BR', 'en'],
-    defaultLocale: 'pt-BR',
+    locales: [...idiomas],
+    defaultLocale: idiomaPadrao,
     routing: { prefixDefaultLocale: false },
   },
 
