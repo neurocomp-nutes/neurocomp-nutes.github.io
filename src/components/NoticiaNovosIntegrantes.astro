@@ -1,0 +1,129 @@
+---
+// <-------------------NOTÍCIA: BOAS-VINDAS AOS NOVOS INTEGRANTES (POP-UP)------------------->
+// Usa a estrutura comum de ModalNoticia.astro e o bloco BlocoInstagram.astro.
+// Os textos ficam em src/i18n/paginas/novosIntegrantes.ts.
+// Qualquer link com data-modal-open="novos-integrantes-2026" (ou o endereço #novos-integrantes-2026) abre o pop-up.
+import ModalNoticia from './ModalNoticia.astro';
+import BlocoInstagram from './BlocoInstagram.astro';
+import { membros, gruposEquipe } from '../data/membros';
+import { idiomaAtual } from '../i18n/idiomas';
+import { membroNoIdioma, tituloGrupo } from '../i18n/dados';
+import { conteudoNovosIntegrantes } from '../i18n/paginas/novosIntegrantes';
+
+const idNoticiaNovosIntegrantes = 'novos-integrantes-2026';
+
+const idioma = idiomaAtual(Astro.currentLocale);
+const c = conteudoNovosIntegrantes[idioma];
+
+const instagramUrl = 'https://www.instagram.com/p/DfGSRsGBiKm/';
+const imagem = '/imgs/noticias/novos_integrantes_2026/boas_vindas_joao_paulo_leticia_cruz.png';
+
+// Foto, nome, grupo e interesses vêm do cadastro da equipe; um id errado interrompe o build.
+const novosIntegrantes = c.chegada.pessoaIds.map((id) => {
+  const membro = membros.find((item) => item.id === id);
+  if (!membro) throw new Error(`NoticiaNovosIntegrantes: "${id}" não existe em src/data/membros.ts.`);
+  const grupo = gruposEquipe.find((item) => item.id === membro.grupo);
+  return { ...membroNoIdioma(membro, idioma), grupoTitulo: grupo && tituloGrupo(grupo, idioma) };
+});
+---
+
+<ModalNoticia id={idNoticiaNovosIntegrantes} titulo={c.titulo} fechar={c.fechar}>
+  <svg slot="icone" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+    <circle cx="18" cy="16" r="6" />
+    <path d="M7 38c0-7 5-12 11-12s11 5 11 12" />
+    <path d="M36 14v12m-6-6h12" />
+  </svg>
+
+  <section class="bloco-modal capa-noticia">
+    <div>
+      <p class="subtitulo">{c.subtitulo}</p>
+      <p>{c.resumo}</p>
+    </div>
+    <a class="capa-imagem" href={imagem} target="_blank" rel="noopener noreferrer" aria-label={c.ampliarImagem}>
+      <img src={imagem} alt={c.imagemAlt} width="1080" height="1350" loading="lazy" />
+    </a>
+  </section>
+
+  <section class="bloco-modal" aria-labelledby="titulo-chegada-integrantes">
+    <p class="etiqueta">{c.chegada.etiqueta}</p>
+    <h3 id="titulo-chegada-integrantes">{c.chegada.titulo}</h3>
+    <ul class="integrantes">
+      {novosIntegrantes.map((pessoa) => (
+        <li>
+          <a class="integrante" href={`#membro-${pessoa.id}`} data-fechar-e-seguir aria-label={c.chegada.verPerfil(pessoa.nome)}>
+            <img src={pessoa.foto} style={pessoa.posicaoFoto ? { objectPosition: pessoa.posicaoFoto } : undefined} alt="" width="160" height="160" loading="lazy" />
+            <span class="integrante-texto">
+              <strong>{pessoa.nome}</strong>
+              {pessoa.grupoTitulo && <span class="integrante-grupo">{pessoa.grupoTitulo}</span>}
+              <span class="integrante-rotulo">{c.chegada.interesses}</span>
+              <span class="interesses">
+                {pessoa.interesses.map((interesse) => <span>{interesse}</span>)}
+              </span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="bloco-modal" aria-labelledby="titulo-mensagem-integrantes">
+    <p class="etiqueta">{c.mensagem.etiqueta}</p>
+    <h3 id="titulo-mensagem-integrantes">{c.mensagem.titulo}</h3>
+    {c.mensagem.paragrafos.map((paragrafo) => <p>{paragrafo}</p>)}
+  </section>
+
+  <section class="bloco-modal bloco-parabens">
+    <p>{c.fechamento}</p>
+  </section>
+
+  <BlocoInstagram id={idNoticiaNovosIntegrantes} url={instagramUrl} textos={c.instagram} hashtags={c.hashtags.split(' ')} sigla="NC">
+    <span class="arte-fotos">
+      {novosIntegrantes.map((pessoa) => (
+        <img src={pessoa.foto} style={pessoa.posicaoFoto ? { objectPosition: pessoa.posicaoFoto } : undefined} alt="" width="120" height="120" loading="lazy" />
+      ))}
+    </span>
+    <span class="arte-etiqueta">{c.instagram.arteEtiqueta}</span>
+    <span class="arte-titulo">{c.instagram.arteTitulo}</span>
+    <span class="arte-nomes">João Paulo · Letícia Cruz</span>
+  </BlocoInstagram>
+</ModalNoticia>
+
+<style>
+  .capa-noticia { display: grid; grid-template-columns: 1.5fr 1fr; gap: 24px; align-items: center; }
+  .capa-imagem { display: block; overflow: hidden; border: 1px solid var(--borda); border-radius: 12px; box-shadow: 0 10px 28px rgb(0 0 0 / 14%); transition: transform 160ms ease, box-shadow 160ms ease; }
+  .capa-imagem:hover { transform: translateY(-3px); box-shadow: 0 16px 36px rgb(0 0 0 / 20%); }
+  .capa-imagem:focus-visible { outline: 3px solid var(--foco); outline-offset: 3px; }
+  .capa-imagem img { display: block; width: 100%; height: auto; }
+
+  .integrantes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
+  .integrante { display: flex; height: 100%; align-items: flex-start; gap: 14px; padding: 16px; border: 1px solid var(--borda); border-radius: 12px; background: var(--superficie-suave); color: inherit; text-decoration: none; transition: border-color 160ms ease, transform 160ms ease; }
+  .integrante:hover { border-color: var(--verde); transform: translateY(-2px); }
+  .integrante:focus-visible { outline: 3px solid var(--foco); outline-offset: 3px; }
+  .integrante img { width: 72px; height: 72px; flex: 0 0 72px; border: 3px solid var(--superficie); border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px var(--verde); }
+  .integrante-texto { display: grid; min-width: 0; gap: 2px; }
+  .integrante-texto strong { color: var(--texto-titulo); font-size: 1.02rem; }
+  .integrante-grupo { color: var(--texto-secundario); font-size: .85rem; }
+  .integrante-rotulo { margin-top: 8px; color: var(--verde); font-size: .72rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; }
+  .interesses { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+  .interesses span { padding: 3px 9px; border: 1px solid var(--borda); border-radius: 999px; background: var(--superficie); color: var(--texto-secundario); font-size: .78rem; }
+
+  .bloco-parabens { border-color: var(--verde); background: linear-gradient(135deg, rgb(42 127 98 / 10%), transparent 70%); }
+  .bloco-parabens p { color: var(--texto-titulo); font-size: 1.02rem; font-weight: 600; }
+
+  /* Arte da prévia do Instagram */
+  .arte-fotos { display: flex; margin-bottom: 8px; }
+  .arte-fotos img { width: 72px; height: 72px; border: 3px solid #fff; border-radius: 50%; object-fit: cover; box-shadow: 0 6px 16px rgb(0 0 0 / 25%); }
+  .arte-fotos img + img { margin-left: -14px; }
+  .arte-etiqueta { padding: 3px 10px; border-radius: 999px; background: rgb(255 255 255 / 16%); font-size: .66rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+  .arte-titulo { font-size: 1.3rem; font-weight: 800; line-height: 1.2; }
+  .arte-nomes { color: #f3c66b; font-size: .8rem; font-weight: 700; }
+
+  @media (max-width: 700px) {
+    .capa-noticia, .integrantes { grid-template-columns: 1fr; }
+    .capa-imagem { max-width: 320px; justify-self: center; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .capa-imagem, .integrante { transition: none; }
+    .capa-imagem:hover, .integrante:hover { transform: none; }
+  }
+</style>
