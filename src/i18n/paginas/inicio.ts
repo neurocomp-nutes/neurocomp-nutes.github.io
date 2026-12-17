@@ -19,6 +19,8 @@ interface Noticia {
   descricao: string;
   hashtags?: string;
   href?: string;
+  // Id do pop-up (dialog) que o link abre na página inicial.
+  modal?: string;
   emBreve?: boolean;
 }
 
@@ -89,6 +91,16 @@ const ptBR = {
         titulo: 'Revisão de escopo publicada na Cognitive Computation',
         descricao: 'Nossa primeira publicação internacional mapeia dez anos de avanços da Neurociência Cognitiva Computacional. Publicada em 10 de novembro de 2026, em acesso aberto.',
         href: '/producao-cientifica/#cogcomp2026-revisao-escopo-ccn',
+      },
+      {
+        imagem: '/imgs/people/sabrina.jpeg',
+        alt: 'Retrato da professora Sabrina de Figueirêdo Souto',
+        categoria: 'Palestra · CCNeC',
+        titulo: 'Sabrina Souto na palestra de abertura do 17º CCNeC',
+        descricao: 'Nossa coordenadora apresentou “NeuroIA: Decifrando o cérebro com Inteligência Artificial” em 15 de setembro de 2026, na UFPB.',
+        hashtags: '#ccnec2026 #NeuroComp',
+        href: '/#palestra-abertura-ccnec',
+        modal: 'palestra-abertura-ccnec',
       },
       {
         imagem: '/imgs/noticias/premiacao_ccnec2026/premiacao.jpeg',
@@ -272,6 +284,16 @@ const en: ConteudoInicio = {
         titulo: 'Scoping review published in Cognitive Computation',
         descricao: 'Our first international publication maps ten years of advances in Computational Cognitive Neuroscience. Published open access on November 10, 2026.',
         href: '/producao-cientifica/#cogcomp2026-revisao-escopo-ccn',
+      },
+      {
+        imagem: '/imgs/people/sabrina.jpeg',
+        alt: 'Portrait of Professor Sabrina de Figueirêdo Souto',
+        categoria: 'Lecture · CCNeC',
+        titulo: 'Sabrina Souto gives the 17th CCNeC opening lecture',
+        descricao: 'Our coordinator presented “NeuroIA: Decoding the brain with Artificial Intelligence” on September 15, 2026, at UFPB.',
+        hashtags: '#ccnec2026 #NeuroComp',
+        href: '/#palestra-abertura-ccnec',
+        modal: 'palestra-abertura-ccnec',
       },
       {
         imagem: '/imgs/noticias/premiacao_ccnec2026/premiacao.jpeg',

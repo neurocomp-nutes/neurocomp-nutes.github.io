@@ -12,6 +12,7 @@ import CartaoProducao from '../CartaoProducao.astro';
 import DestaqueProducao from '../DestaqueProducao.astro';
 import CartaoAlumni from '../CartaoAlumni.astro';
 import NoticiaPremiacao from '../NoticiaPremiacao.astro';
+import NoticiaPalestraCCNeC from '../NoticiaPalestraCCNeC.astro';
 import { membros, gruposEquipe } from '../../data/membros';
 import { membrosNaoHumanos } from '../../data/membrosNaoHumanos';
 import { alumni, ordenarAlumni } from '../../data/alumni';
@@ -323,6 +324,7 @@ const verProducao = localizar('/producao-cientifica/', idioma);
 
   <!-- POP-UPS DAS NOTÍCIAS -->
   <NoticiaPremiacao />
+  <NoticiaPalestraCCNeC />
 </LayoutPrincipal>
 
 <script>
